@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1121">
+<title>Simulador de Proposta | Nosredna</title>
+<style>
+:root {
+  --bg: #0b1121;
+  --card: #1e293b;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --red: #ef4444;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body {
+  background-color: var(--bg); color: var(--ink); line-height: 1.5;
+  padding-bottom: 40px; background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 40%);
+}
+.container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+/* HEADER */
+header { text-align: center; margin-bottom: 30px; }
+header h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+header p { color: var(--muted); font-size: 0.9rem; }
+
+/* GRID DE LAYOUT */
+.grid-layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media(min-width: 800px) { .grid-layout { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* FORMULÁRIO */
+.form-section {
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+}
+.form-group { margin-bottom: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+input {
+  width: 100%; padding: 12px 14px; background: #0f172a; border: 1px solid var(--border);
+  border-radius: 10px; color: var(--ink); font-size: 1rem; transition: border-color 0.2s;
+}
+input:focus { outline: none; border-color: var(--blue); }
+.input-highlight { border-color: var(--blue); background: rgba(59, 130, 246, 0.05); }
+
+/* ÁREA DE ATRASO (DESTACADA) */
+.box-atraso { background: rgba(239, 68, 68, 0.05); border: 1px dashed rgba(239, 68, 68, 0.3); padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+.box-atraso h3 { font-size: 0.9rem; color: #fca5a5; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+/* ÁREA DE NEGOCIAÇÃO (DESCONTO) */
+.box-desconto { background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3); padding: 16px; border-radius: 12px; }
+.box-desconto h3 { font-size: 0.9rem; color: #6ee7b7; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+/* PROPOSTA (CARD) */
+.proposta-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid var(--border);
+  border-radius: 20px; padding: 30px 24px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  position: sticky; top: 20px;
+}
+.proposta-header { text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 20px; }
+.proposta-header h2 { font-size: 1.4rem; font-weight: 900; letter-spacing: 0.1em; color: var(--blue); }
+.proposta-header p { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+.proposta-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.95rem; }
+.proposta-row span:first-child { color: var(--muted); }
+.proposta-row span:last-child { font-weight: 700; }
+
+.proposta-total { background: rgba(59, 130, 246, 0.1); border: 1px solid var(--blue); border-radius: 12px; padding: 16px; margin-top: 20px; text-align: center; }
+.proposta-total p { font-size: 0.8rem; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+.proposta-total h3 { font-size: 2rem; font-weight: 900; color: var(--ink); margin-top: 4px; }
+
+.proposta-obs { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 20px; line-height: 1.4; }
+
+.btn-copy {
+  width: 100%; padding: 14px; background: var(--green); color: #fff; border: none;
+  border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer;
+  margin-top: 20px; transition: background 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-copy:active { background: #059669; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Simulador de Proposta</h1>
+    <p>Preencha os dados e envie a proposta para o cliente.</p>
+  </header>
+
+  <div class="grid-layout">
+    
+    <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+    <div class="form-section">
+      <div class="form-group">
+        <label>Nome do Cliente</label>
+        <input type="text" id="nomeCliente" placeholder="Ex: João Silva" oninput="calcular()">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Valor do Empréstimo (R$)</label>
+          <input type="number" id="valorEmp" placeholder="10000" oninput="calcular()">
+        </div>
+        <div class="form-group">
+          <label>Taxa de Juros (%)</label>
+          <input type="number" id="taxaJuros" placeholder="15" oninput="calcular()">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nº de Parcelas</label>
+          <input type="number" id="parcelas" placeholder="12" oninput="calcular()">
+        </div>
+        <div class="form-group">
+          <label>Data de Vencimento</label>
+          <input type="date" id="dataVenc" oninput="calcular()">
+        </div>
+      </div>
+
+      <!-- ÁREA DE ATRASO -->
+      <div class="box-atraso">
+        <h3>⚠️ Cálculo de Atraso (Opcional)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data da Quitação</label>
+            <input type="date" id="dataQuit" oninput="calcular()">
+          </div>
+          <div class="form-group">
+            <label>Multa por Dia (R$)</label>
+            <input type="number" id="multaDia" placeholder="10.00" oninput="calcular()">
+          </div>
+        </div>
+      </div>
+
+      <!-- ÁREA DE DESCONTO -->
+      <div class="box-desconto">
+        <h3>🤝 Negociação (Opcional)</h3>
+        <div class="form-group" style="margin-bottom:0">
+          <label>Desconto Concedido (R$)</label>
+          <input type="number" id="desconto" placeholder="0.00" oninput="calcular()">
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUNA DIREITA: A PROPOSTA (IMAGEM) -->
+    <div class="proposta-card" id="proposta">
+      <div class="proposta-header">
+        <h2>NOSREDNA</h2>
+        <p>Proposta Financeira</p>
+      </div>
+
+      <div class="proposta-row">
+        <span>Cliente:</span>
+        <span id="outCliente">---</span>
+      </div>
+      <div class="proposta-row">
+        <span>Valor Solicitado:</span>
+        <span id="outValor">R$ 0,00</span>
+      </div>
+      <div class="proposta-row">
+        <span>Juros Aplicados:</span>
+        <span id="outJuros">0%</span>
+      </div>
+      <div class="proposta-row">
+        <span>Parcelas:</span>
+        <span id="outParcelas">0x</span>
+      </div>
+      <div class="proposta-row" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 12px;">
+        <span>Valor da Parcela:</span>
+        <span id="outValorParcela">R$ 0,00</span>
+      </div>
+
+      <!-- Linhas que só aparecem se houver atraso/desconto -->
+      <div class="proposta-row" id="rowAtraso" style="display:none; color: #fca5a5;">
+        <span>Multa por Atraso:</span>
+        <span id="outAtraso">+ R$ 0,00</span>
+      </div>
+      <div class="proposta-row" id="rowDesconto" style="display:none; color: #6ee7b7;">
+        <span>Desconto Especial:</span>
+        <span id="outDesconto">- R$ 0,00</span>
+      </div>
+
+      <div class="proposta-total">
+        <p id="labelTotal">Total a Pagar</p>
+        <h3 id="outTotal">R$ 0,00</h3>
+      </div>
+
+      <p class="proposta-obs">
+        Esta é uma simulação. Os valores finais estão sujeitos a aprovação de crédito.<br>
+        Válido até <span id="dataHoje"></span>.
+      </p>
+
+      <button class="btn-copy" onclick="copiarTexto()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+        Copiar Proposta (Texto)
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Configurar data de hoje no rodapé da proposta
+const hoje = new Date();
+document.getElementById('dataHoje').innerText = hoje.toLocaleDateString('pt-BR');
+
+const formatBRL = (valor) => valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+function calcular() {
+  // Pegar valores dos inputs
+  const nome = document.getElementById('nomeCliente').value || "---";
+  const valorEmp = parseFloat(document.getElementById('valorEmp').value) || 0;
+  const taxaJuros = parseFloat(document.getElementById('taxaJuros').value) || 0;
+  const parcelas = parseInt(document.getElementById('parcelas').value) || 1;
+  const dataVenc = document.getElementById('dataVenc').value;
+  const dataQuit = document.getElementById('dataQuit').value;
+  const multaDia = parseFloat(document.getElementById('multaDia').value) || 0;
+  const desconto = parseFloat(document.getElementById('desconto').value) || 0;
+
+  // 1. Cálculo Base
+  const valorJuros = valorEmp * (taxaJuros / 100);
+  const totalBase = valorEmp + valorJuros;
+  const valorParcela = totalBase / parcelas;
+
+  // 2. Cálculo de Atraso (Se data de quitação for maior que vencimento)
+  let diasAtraso = 0;
+  let valorMultaTotal = 0;
+
+  if (dataVenc && dataQuit) {
+    const dVenc = new Date(dataVenc + 'T00:00:00'); // Forçar timezone local
+    const dQuit = new Date(dataQuit + 'T00:00:00');
+    
+    if (dQuit > dVenc) {
+      const diffTime = Math.abs(dQuit - dVenc);
+      diasAtraso = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+      valorMultaTotal = diasAtraso * multaDia;
+    }
+  }
+
+  // 3. Total Final
+  const totalFinal = totalBase + valorMultaTotal - desconto;
+
+  // Atualizar a Proposta visual
+  document.getElementById('outCliente').innerText = nome;
+  document.getElementById('outValor').innerText = formatBRL(valorEmp);
+  document.getElementById('outJuros').innerText = taxaJuros + "%";
+  document.getElementById('outParcelas').innerText = parcelas + "x";
+  document.getElementById('outValorParcela').innerText = formatBRL(valorParcela);
+  document.getElementById('outTotal').innerText = formatBRL(totalFinal);
+
+  // Mostrar/Esconder Multa
+  const rowAtraso = document.getElementById('rowAtraso');
+  if (diasAtraso > 0) {
+    rowAtraso.style.display = 'flex';
+    document.getElementById('outAtraso').innerText = `+ ${formatBRL(valorMultaTotal)} (${diasAtraso} dias)`;
+  } else {
+    rowAtraso.style.display = 'none';
+  }
+
+  // Mostrar/Esconder Desconto
+  const rowDesconto = document.getElementById('rowDesconto');
+  if (desconto > 0) {
+    rowDesconto.style.display = 'flex';
+    document.getElementById('outDesconto').innerText = `- ${formatBRL(desconto)}`;
+  } else {
+    rowDesconto.style.display = 'none';
+  }
+
+  // Mudar o label do total se houver atraso
+  const labelTotal = document.getElementById('labelTotal');
+  if (diasAtraso > 0) {
+    labelTotal.innerText = "Total para Quitação (com atraso)";
+    labelTotal.style.color = "#fca5a5";
+  } else {
+    labelTotal.innerText = "Total a Pagar";
+    labelTotal.style.color = "#93c5fd";
+  }
+}
+
+// Função para gerar o texto e copiar para a área de transferência
+function copiarTexto() {
+  const nome = document.getElementById('outCliente').innerText;
+  const valor = document.getElementById('outValor').innerText;
+  const parcelas = document.getElementById('outParcelas').innerText;
+  const valorParcela = document.getElementById('outValorParcela').innerText;
+  const total = document.getElementById('outTotal').innerText;
+  
+  const texto = `*NOSREDNA - PROPOSTA FINANCEIRA*\n\n` +
+                `Olá, *${nome}*!\n` +
+                `Temos uma proposta especial para você:\n\n` +
+                `💰 Valor Solicitado: ${valor}\n` +
+                `💳 Parcelas: ${parcelas} de ${valorParcela}\n` +
+                `✅ Total a Pagar: *${total}*\n\n` +
+                `_Esta é uma simulação sujeita a aprovação._\n` +
+                `Fale conosco para fechar negócio!`;
+
+  // Tentar usar a API de clipboard moderna
+  navigator.clipboard.writeText(texto).then(() => {
+    alert("✅ Proposta copiada! Agora é só colar no WhatsApp do cliente.");
+  }).catch(err => {
+    alert("Erro ao copiar. Por favor, selecione o texto na tela e copie manualmente.");
+  });
+}
+
+// Roda uma vez ao abrir para inicializar com valores vazios
+calcular();
+</script>
+</body>
+</html>
