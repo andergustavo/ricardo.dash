@@ -3,429 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<meta name="description" content="Painel de gestão da carteira de empréstimos">
-<title>Carteira de Empréstimos | Painel</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<meta name="theme-color" content="#0b1121">
+<title>Nosredna | OaaS</title>
 <style>
-/* =========================================================
-   VARIÁVEIS DO TEMA DARK
-   ========================================================= */
-:root{
-  --bg:#0f172a;         /* Fundo principal escuro */
-  --card:#1e293b;       /* Fundo dos cards */
-  --ink:#f8fafc;        /* Texto principal (branco) */
-  --muted:#94a3b8;      /* Texto secundário (cinza claro) */
-  --line:#334155;       /* Bordas */
-  --green:#10b981;      /* Verde mais claro p/ contraste */
-  --blue:#3b82f6;       /* Azul mais claro */
-  --red:#ef4444;        /* Vermelho mais claro */
-  --shadow:0 4px 6px -1px rgba(0,0,0,.3), 0 2px 4px -2px rgba(0,0,0,.2);
+:root {
+  --bg: #0b1121;
+  --card: #1e293b;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --blue: #3b82f6;
+  --border: #334155;
 }
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--ink);line-height:1.45;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;padding-bottom:36px;
-}
-h1,h2,p{margin:0}
-ul{margin:0;padding:0;list-style:none}
-.inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
-
-/* ---------- TELA DE LOGIN ---------- */
-#login-screen {
-  position: fixed; top:0; left:0; width:100%; height:100%;
-  background:var(--bg); z-index:9999;
-  display:flex; align-items:center; justify-content:center;
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
+  background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+}
+.logo-container { text-align: center; margin-bottom: 40px; }
+h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.slogan {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
 }
 .login-box {
-  background:var(--card); padding:30px 24px; border-radius:20px;
-  text-align:center; border:1px solid var(--line);
-  width:100%; max-width:340px; box-shadow:var(--shadow);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
 }
-.login-box h2 { font-size:1.3rem; margin-bottom:8px; color:var(--ink); }
-.login-box p { font-size:0.85rem; color:var(--muted); margin-bottom:16px; }
-.login-box input {
-  width:100%; padding:14px; margin-bottom:12px; border-radius:10px;
-  border:1px solid var(--line); background:var(--bg); color:var(--ink);
-  font-size:1.2rem; text-align:center; letter-spacing:4px;
-  font-weight: bold;
+.login-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
+.input-group { margin-bottom: 16px; }
+.input-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 1rem;
+  transition: border-color 0.2s;
 }
-.login-box input:focus { outline: none; border-color: var(--blue); }
-.login-box button {
-  width:100%; padding:14px; background:var(--blue); color:#fff;
-  border:none; border-radius:10px; font-size:1rem; font-weight:800;
-  cursor:pointer; transition: opacity 0.2s;
+.input-group input:focus { outline: none; border-color: var(--blue); }
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
 }
-.login-box button:active { opacity: 0.8; }
-#error-msg { color:var(--red); font-size:0.8rem; font-weight: bold; display:none; margin-top:12px; }
-
-/* ---------- TOPO ---------- */
-.hero{
-  background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%);
-  color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px;
-  border-bottom: 1px solid var(--line);
-}
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.eyebrow{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd;font-weight:700}
-.hero h1{font-size:1.3rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  padding:6px 11px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
-.hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
-
-/* ---------- KPIs ---------- */
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-34px}
-@media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:13px;box-shadow:var(--shadow)}
-.kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800;
-  letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800;
-  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);font-weight:600}
-.kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)}
-.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
-.dot-green{background:var(--green)} .dot-blue{background:var(--blue)}
-.dot-red{background:var(--red)} .dot-gray{background:#94a3b8}
-
-/* ---------- CARDS ---------- */
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:16px;margin-top:14px;box-shadow:var(--shadow)}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
-.badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px;
-  white-space:nowrap;font-variant-numeric:tabular-nums}
-.badge-red{background:rgba(239, 68, 68, 0.15);color:#fca5a5;border:1px solid rgba(239, 68, 68, 0.3)}
-.badge-blue{background:rgba(59, 130, 246, 0.15);color:#93c5fd;border:1px solid rgba(59, 130, 246, 0.3)}
-.badge-green{background:rgba(16, 185, 129, 0.15);color:#6ee7b7;border:1px solid rgba(16, 185, 129, 0.3)}
-
-/* ---------- BARRA DE PROGRESSO ---------- */
-.bar{height:12px;border-radius:999px;background:#334155;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981);
-  transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bar-legend{display:flex;justify-content:space-between;gap:10px;margin-top:10px;
-  font-size:.7rem;color:var(--muted);font-weight:600}
-.bar-legend strong{color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* ---------- GRÁFICO ---------- */
-.chart-row{display:grid;gap:12px}
-@media(min-width:760px){.chart-row{grid-template-columns:230px 1fr;align-items:center}}
-.chart-box{position:relative;height:190px}
-.legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;
-  padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
-.legend li:last-child{border-bottom:0}
-.leg-name{font-weight:700}
-.leg-qtd{font-size:.66rem;color:var(--muted);font-weight:800;background:#334155;
-  padding:2px 8px;border-radius:999px}
-.leg-val{font-weight:800;font-variant-numeric:tabular-nums;font-size:.76rem}
-
-/* ---------- LISTAS ---------- */
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:11px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0;padding-bottom:2px}
-.item-name{font-size:.84rem;font-weight:700;line-height:1.25}
-.item-meta{font-size:.66rem;color:var(--muted);margin-top:2px;font-weight:600}
-.item-right{text-align:right;flex:none}
-.item-value{font-size:.84rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)}
-.item-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
-  font-weight:800;margin-top:1px}
-.foot{text-align:center;font-size:.66rem;color:var(--muted);margin-top:22px;line-height:1.6}
+button:active { background: #2563eb; }
+#error-msg { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 12px; display: none; font-weight: 600; }
+.footer { margin-top: 40px; font-size: 0.75rem; color: #475569; text-align: center; }
 </style>
 </head>
 <body>
 
-<!-- TELA DE SENHA -->
-<div id="login-screen">
+  <div class="logo-container">
+    <h1>NOSREDNA</h1>
+    <p class="slogan">Gestão inteligente de empréstimos</p>
+  </div>
+
   <div class="login-box">
-    <h2>Acesso Restrito</h2>
-    <p>Digite a senha para acessar o painel.</p>
-    <input type="password" id="password-input" placeholder="****" inputmode="numeric">
-    <button onclick="checkPassword()">Entrar</button>
-    <p id="error-msg">Senha incorreta.</p>
+    <h2>Acesso ao Painel</h2>
+    <div class="input-group">
+      <label>Usuário</label>
+      <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="username">
+    </div>
+    <div class="input-group">
+      <label>Senha</label>
+      <input type="password" id="password" placeholder="••••" inputmode="numeric" autocomplete="current-password">
+    </div>
+    <button onclick="login()">Entrar no Dashboard</button>
+    <p id="error-msg">Usuário ou senha incorretos.</p>
   </div>
-</div>
 
-<header class="hero">
-  <div class="inner hero-top">
-    <div>
-      <p class="eyebrow">Painel da financeira</p>
-      <h1>Carteira de Empréstimos</h1>
-    </div>
-    <span class="hero-pill" id="hero-pill">—</span>
-  </div>
-  <div class="inner"><p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p></div>
-</header>
-
-<main class="inner">
-
-  <!-- KPIs -->
-  <section class="kpis" id="kpis"></section>
-
-  <!-- Progresso da carteira -->
-  <section class="card">
-    <div class="card-head">
-      <h2>Recebimento da carteira</h2>
-      <span class="badge badge-green" id="badge-progresso">—</span>
-    </div>
-    <div class="bar"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
-    <div class="bar-legend">
-      <span>Recebido <strong id="txt-recebido">—</strong></span>
-      <span>A receber <strong id="txt-areceber">—</strong></span>
-    </div>
-  </section>
-
-  <!-- Gráfico -->
-  <section class="card">
-    <div class="card-head"><h2>Distribuição dos contratos</h2></div>
-    <div class="chart-row">
-      <div class="chart-box"><canvas id="grafico"></canvas></div>
-      <ul class="legend" id="legenda"></ul>
-    </div>
-  </section>
-
-  <!-- EM ATRASO -->
-  <section class="card">
-    <div class="card-head">
-      <h2><i class="dot dot-red"></i>Em atraso</h2>
-      <span class="badge badge-red" id="badge-atraso">—</span>
-    </div>
-    <ul id="lista-atraso"></ul>
-  </section>
-
-  <!-- EM DIA -->
-  <section class="card">
-    <div class="card-head">
-      <h2><i class="dot dot-blue"></i>Em dia</h2>
-      <span class="badge badge-blue" id="badge-dia">—</span>
-    </div>
-    <ul id="lista-dia"></ul>
-  </section>
-
-  <!-- PAGOS -->
-  <section class="card">
-    <div class="card-head">
-      <h2><i class="dot dot-green"></i>Pagos / quitados</h2>
-      <span class="badge badge-green" id="badge-pagos">—</span>
-    </div>
-    <ul id="lista-pagos"></ul>
-  </section>
-
-  <p class="foot">Painel gerencial · valores em Real (BRL)<br>Use o botão "Adicionar à tela de início" do seu celular para abrir como app.</p>
-</main>
+  <p class="footer">© 2026 Nosredna OaaS. Todos os direitos reservados.</p>
 
 <script>
-/* =========================================================
-   0) SISTEMA DE SENHA
-   ========================================================= */
-// Se já logou nesta sessão, esconde a tela de login
-if(sessionStorage.getItem('dash_auth') === 'true') {
-  document.getElementById('login-screen').style.display = 'none';
-}
-
-function checkPassword() {
-  const input = document.getElementById('password-input');
+function login() {
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value;
   const errorMsg = document.getElementById('error-msg');
-  
-  if (input.value === '331') {
-    document.getElementById('login-screen').style.display = 'none';
-    sessionStorage.setItem('dash_auth', 'true'); // Salva a sessão
+
+  // Autenticação estática (para várias financeiras, basta adicionar novos IFs aqui)
+  if (user === 'Ciriloshow' && pass === '331') {
+    // Salva a sessão no navegador
+    sessionStorage.setItem('nosredna_user', user);
+    sessionStorage.setItem('nosredna_auth', 'true');
+    // Redireciona para o dashboard
+    window.location.href = 'painel.html';
   } else {
     errorMsg.style.display = 'block';
-    input.value = '';
-    input.focus();
+    document.getElementById('password').value = '';
   }
 }
 
-// Permite apertar "Enter" no teclado do celular
-document.getElementById('password-input').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') checkPassword();
+// Permite logar apertando Enter
+document.getElementById('password').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') login();
 });
-
-
-/* =========================================================
-   1) BASE DE DADOS  —  edite apenas este bloco
-   ========================================================= */
-const DATA_ATUALIZACAO = "10/04/2026";
-
-const DADOS = [
- {id:"EMP-001", nome:"João Silva Santos",      valor:15000, taxa:3.5, prazo:12, venc:"15/06/2026", juros:6300,    total:21300,   pago:21300, saldo:0,       status:"Pago"},
- {id:"EMP-002", nome:"Maria Oliveira Costa",   valor:8500,  taxa:4.2, prazo:10, venc:"01/06/2026", juros:3570,    total:12070,   pago:12070, saldo:0,       status:"Pago"},
- {id:"EMP-003", nome:"Carlos Mendes Rocha",    valor:22000, taxa:3.8, prazo:18, venc:"10/03/2027", juros:15048,   total:37048,   pago:18000, saldo:19048,   status:"Em Dia"},
- {id:"EMP-004", nome:"Ana Paula Ferreira",     valor:5000,  taxa:5.5, prazo:6,  venc:"20/01/2027", juros:1650,    total:6650,    pago:3000,  saldo:3650,    status:"Em Dia"},
- {id:"EMP-005", nome:"Pedro Henrique Lima",    valor:12000, taxa:4.8, prazo:12, venc:"05/05/2026", juros:6912,    total:18912,   pago:5000,  saldo:13912,   status:"Em Atraso"},
- {id:"EMP-006", nome:"Juliana Souza Alves",    valor:18000, taxa:3.2, prazo:24, venc:"01/12/2026", juros:13824,   total:31824,   pago:31824, saldo:0,       status:"Pago"},
- {id:"EMP-007", nome:"Ricardo Almeida",        valor:9500,  taxa:4.5, prazo:8,  venc:"15/02/2027", juros:3420,    total:12920,   pago:5000,  saldo:7920,    status:"Em Dia"},
- {id:"EMP-008", nome:"Fernanda Costa Dias",    valor:30000, taxa:2.8, prazo:36, venc:"20/06/2027", juros:30240,   total:60240,   pago:25000, saldo:35240,   status:"Em Dia"},
- {id:"EMP-009", nome:"Bruno Martins",          valor:7500,  taxa:6.2, prazo:6,  venc:"10/05/2026", juros:2790,    total:10290,   pago:2000,  saldo:8290,    status:"Em Atraso"},
- {id:"EMP-010", nome:"Camila Rodrigues",       valor:16000, taxa:3.9, prazo:15, venc:"01/07/2026", juros:9360,    total:25360,   pago:25360, saldo:0,       status:"Pago"},
- {id:"EMP-011", nome:"Lucas Pereira",          valor:4500,  taxa:5.2, prazo:9,  venc:"01/03/2027", juros:2106,    total:6606,    pago:2500,  saldo:4106,    status:"Em Dia"},
- {id:"EMP-012", nome:"Patricia Gomes",         valor:25000, taxa:3.5, prazo:20, venc:"15/09/2026", juros:17500,   total:42500,   pago:10000, saldo:32500,   status:"Em Atraso"},
- {id:"EMP-013", nome:"Gabriel Nascimento",     valor:11000, taxa:4.1, prazo:12, venc:"01/09/2026", juros:5412,    total:16412,   pago:16412, saldo:0,       status:"Pago"},
- {id:"EMP-014", nome:"Larissa Barbosa",        valor:6800,  taxa:5.8, prazo:7,  venc:"10/04/2027", juros:2760.8,  total:9560.8,  pago:4000,  saldo:5560.8,  status:"Em Dia"},
- {id:"EMP-015", nome:"Thiago Ribeiro",         valor:14000, taxa:3.6, prazo:14, venc:"20/09/2026", juros:7056,    total:21056,   pago:6000,  saldo:15056,   status:"Em Atraso"}
-];
-
-/* =========================================================
-   2) MOTOR DE CÁLCULO
-   ========================================================= */
-const R2   = n => Math.round(n * 100) / 100;
-const brl  = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
-const pctf = n => n.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
-const soma = (arr,k) => R2(arr.reduce((a,c) => a + (c[k] || 0), 0));
-
-// juros recebidos = proporcional ao valor pago
-DADOS.forEach(d => { d.jurosRecebidos = R2(d.juros * (d.pago / d.total)); });
-
-const T = {
-  contratos:    DADOS.length,
-  emprestado:   soma(DADOS,'valor'),
-  totalReceber: soma(DADOS,'total'),
-  recebido:     soma(DADOS,'pago'),
-  saldo:        soma(DADOS,'saldo'),
-  lucro:        soma(DADOS,'jurosRecebidos'),
-  jurosTotal:   soma(DADOS,'juros')
-};
-T.jurosAReceber = R2(T.jurosTotal - T.lucro);
-T.percRecebido  = T.recebido / T.totalReceber * 100;
-
-const GRUPOS = ['Pago','Em Dia','Em Atraso'].map(status => {
-  const itens = DADOS.filter(d => d.status === status);
-  return { status, qtd: itens.length,
-           valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') };
-});
-const G = s => GRUPOS.find(x => x.status === s);
-
-/* =========================================================
-   3) RENDERIZAÇÃO
-   ========================================================= */
-document.getElementById('hero-pill').textContent = `${T.contratos} contratos`;
-document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
-
-// KPIs
-document.getElementById('kpis').innerHTML = `
-  <div class="kpi">
-    <span class="kpi-label"><i class="dot dot-gray"></i>Contratos</span>
-    <strong class="kpi-value">${T.contratos}</strong>
-    <span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia · ${G('Em Atraso').qtd} em atraso</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label"><i class="dot dot-blue"></i>Valor emprestado</span>
-    <strong class="kpi-value blue">${brl(T.emprestado)}</strong>
-    <span class="kpi-sub">capital concedido</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label"><i class="dot dot-green"></i>Lucro (juros)</span>
-    <strong class="kpi-value green">${brl(T.lucro)}</strong>
-    <span class="kpi-sub">+ ${brl(T.jurosAReceber)} a receber</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label"><i class="dot dot-red"></i>Em atraso</span>
-    <strong class="kpi-value red">${brl(G('Em Atraso').saldo)}</strong>
-    <span class="kpi-sub">${G('Em Atraso').qtd} contratos</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label"><i class="dot dot-green"></i>Total recebido</span>
-    <strong class="kpi-value green">${brl(T.recebido)}</strong>
-    <span class="kpi-sub">${pctf(T.percRecebido)} da carteira</span>
-  </div>
-  <div class="kpi">
-    <span class="kpi-label"><i class="dot dot-gray"></i>Saldo a receber</span>
-    <strong class="kpi-value">${brl(T.saldo)}</strong>
-    <span class="kpi-sub">de ${brl(T.totalReceber)}</span>
-  </div>`;
-
-// Barra de progresso
-document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido';
-document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%';
-document.getElementById('txt-recebido').textContent = brl(T.recebido);
-document.getElementById('txt-areceber').textContent = brl(T.saldo);
-
-// Gráfico donut + legenda (Cores ajustadas para Dark Mode)
-const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' };
-const centerText = {
-  id:'centerText',
-  afterDraw(chart){
-    const {ctx, chartArea} = chart;
-    if(!chartArea) return;
-    const x = (chartArea.left + chartArea.right) / 2;
-    const y = (chartArea.top + chartArea.bottom) / 2;
-    ctx.save();
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle='#f8fafc'; // Texto branco no centro
-    ctx.font='800 26px -apple-system,Segoe UI,Roboto,sans-serif';
-    ctx.fillText(String(T.contratos), x, y - 9);
-    ctx.fillStyle='#94a3b8';
-    ctx.font='700 10px -apple-system,Segoe UI,Roboto,sans-serif';
-    ctx.fillText('CONTRATOS', x, y + 14);
-    ctx.restore();
-  }
-};
-
-new Chart(document.getElementById('grafico'), {
-  type:'doughnut',
-  data:{
-    labels: GRUPOS.map(g => g.status),
-    datasets:[{
-      data: GRUPOS.map(g => g.qtd),
-      backgroundColor: GRUPOS.map(g => CORES[g.status]),
-      borderWidth: 0,
-      hoverOffset: 6
-    }]
-  },
-  options:{
-    responsive:true, maintainAspectRatio:false, cutout:'70%',
-    plugins:{
-      legend:{ display:false },
-      tooltip:{ 
-        backgroundColor: '#1e293b',
-        titleColor: '#f8fafc',
-        bodyColor: '#f8fafc',
-        borderColor: '#334155',
-        borderWidth: 1,
-        callbacks:{ label: c => ` ${c.label}: ${c.parsed} contratos` } 
-      }
-    }
-  },
-  plugins:[centerText]
-});
-
-document.getElementById('legenda').innerHTML = GRUPOS.map(g => {
-  const cls = g.status === 'Pago' ? 'green' : g.status === 'Em Dia' ? 'blue' : 'red';
-  return `<li>
-    <i class="dot dot-${cls}"></i>
-    <span class="leg-name">${g.status}</span>
-    <span class="leg-qtd">${g.qtd}</span>
-    <span class="leg-val">${brl(g.valor)}</span>
-  </li>`;
-}).join('');
-
-// Cabeçalhos das listas
-document.getElementById('badge-atraso').textContent = `${G('Em Atraso').qtd} · ${brl(G('Em Atraso').saldo)}`;
-document.getElementById('badge-dia').textContent    = `${G('Em Dia').qtd} · ${brl(G('Em Dia').saldo)}`;
-document.getElementById('badge-pagos').textContent  = `${G('Pago').qtd} · ${brl(G('Pago').pago)}`;
-
-// Listas
-function renderLista(elId, status, campo, label, cor){
-  const itens = DADOS.filter(d => d.status === status).sort((a,b) => b[campo] - a[campo]);
-  document.getElementById(elId).innerHTML = itens.map(d => `
-    <li class="item">
-      <div class="item-main">
-        <p class="item-name">${d.nome}</p>
-        <p class="item-meta">${d.id} · ${status === 'Pago' ? 'venc. ' + d.venc : 'pago ' + brl(d.pago)}</p>
-      </div>
-      <div class="item-right">
-        <p class="item-value ${cor}">${brl(d[campo])}</p>
-        <p class="item-label">${label}</p>
-      </div>
-    </li>`).join('');
-}
-
-renderLista('lista-atraso','Em Atraso','saldo','em atraso','red');
-renderLista('lista-dia','Em Dia','saldo','saldo em dia','blue');
-renderLista('lista-pagos','Pago','pago','quitado','green');
 </script>
 </body>
 </html>
