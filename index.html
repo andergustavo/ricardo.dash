@@ -3,15 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0f172a">
 <meta name="description" content="Painel de gestão da carteira de empréstimos">
 <title>Carteira de Empréstimos | Painel</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
+/* =========================================================
+   VARIÁVEIS DO TEMA DARK
+   ========================================================= */
 :root{
-  --bg:#eef2f7; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e6ebf2;
-  --green:#059669; --blue:#2563eb; --red:#dc2626;
-  --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px -16px rgba(15,23,42,.35);
+  --bg:#0f172a;         /* Fundo principal escuro */
+  --card:#1e293b;       /* Fundo dos cards */
+  --ink:#f8fafc;        /* Texto principal (branco) */
+  --muted:#94a3b8;      /* Texto secundário (cinza claro) */
+  --line:#334155;       /* Bordas */
+  --green:#10b981;      /* Verde mais claro p/ contraste */
+  --blue:#3b82f6;       /* Azul mais claro */
+  --red:#ef4444;        /* Vermelho mais claro */
+  --shadow:0 4px 6px -1px rgba(0,0,0,.3), 0 2px 4px -2px rgba(0,0,0,.2);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -24,17 +33,47 @@ h1,h2,p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
+/* ---------- TELA DE LOGIN ---------- */
+#login-screen {
+  position: fixed; top:0; left:0; width:100%; height:100%;
+  background:var(--bg); z-index:9999;
+  display:flex; align-items:center; justify-content:center;
+  padding: 20px;
+}
+.login-box {
+  background:var(--card); padding:30px 24px; border-radius:20px;
+  text-align:center; border:1px solid var(--line);
+  width:100%; max-width:340px; box-shadow:var(--shadow);
+}
+.login-box h2 { font-size:1.3rem; margin-bottom:8px; color:var(--ink); }
+.login-box p { font-size:0.85rem; color:var(--muted); margin-bottom:16px; }
+.login-box input {
+  width:100%; padding:14px; margin-bottom:12px; border-radius:10px;
+  border:1px solid var(--line); background:var(--bg); color:var(--ink);
+  font-size:1.2rem; text-align:center; letter-spacing:4px;
+  font-weight: bold;
+}
+.login-box input:focus { outline: none; border-color: var(--blue); }
+.login-box button {
+  width:100%; padding:14px; background:var(--blue); color:#fff;
+  border:none; border-radius:10px; font-size:1rem; font-weight:800;
+  cursor:pointer; transition: opacity 0.2s;
+}
+.login-box button:active { opacity: 0.8; }
+#error-msg { color:var(--red); font-size:0.8rem; font-weight: bold; display:none; margin-top:12px; }
+
 /* ---------- TOPO ---------- */
 .hero{
-  background:linear-gradient(140deg,#0b1220 0%,#152a5e 55%,#1d4ed8 130%);
+  background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%);
   color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px;
+  border-bottom: 1px solid var(--line);
 }
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .eyebrow{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd;font-weight:700}
 .hero h1{font-size:1.3rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.hero-pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+.hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
   padding:6px 11px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
-.hero-sub{margin-top:10px;font-size:.72rem;color:#bfdbfe}
+.hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
 
 /* ---------- KPIs ---------- */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-34px}
@@ -58,13 +97,13 @@ ul{margin:0;padding:0;list-style:none}
 .card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
 .badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px;
   white-space:nowrap;font-variant-numeric:tabular-nums}
-.badge-red{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
-.badge-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
-.badge-green{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.badge-red{background:rgba(239, 68, 68, 0.15);color:#fca5a5;border:1px solid rgba(239, 68, 68, 0.3)}
+.badge-blue{background:rgba(59, 130, 246, 0.15);color:#93c5fd;border:1px solid rgba(59, 130, 246, 0.3)}
+.badge-green{background:rgba(16, 185, 129, 0.15);color:#6ee7b7;border:1px solid rgba(16, 185, 129, 0.3)}
 
 /* ---------- BARRA DE PROGRESSO ---------- */
-.bar{height:12px;border-radius:999px;background:#e8eef6;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#047857,#10b981);
+.bar{height:12px;border-radius:999px;background:#334155;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981);
   transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .bar-legend{display:flex;justify-content:space-between;gap:10px;margin-top:10px;
   font-size:.7rem;color:var(--muted);font-weight:600}
@@ -78,13 +117,13 @@ ul{margin:0;padding:0;list-style:none}
   padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .legend li:last-child{border-bottom:0}
 .leg-name{font-weight:700}
-.leg-qtd{font-size:.66rem;color:var(--muted);font-weight:800;background:#f1f5f9;
+.leg-qtd{font-size:.66rem;color:var(--muted);font-weight:800;background:#334155;
   padding:2px 8px;border-radius:999px}
 .leg-val{font-weight:800;font-variant-numeric:tabular-nums;font-size:.76rem}
 
 /* ---------- LISTAS ---------- */
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:11px 0;border-bottom:1px solid #f1f5f9}
+  padding:11px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0;padding-bottom:2px}
 .item-name{font-size:.84rem;font-weight:700;line-height:1.25}
 .item-meta{font-size:.66rem;color:var(--muted);margin-top:2px;font-weight:600}
@@ -93,10 +132,21 @@ ul{margin:0;padding:0;list-style:none}
 .item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)}
 .item-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
   font-weight:800;margin-top:1px}
-.foot{text-align:center;font-size:.66rem;color:#94a3b8;margin-top:22px;line-height:1.6}
+.foot{text-align:center;font-size:.66rem;color:var(--muted);margin-top:22px;line-height:1.6}
 </style>
 </head>
 <body>
+
+<!-- TELA DE SENHA -->
+<div id="login-screen">
+  <div class="login-box">
+    <h2>Acesso Restrito</h2>
+    <p>Digite a senha para acessar o painel.</p>
+    <input type="password" id="password-input" placeholder="****" inputmode="numeric">
+    <button onclick="checkPassword()">Entrar</button>
+    <p id="error-msg">Senha incorreta.</p>
+  </div>
+</div>
 
 <header class="hero">
   <div class="inner hero-top">
@@ -167,6 +217,34 @@ ul{margin:0;padding:0;list-style:none}
 </main>
 
 <script>
+/* =========================================================
+   0) SISTEMA DE SENHA
+   ========================================================= */
+// Se já logou nesta sessão, esconde a tela de login
+if(sessionStorage.getItem('dash_auth') === 'true') {
+  document.getElementById('login-screen').style.display = 'none';
+}
+
+function checkPassword() {
+  const input = document.getElementById('password-input');
+  const errorMsg = document.getElementById('error-msg');
+  
+  if (input.value === '331') {
+    document.getElementById('login-screen').style.display = 'none';
+    sessionStorage.setItem('dash_auth', 'true'); // Salva a sessão
+  } else {
+    errorMsg.style.display = 'block';
+    input.value = '';
+    input.focus();
+  }
+}
+
+// Permite apertar "Enter" no teclado do celular
+document.getElementById('password-input').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') checkPassword();
+});
+
+
 /* =========================================================
    1) BASE DE DADOS  —  edite apenas este bloco
    ========================================================= */
@@ -265,8 +343,8 @@ document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).
 document.getElementById('txt-recebido').textContent = brl(T.recebido);
 document.getElementById('txt-areceber').textContent = brl(T.saldo);
 
-// Gráfico donut + legenda
-const CORES = { 'Pago':'#059669', 'Em Dia':'#2563eb', 'Em Atraso':'#dc2626' };
+// Gráfico donut + legenda (Cores ajustadas para Dark Mode)
+const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' };
 const centerText = {
   id:'centerText',
   afterDraw(chart){
@@ -276,9 +354,11 @@ const centerText = {
     const y = (chartArea.top + chartArea.bottom) / 2;
     ctx.save();
     ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillStyle='#0f172a'; ctx.font='800 26px -apple-system,Segoe UI,Roboto,sans-serif';
+    ctx.fillStyle='#f8fafc'; // Texto branco no centro
+    ctx.font='800 26px -apple-system,Segoe UI,Roboto,sans-serif';
     ctx.fillText(String(T.contratos), x, y - 9);
-    ctx.fillStyle='#64748b'; ctx.font='700 10px -apple-system,Segoe UI,Roboto,sans-serif';
+    ctx.fillStyle='#94a3b8';
+    ctx.font='700 10px -apple-system,Segoe UI,Roboto,sans-serif';
     ctx.fillText('CONTRATOS', x, y + 14);
     ctx.restore();
   }
@@ -299,7 +379,14 @@ new Chart(document.getElementById('grafico'), {
     responsive:true, maintainAspectRatio:false, cutout:'70%',
     plugins:{
       legend:{ display:false },
-      tooltip:{ callbacks:{ label: c => ` ${c.label}: ${c.parsed} contratos` } }
+      tooltip:{ 
+        backgroundColor: '#1e293b',
+        titleColor: '#f8fafc',
+        bodyColor: '#f8fafc',
+        borderColor: '#334155',
+        borderWidth: 1,
+        callbacks:{ label: c => ` ${c.label}: ${c.parsed} contratos` } 
+      }
     }
   },
   plugins:[centerText]
