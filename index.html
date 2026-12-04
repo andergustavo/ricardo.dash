@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1121">
-<title>Nosredna | OaaS</title>
+<meta name="description" content="A Nosredna assume a gestão operacional da sua carteira de empréstimos. Do controle de parcelas à cobrança. Conheça nossa solução OaaS.">
+<title>Nosredna | Gestão de Empréstimos OaaS</title>
 <style>
 :root {
   --bg: #0b1121;
@@ -12,123 +13,240 @@
   --ink: #f8fafc;
   --muted: #94a3b8;
   --blue: #3b82f6;
+  --green: #10b981;
+  --whatsapp: #25d366;
   --border: #334155;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 body {
   background-color: var(--bg);
   color: var(--ink);
-  height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+}
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* NAVBAR */
+nav {
+  padding: 24px 0;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.05em; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero h1 span { color: var(--blue); }
+.hero p {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto 32px;
+}
+.btn-primary {
+  display: inline-block;
+  background: var(--whatsapp);
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:active { transform: scale(0.98); box-shadow: 0 5px 15px -5px rgba(37, 211, 102, 0.4); }
+.hero-micro {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+  gap: 8px;
 }
-.logo-container { text-align: center; margin-bottom: 40px; }
-h1 {
-  font-size: 3rem;
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  background: linear-gradient(to right, #60a5fa, #a78bfa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 8px;
+
+/* SEÇÃO DE DORES E SOLUÇÃO */
+.section { padding: 60px 0; }
+.section-title { text-align: center; font-size: 1.8rem; font-weight: 800; margin-bottom: 40px; letter-spacing: -0.02em; }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
-.slogan {
-  font-size: 1rem;
-  color: var(--muted);
-  font-weight: 500;
-  letter-spacing: 0.05em;
+@media(min-width: 768px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
 }
-.login-box {
+.card {
   background: var(--card);
   border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: transform 0.2s;
+}
+.card h3 { font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.card p { font-size: 0.95rem; color: var(--muted); }
+.icon-box {
+  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  background: rgba(59, 130, 246, 0.15); color: var(--blue);
+}
+
+/* COMO FUNCIONA */
+.steps { display: flex; flex-direction: column; gap: 20px; }
+@media(min-width: 768px) { .steps { flex-direction: row; } }
+.step { flex: 1; text-align: center; padding: 20px; }
+.step-num {
+  width: 50px; height: 50px; border-radius: 50%; background: var(--blue); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem;
+  margin: 0 auto 16px;
+}
+.step h4 { font-size: 1.1rem; margin-bottom: 8px; }
+.step p { font-size: 0.9rem; color: var(--muted); }
+
+/* DIFERENCIAL OaaS */
+.oaas-box {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border: 1px solid var(--blue);
   border-radius: 20px;
-  padding: 30px 24px;
-  width: 100%;
-  max-width: 380px;
-  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  padding: 40px 24px;
+  text-align: center;
 }
-.login-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
-.input-group { margin-bottom: 16px; }
-.input-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
-.input-group input {
-  width: 100%;
-  padding: 14px;
-  background: #0f172a;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--ink);
-  font-size: 1rem;
-  transition: border-color 0.2s;
+.oaas-box h2 { font-size: 1.6rem; margin-bottom: 16px; }
+.oaas-box p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
+
+/* BOTÃO FLUTUANTE WHATSAPP */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--whatsapp);
+  color: #FFF;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s;
 }
-.input-group input:focus { outline: none; border-color: var(--blue); }
-button {
-  width: 100%;
-  padding: 14px;
-  background: var(--blue);
-  color: #fff;
-  border: none;
-  border-radius: 10px;
-  font-size: 1rem;
-  font-weight: 800;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background 0.2s;
-}
-button:active { background: #2563eb; }
-#error-msg { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 12px; display: none; font-weight: 600; }
-.footer { margin-top: 40px; font-size: 0.75rem; color: #475569; text-align: center; }
+.whatsapp-float:active { transform: scale(0.9); }
+
+/* FOOTER */
+footer { text-align: center; padding: 40px 0 100px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px; }
 </style>
 </head>
 <body>
 
-  <div class="logo-container">
-    <h1>NOSREDNA</h1>
-    <p class="slogan">Gestão inteligente de empréstimos</p>
+  <div class="container">
+    <nav>
+      <div class="logo">NOSREDNA</div>
+    </nav>
+
+    <section class="hero">
+      <h1>Nós gerenciamos sua carteira de empréstimos.<br><span>Você foca em crescer.</span></h1>
+      <p>A Nosredna é uma <strong>OaaS (Outsourcing as a Service)</strong>. Assumimos o controle operacional da sua financeira — do acompanhamento de parcelas à cobrança — para você recuperar seu tempo e reduzir perdas.</p>
+      
+      <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20empr%C3%A9stimos%20da%20Nosredna." class="btn-primary" target="_blank">
+        Falar com um Especialista no WhatsApp
+      </a>
+      
+      <div class="hero-micro">
+        <span>✓ Sem compromisso</span>
+        <span>✓ Atendimento em todo o Brasil</span>
+      </div>
+    </section>
   </div>
 
-  <div class="login-box">
-    <h2>Acesso ao Painel</h2>
-    <div class="input-group">
-      <label>Usuário</label>
-      <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="username">
+  <section class="section" style="background: rgba(255,255,255,0.02);">
+    <div class="container">
+      <h2 class="section-title">Chega de planilhas e processos manuais.</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="icon-box">📉</div>
+          <h3>Controle de Inadimplência</h3>
+          <p>Identificamos atrasos rapidamente e agimos com follow-up ativo. Nossa equipe faz a cobrança e negociação para você receber mais rápido.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">📊</div>
+          <h3>Relatórios em Tempo Real</h3>
+          <p>Esqueça as planilhas do Excel. Acesse um dashboard moderno com o lucro, saldo devedor e saúde da sua carteira na palma da mão.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">⚙️</div>
+          <h3>Operação Ponta a Ponta</h3>
+          <p>Não entregamos apenas um sistema. Entregamos o time operacional que alimenta o sistema e cuida dos seus contratos diariamente.</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛡️</div>
+          <h3>Segurança e Confidencialidade</h3>
+          <p>Seus dados e dos seus clientes tratados com total sigilo, em ambiente restrito com login individual e protegido.</p>
+        </div>
+      </div>
     </div>
-    <div class="input-group">
-      <label>Senha</label>
-      <input type="password" id="password" placeholder="••••" inputmode="numeric" autocomplete="current-password">
-    </div>
-    <button onclick="login()">Entrar no Dashboard</button>
-    <p id="error-msg">Usuário ou senha incorretos.</p>
+  </section>
+
+  <div class="container">
+    <section class="section">
+      <h2 class="section-title">Como a Nosredna atua</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Onboarding</h4>
+          <p>Você nos passa a base de contratos e nós configuramos tudo na plataforma Nosredna.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Operação Contínua</h4>
+          <p>Nossa equipe monitora recebimentos, marca parcelas como pagas e faz a gestão dos atrasos.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Gestão e Follow-up</h4>
+          <p>Você acessa o dashboard para ver os números. Se um contrato atrasa, nós avisamos e ajudamos a resolver.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="oaas-box">
+        <h2>Somos OaaS, não um SaaS.</h2>
+        <p>Softwares (SaaS) apenas te dão ferramentas. A Nosredna (OaaS) entrega a <strong>tranquilidade da gestão feita por especialistas</strong>. Você não precisa aprender a mexer em sistemas complexos, nem contratar um time de TI. Nós fazemos o trabalho duro.</p>
+        <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20entender%20como%20a%20Nosredna%20pode%20gerir%20minha%20carteira." class="btn-primary" target="_blank">
+          Quero terceirizar minha gestão
+        </a>
+      </div>
+    </section>
   </div>
 
-  <p class="footer">© 2026 Nosredna OaaS. Todos os direitos reservados.</p>
+  <footer>
+    <div class="container">
+      <div class="logo" style="font-size: 1.2rem; margin-bottom: 8px;">NOSREDNA</div>
+      <p>© 2026 Nosredna OaaS. Gestão inteligente de empréstimos.</p>
+      <p style="margin-top: 8px; opacity: 0.6;">www.nosredna.com.br</p>
+    </div>
+  </footer>
 
-<script>
-function login() {
-  const user = document.getElementById('username').value.trim();
-  const pass = document.getElementById('password').value;
-  const errorMsg = document.getElementById('error-msg');
+  <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Nosredna%20e%20gostaria%20de%20saber%20mais." class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
 
-  // Autenticação estática (para várias financeiras, basta adicionar novos IFs aqui)
-  if (user === 'Ciriloshow' && pass === '331') {
-    // Salva a sessão no navegador
-    sessionStorage.setItem('nosredna_user', user);
-    sessionStorage.setItem('nosredna_auth', 'true');
-    // Redireciona para o dashboard
-    window.location.href = 'painel.html';
-  } else {
-    errorMsg.style.display = 'block';
-    document.getElementById('password').value = '';
-  }
-}
-
-// Permite logar apertando Enter
-document.getElementById('password').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') login();
-});
-</script>
 </body>
 </html>
