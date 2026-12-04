@@ -117,7 +117,8 @@ ul{margin:0;padding:0;list-style:none}
     </div>
     <div style="text-align:right">
       <span class="hero-pill" id="hero-pill">—</span><br>
-      <a href="index.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a>
+      <!-- MUDANÇA AQUI: O botão de sair agora manda para acesso.html -->
+      <a href="acesso.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a>
     </div>
   </div>
   <div class="inner"><p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p></div>
@@ -177,8 +178,9 @@ ul{margin:0;padding:0;list-style:none}
 /* =========================================================
    0) PROTEÇÃO DE ROTA E CARREGAMENTO DE DADOS
    ========================================================= */
+// MUDANÇA AQUI: Se não estiver logado, manda para acesso.html
 if(sessionStorage.getItem('nosredna_auth') !== 'true') {
-  window.location.href = 'index.html'; // Expulsa quem não logou
+  window.location.href = 'acesso.html'; 
 }
 
 // Tenta pegar os dados do localStorage (caso o usuário já tenha marcado algo como pago antes)
