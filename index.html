@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1121">
-<meta name="description" content="A Nosredna controla suas parcelas, te avisa quem atrasou e entrega relatórios prontos em um painel web completo. Você decide o que fazer com a informação.">
-<title>Nosredna | Controle de empréstimos e relatórios prontos</title>
+<meta name="description" content="A Nosredna controla suas parcelas, te avisa quem atrasou e entrega relatórios prontos em um painel web completo. Controle do início ao fim. Só seu.">
+<title>Nosredna | Controle do início ao fim. Só seu.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  /* ===== BASE ===== */
+  /* ===== RESET E BASE ===== */
   :root {
     --bg: #0b1121;
     --bg-soft: #0f172a;
@@ -17,7 +20,9 @@
     --muted: #94a3b8;
     --blue: #3b82f6;
     --blue-light: #60a5fa;
+    --indigo: #6366f1;
     --green: #10b981;
+    --green-light: #34d399;
     --whatsapp: #25d366;
     --border: #24324a;
     --radius: 16px;
@@ -28,7 +33,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg);
     color: var(--ink);
     line-height: 1.6;
@@ -41,21 +46,123 @@
 
   .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
+  /* ===== LOGOTIPO (CONSTRUÍDO EM CSS) ===== */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--blue), var(--indigo));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 18px -6px rgba(59, 130, 246, 0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .brand-mark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .brand:hover .brand-mark {
+    transform: scale(1.05) rotate(-2deg);
+    box-shadow: 0 10px 24px -6px rgba(59, 130, 246, 0.8);
+  }
+
+  .brand:hover .brand-mark::before {
+    transform: translateX(100%);
+  }
+
+  /* Letra "N" estilizada dentro do quadrado */
+  .brand-mark .n-shape {
+    width: 22px;
+    height: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-mark .n-shape::before,
+  .brand-mark .n-shape::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 3px;
+  }
+
+  /* Barra esquerda do N */
+  .brand-mark .n-shape::before {
+    width: 4px;
+    height: 100%;
+    left: 0;
+    top: 0;
+  }
+
+  /* Barra direita do N (mais alta para dar dinamismo) */
+  .brand-mark .n-shape::after {
+    width: 4px;
+    height: 100%;
+    right: 0;
+    top: 0;
+  }
+
+  /* Diagonal do N */
+  .brand-mark .n-diagonal {
+    position: absolute;
+    width: 4px;
+    height: 118%;
+    background: #fff;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(30deg);
+    border-radius: 3px;
+    z-index: 1;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .brand-name {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, #f8fafc, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .brand-slogan {
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
   /* ===== NAVBAR ===== */
   nav {
     padding: 28px 0;
     display: flex;
     justify-content: center;
     align-items: center;
-  }
-  .logo {
-    font-size: 1.5rem;
-    font-weight: 900;
-    letter-spacing: -0.05em;
-    background: linear-gradient(135deg, #60a5fa, #a78bfa);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 
   /* ===== HERO ===== */
@@ -194,7 +301,7 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue), #6366f1);
+    background: linear-gradient(135deg, var(--blue), var(--indigo));
     color: #fff;
     display: flex;
     align-items: center;
@@ -251,7 +358,7 @@
     font-weight: 700;
   }
   .compare-col.bad h3 { color: #f87171; }
-  .compare-col.good h3 { color: #34d399; }
+  .compare-col.good h3 { color: var(--green-light); }
   .compare-col ul { list-style: none; display: grid; gap: 10px; }
   .compare-col li {
     font-size: 0.92rem;
@@ -260,7 +367,7 @@
     position: relative;
   }
   .compare-col.bad li::before { content: "✕"; position: absolute; left: 0; color: #f87171; font-weight: 700; }
-  .compare-col.good li::before { content: "✓"; position: absolute; left: 0; color: #34d399; font-weight: 700; }
+  .compare-col.good li::before { content: "✓"; position: absolute; left: 0; color: var(--green-light); font-weight: 700; }
   .compare-col li strong { color: var(--ink); }
 
   .compare-cta { text-align: center; }
@@ -338,7 +445,11 @@
     border-top: 1px solid var(--border);
     margin-top: 40px;
   }
-  footer .logo { font-size: 1.2rem; margin-bottom: 10px; display: inline-block; }
+  footer .brand { margin-bottom: 12px; }
+  footer .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
+  footer .brand-mark .n-shape { width: 16px; height: 16px; }
+  footer .brand-name { font-size: 1rem; }
+  footer .brand-slogan { font-size: 0.55rem; }
   footer p { margin-bottom: 6px; }
   footer .small { opacity: 0.55; font-size: 0.78rem; margin-top: 12px; }
 </style>
@@ -347,17 +458,26 @@
 
   <div class="container">
     <nav>
-      <div class="logo">NOSREDNA</div>
+      <a href="#" class="brand" aria-label="Nosredna - Controle do início ao fim">
+        <div class="brand-mark" aria-hidden="true">
+          <div class="n-shape">
+            <div class="n-diagonal"></div>
+          </div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NOSREDNA</span>
+          <span class="brand-slogan">Controle do início ao fim</span>
+        </div>
+      </a>
     </nav>
 
     <!-- HERO -->
     <section class="hero">
       <div class="hero-badge">📊 Controle e relatórios de empréstimos</div>
-      <h1>A gente controla seus empréstimos.<br><span>Você decide o que fazer.</span></h1>
+      <h1>Controle do início ao fim.<br><span>Só seu.</span></h1>
       <p>
-        A Nosredna organiza sua carteira, monitora cada parcela e te avisa quem atrasou.
-        Você recebe relatórios prontos e um painel web completo — tudo na palma da mão,
-        sem precisar mexer em planilha.
+        A Nosredna organiza sua carteira, monitora cada parcela e te entrega relatórios prontos de atraso.
+        Você acessa tudo por um painel web simples e decide o que fazer — com a informação na mão.
       </p>
 
       <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20controle%20de%20empr%C3%A9stimos%20da%20Nosredna." class="btn-primary" target="_blank" rel="noopener">
@@ -499,7 +619,7 @@
 
     <!-- CTA FINAL -->
     <section class="cta-final">
-      <h2>Pronto pra tirar o peso das suas costas?</h2>
+      <h2>Pronto pra ter o controle do início ao fim?</h2>
       <p>Uma conversa de 10 minutos com a gente já te dá clareza de como funciona. Sem enrolação.</p>
       <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Nosredna%20e%20quero%20conversar." class="btn-primary" target="_blank" rel="noopener">
         Chamar no WhatsApp
@@ -510,7 +630,17 @@
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <div class="logo">NOSREDNA</div>
+      <a href="#" class="brand" aria-label="Nosredna">
+        <div class="brand-mark" aria-hidden="true">
+          <div class="n-shape">
+            <div class="n-diagonal"></div>
+          </div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NOSREDNA</span>
+          <span class="brand-slogan">Controle do início ao fim. Só seu.</span>
+        </div>
+      </a>
       <p>© 2026 Nosredna. Controle de empréstimos e relatórios feitos por gente, pra gente.</p>
       <p class="small">www.nosredna.com.br</p>
     </div>
