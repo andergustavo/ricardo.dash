@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1121">
+<meta name="robots" content="noindex, nofollow"> <!-- Impede o Google de achar a tela de login -->
+<title>Acesso Restrito | Nosredna</title>
+<style>
+:root {
+  --bg: #0b1121;
+  --card: #1e293b;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --blue: #3b82f6;
+  --border: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+}
+.logo-container { text-align: center; margin-bottom: 40px; }
+h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+.slogan {
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+.login-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+}
+.login-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
+.input-group { margin-bottom: 16px; }
+.input-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+.input-group input:focus { outline: none; border-color: var(--blue); }
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+button:active { background: #2563eb; }
+#error-msg { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 12px; display: none; font-weight: 600; }
+.footer { margin-top: 40px; font-size: 0.75rem; color: #475569; text-align: center; }
+.back-link { color: var(--muted); text-decoration: none; display: inline-block; margin-top: 15px; font-size: 0.8rem; }
+.back-link:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+
+  <div class="logo-container">
+    <h1>NOSREDNA</h1>
+    <p class="slogan">Gestão inteligente de empréstimos</p>
+  </div>
+
+  <div class="login-box">
+    <h2>Acesso ao Painel</h2>
+    <div class="input-group">
+      <label>Usuário</label>
+      <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="username">
+    </div>
+    <div class="input-group">
+      <label>Senha</label>
+      <input type="password" id="password" placeholder="••••" inputmode="numeric" autocomplete="current-password">
+    </div>
+    <button onclick="login()">Entrar no Dashboard</button>
+    <p id="error-msg">Usuário ou senha incorretos.</p>
+    <div style="text-align: center;">
+      <a href="index.html" class="back-link">← Voltar para o site</a>
+    </div>
+  </div>
+
+<script>
+function login() {
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value;
+  const errorMsg = document.getElementById('error-msg');
+
+  // Autenticação estática
+  if (user === 'Ciriloshow' && pass === '331') {
+    sessionStorage.setItem('nosredna_user', user);
+    sessionStorage.setItem('nosredna_auth', 'true');
+    window.location.href = 'painel.html';
+  } else {
+    errorMsg.style.display = 'block';
+    document.getElementById('password').value = '';
+  }
+}
+
+document.getElementById('password').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') login();
+});
+</script>
+</body>
+</html>
