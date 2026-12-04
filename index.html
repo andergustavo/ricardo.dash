@@ -4,153 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1121">
-<meta name="description" content="A Nosredna assume a gestão operacional da sua carteira de empréstimos. Do controle de parcelas à cobrança. Conheça nossa solução OaaS.">
-<title>Nosredna | Gestão de Empréstimos OaaS</title>
+<meta name="description" content="A Nosredna cuida da gestão dos seus empréstimos: cobrança, controle de parcelas e relatórios. Você só acompanha. Simples assim.">
+<title>Nosredna | A gente cuida dos seus empréstimos</title>
 <style>
-:root {
-  --bg: #0b1121;
-  --card: #1e293b;
-  --ink: #f8fafc;
-  --muted: #94a3b8;
-  --blue: #3b82f6;
-  --green: #10b981;
-  --whatsapp: #25d366;
-  --border: #334155;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-  line-height: 1.6;
-  overflow-x: hidden;
-  background-image: radial-gradient(circle at 10% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
-                    radial-gradient(circle at 90% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
-}
-.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  /* ===== BASE ===== */
+  :root {
+    --bg: #0b1121;
+    --bg-soft: #0f172a;
+    --card: #151f33;
+    --card-hover: #1c2942;
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --green: #10b981;
+    --whatsapp: #25d366;
+    --border: #24324a;
+    --radius: 16px;
+    --shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5);
+  }
 
-/* NAVBAR */
-nav {
-  padding: 24px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.05em; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* HERO SECTION */
-.hero {
-  text-align: center;
-  padding: 60px 0 40px;
-}
-.hero h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  margin-bottom: 20px;
-}
-.hero h1 span { color: var(--blue); }
-.hero p {
-  font-size: 1.1rem;
-  color: var(--muted);
-  max-width: 600px;
-  margin: 0 auto 32px;
-}
-.btn-primary {
-  display: inline-block;
-  background: var(--whatsapp);
-  color: #fff;
-  text-decoration: none;
-  padding: 16px 32px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 1.1rem;
-  box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.btn-primary:active { transform: scale(0.98); box-shadow: 0 5px 15px -5px rgba(37, 211, 102, 0.4); }
-.hero-micro {
-  margin-top: 16px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
+  html { scroll-behavior: smooth; }
 
-/* SEÇÃO DE DORES E SOLUÇÃO */
-.section { padding: 60px 0; }
-.section-title { text-align: center; font-size: 1.8rem; font-weight: 800; margin-bottom: 40px; letter-spacing: -0.02em; }
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-@media(min-width: 768px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-  transition: transform 0.2s;
-}
-.card h3 { font-size: 1.2rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-.card p { font-size: 0.95rem; color: var(--muted); }
-.icon-box {
-  width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-  background: rgba(59, 130, 246, 0.15); color: var(--blue);
-}
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 85% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
 
-/* COMO FUNCIONA */
-.steps { display: flex; flex-direction: column; gap: 20px; }
-@media(min-width: 768px) { .steps { flex-direction: row; } }
-.step { flex: 1; text-align: center; padding: 20px; }
-.step-num {
-  width: 50px; height: 50px; border-radius: 50%; background: var(--blue); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem;
-  margin: 0 auto 16px;
-}
-.step h4 { font-size: 1.1rem; margin-bottom: 8px; }
-.step p { font-size: 0.9rem; color: var(--muted); }
+  .container { max-width: 980px; margin: 0 auto; padding: 0 20px; }
 
-/* DIFERENCIAL OaaS */
-.oaas-box {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
-  border: 1px solid var(--blue);
-  border-radius: 20px;
-  padding: 40px 24px;
-  text-align: center;
-}
-.oaas-box h2 { font-size: 1.6rem; margin-bottom: 16px; }
-.oaas-box p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
+  /* ===== NAVBAR ===== */
+  nav {
+    padding: 28px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
-/* BOTÃO FLUTUANTE WHATSAPP */
-.whatsapp-float {
-  position: fixed;
-  width: 60px;
-  height: 60px;
-  bottom: 24px;
-  right: 24px;
-  background-color: var(--whatsapp);
-  color: #FFF;
-  border-radius: 50px;
-  text-align: center;
-  font-size: 30px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  transition: transform 0.2s;
-}
-.whatsapp-float:active { transform: scale(0.9); }
+  /* ===== HERO ===== */
+  .hero {
+    text-align: center;
+    padding: 40px 0 80px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: var(--blue-light);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--blue); }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.15rem);
+    color: var(--muted);
+    max-width: 620px;
+    margin: 0 auto 36px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--whatsapp);
+    color: #fff;
+    text-decoration: none;
+    padding: 18px 34px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px -8px rgba(37, 211, 102, 0.6);
+  }
+  .btn-primary:active { transform: scale(0.98); }
 
-/* FOOTER */
-footer { text-align: center; padding: 40px 0 100px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 40px; }
+  .hero-micro {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  .hero-micro span { display: flex; align-items: center; gap: 6px; }
+  .hero-micro span::before { content: "✓"; color: var(--green); font-weight: 700; }
+
+  /* ===== SEÇÕES ===== */
+  .section { padding: 70px 0; }
+  .section-title {
+    text-align: center;
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 48px;
+    font-size: 1rem;
+  }
+
+  /* ===== CARDS DE DORES/SOLUÇÃO ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.4);
+    background: var(--card-hover);
+  }
+  .icon-box {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 10px; font-weight: 700; }
+  .card p { font-size: 0.95rem; color: var(--muted); }
+
+  /* ===== COMO FUNCIONA ===== */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 700px) {
+    .steps { grid-template-columns: repeat(3, 1fr); }
+  }
+  .step {
+    text-align: center;
+    padding: 24px 16px;
+    position: relative;
+  }
+  .step-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), #6366f1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.3rem;
+    margin: 0 auto 18px;
+    box-shadow: 0 8px 20px -6px rgba(59, 130, 246, 0.5);
+  }
+  .step h4 { font-size: 1.05rem; margin-bottom: 8px; font-weight: 700; }
+  .step p { font-size: 0.9rem; color: var(--muted); }
+
+  /* ===== COMPARATIVO (OaaS) ===== */
+  .compare-box {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(16, 185, 129, 0.05) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 24px;
+    padding: 48px 28px;
+  }
+  .compare-box h2 {
+    text-align: center;
+    font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .compare-box > p {
+    text-align: center;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 36px;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  @media (min-width: 700px) {
+    .compare-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .compare-col {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+  }
+  .compare-col.bad { border-color: rgba(239, 68, 68, 0.25); }
+  .compare-col.good { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.05); }
+  .compare-col h3 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .compare-col.bad h3 { color: #f87171; }
+  .compare-col.good h3 { color: #34d399; }
+  .compare-col ul { list-style: none; display: grid; gap: 10px; }
+  .compare-col li {
+    font-size: 0.92rem;
+    color: var(--muted);
+    padding-left: 24px;
+    position: relative;
+  }
+  .compare-col.bad li::before { content: "✕"; position: absolute; left: 0; color: #f87171; font-weight: 700; }
+  .compare-col.good li::before { content: "✓"; position: absolute; left: 0; color: #34d399; font-weight: 700; }
+  .compare-col li strong { color: var(--ink); }
+
+  .compare-cta { text-align: center; }
+
+  /* ===== FAQ ===== */
+  .faq-list { display: grid; gap: 12px; max-width: 720px; margin: 0 auto; }
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    transition: border-color 0.2s ease;
+  }
+  .faq-item:hover { border-color: rgba(59, 130, 246, 0.3); }
+  .faq-item summary {
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 1rem;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    font-size: 1.4rem;
+    color: var(--blue);
+    font-weight: 400;
+    transition: transform 0.2s;
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p { margin-top: 12px; color: var(--muted); font-size: 0.95rem; }
+
+  /* ===== CTA FINAL ===== */
+  .cta-final {
+    text-align: center;
+    padding: 80px 0 60px;
+  }
+  .cta-final h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .cta-final p { color: var(--muted); margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* ===== WHATSAPP FLUTUANTE ===== */
+  .whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 24px;
+    right: 24px;
+    background-color: var(--whatsapp);
+    color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .whatsapp-float:hover { transform: scale(1.08); box-shadow: 0 10px 26px rgba(37, 211, 102, 0.5); }
+  .whatsapp-float:active { transform: scale(0.92); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    text-align: center;
+    padding: 48px 0 100px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  footer .logo { font-size: 1.2rem; margin-bottom: 10px; display: inline-block; }
+  footer p { margin-bottom: 6px; }
+  footer .small { opacity: 0.55; font-size: 0.78rem; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -160,92 +352,172 @@ footer { text-align: center; padding: 40px 0 100px; font-size: 0.8rem; color: va
       <div class="logo">NOSREDNA</div>
     </nav>
 
+    <!-- HERO -->
     <section class="hero">
-      <h1>Nós gerenciamos sua carteira de empréstimos.<br><span>Você foca em crescer.</span></h1>
-      <p>A Nosredna é uma <strong>OaaS (Outsourcing as a Service)</strong>. Assumimos o controle operacional da sua financeira — do acompanhamento de parcelas à cobrança — para você recuperar seu tempo e reduzir perdas.</p>
-      
-      <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20empr%C3%A9stimos%20da%20Nosredna." class="btn-primary" target="_blank">
-        Falar com um Especialista no WhatsApp
+      <div class="hero-badge">💼 Gestão de empréstimos sob medida</div>
+      <h1>A gente cuida dos seus empréstimos.<br><span>Você cuida de crescer.</span></h1>
+      <p>
+        A Nosredna assume a parte chata do seu negócio: controlar parcelas, cobrar quem atrasou
+        e te mostrar os números em um painel simples. Você ganha tempo e para de perder dinheiro.
+      </p>
+
+      <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20gest%C3%A3o%20de%20empr%C3%A9stimos%20da%20Nosredna." class="btn-primary" target="_blank" rel="noopener">
+        Falar com um especialista agora
       </a>
-      
+
       <div class="hero-micro">
-        <span>✓ Sem compromisso</span>
-        <span>✓ Atendimento em todo o Brasil</span>
+        <span>Sem compromisso</span>
+        <span>Atendemos todo o Brasil</span>
+        <span>Seus dados seguros</span>
       </div>
     </section>
   </div>
 
+  <!-- SEÇÃO DE BENEFÍCIOS -->
   <section class="section" style="background: rgba(255,255,255,0.02);">
     <div class="container">
-      <h2 class="section-title">Chega de planilhas e processos manuais.</h2>
+      <h2 class="section-title">Chega de planilha e dor de cabeça</h2>
+      <p class="section-sub">Você não precisa aprender sistema novo nem contratar mais gente. A gente faz o trabalho por você.</p>
+
       <div class="grid">
         <div class="card">
-          <div class="icon-box">📉</div>
-          <h3>Controle de Inadimplência</h3>
-          <p>Identificamos atrasos rapidamente e agimos com follow-up ativo. Nossa equipe faz a cobrança e negociação para você receber mais rápido.</p>
+          <div class="icon-box">💰</div>
+          <h3>Cobrança feita por nós</h3>
+          <p>A gente identifica quem atrasou e entra em contato. Você recebe mais rápido sem precisar ligar pra ninguém.</p>
         </div>
         <div class="card">
-          <div class="icon-box">📊</div>
-          <h3>Relatórios em Tempo Real</h3>
-          <p>Esqueça as planilhas do Excel. Acesse um dashboard moderno com o lucro, saldo devedor e saúde da sua carteira na palma da mão.</p>
+          <div class="icon-box">📱</div>
+          <h3>Painel simples no celular</h3>
+          <p>Abra e veja em segundos quanto entrou, quanto falta receber e como está sua carteira. Sem mistério, sem termo técnico.</p>
         </div>
         <div class="card">
-          <div class="icon-box">⚙️</div>
-          <h3>Operação Ponta a Ponta</h3>
-          <p>Não entregamos apenas um sistema. Entregamos o time operacional que alimenta o sistema e cuida dos seus contratos diariamente.</p>
+          <div class="icon-box">🤝</div>
+          <h3>Um time cuidando de tudo</h3>
+          <p>Não entregamos só um sistema. Entregamos pessoas de verdade atualizando seus contratos todos os dias.</p>
         </div>
         <div class="card">
-          <div class="icon-box">🛡️</div>
-          <h3>Segurança e Confidencialidade</h3>
-          <p>Seus dados e dos seus clientes tratados com total sigilo, em ambiente restrito com login individual e protegido.</p>
+          <div class="icon-box">🔒</div>
+          <h3>Sigilo total</h3>
+          <p>Seus dados e os dos seus clientes ficam protegidos. Cada usuário acessa só o que deve ver.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- COMO FUNCIONA -->
   <div class="container">
     <section class="section">
-      <h2 class="section-title">Como a Nosredna atua</h2>
+      <h2 class="section-title">Como funciona na prática</h2>
+      <p class="section-sub">Do primeiro contato ao dia a dia, é simples assim:</p>
+
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
-          <h4>Onboarding</h4>
-          <p>Você nos passa a base de contratos e nós configuramos tudo na plataforma Nosredna.</p>
+          <h4>Você nos passa seus contratos</h4>
+          <p>A gente organiza tudo dentro da plataforma da Nosredna, sem você mexer em nada.</p>
         </div>
         <div class="step">
           <div class="step-num">2</div>
-          <h4>Operação Contínua</h4>
-          <p>Nossa equipe monitora recebimentos, marca parcelas como pagas e faz a gestão dos atrasos.</p>
+          <h4>A gente assume o dia a dia</h4>
+          <p>Marcamos pagamentos, avisamos atrasos e cuidamos da cobrança pra você.</p>
         </div>
         <div class="step">
           <div class="step-num">3</div>
-          <h4>Gestão e Follow-up</h4>
-          <p>Você acessa o dashboard para ver os números. Se um contrato atrasa, nós avisamos e ajudamos a resolver.</p>
+          <h4>Você só acompanha</h4>
+          <p>Entra no painel quando quiser, vê os números e fica tranquilo. A operação é nossa.</p>
         </div>
       </div>
     </section>
 
+    <!-- COMPARATIVO OaaS -->
     <section class="section">
-      <div class="oaas-box">
-        <h2>Somos OaaS, não um SaaS.</h2>
-        <p>Softwares (SaaS) apenas te dão ferramentas. A Nosredna (OaaS) entrega a <strong>tranquilidade da gestão feita por especialistas</strong>. Você não precisa aprender a mexer em sistemas complexos, nem contratar um time de TI. Nós fazemos o trabalho duro.</p>
-        <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20entender%20como%20a%20Nosredna%20pode%20gerir%20minha%20carteira." class="btn-primary" target="_blank">
-          Quero terceirizar minha gestão
-        </a>
+      <div class="compare-box">
+        <h2>A diferença entre um sistema e a Nosredna</h2>
+        <p>
+          Um software sozinho não resolve. Ele te dá a ferramenta — mas quem usa a ferramenta?
+          É aí que a Nosredna entra.
+        </p>
+
+        <div class="compare-grid">
+          <div class="compare-col bad">
+            <h3>❌ Só um sistema</h3>
+            <ul>
+              <li>Você <strong>aprende</strong> a mexer na ferramenta</li>
+              <li>Você <strong>cobra</strong> quem atrasou</li>
+              <li>Você <strong>atualiza</strong> os contratos</li>
+              <li>Você <strong>contrata</strong> mais gente</li>
+              <li>Você <strong>perde tempo</strong> com o operacional</li>
+            </ul>
+          </div>
+          <div class="compare-col good">
+            <h3>✅ Com a Nosredna</h3>
+            <ul>
+              <li>A gente <strong>opera</strong> a ferramenta por você</li>
+              <li>A gente <strong>cobra</strong> quem atrasou</li>
+              <li>A gente <strong>atualiza</strong> seus contratos</li>
+              <li>Você <strong>não contrata</strong> ninguém a mais</li>
+              <li>Você <strong>foca em crescer</strong> o negócio</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-cta">
+          <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20entender%20como%20a%20Nosredna%20pode%20cuidar%20da%20minha%20carteira." class="btn-primary" target="_blank" rel="noopener">
+            Quero que a Nosredna cuide da minha carteira
+          </a>
+        </div>
       </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <h2 class="section-title">Perguntas frequentes</h2>
+      <p class="section-sub">As dúvidas que todo mundo pergunta antes de começar.</p>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Preciso instalar algo no meu computador?</summary>
+          <p>Não. A plataforma da Nosredna funciona direto no navegador do seu celular ou computador. A gente cuida de toda a parte técnica.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Meus dados e os dos meus clientes ficam seguros?</summary>
+          <p>Sim. Cada usuário tem seu próprio acesso protegido por senha. Ninguém vê o que não deve ver.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quanto custa o serviço?</summary>
+          <p>Depende do tamanho da sua carteira e do que você quer que a gente cuide. Chama no WhatsApp que a gente faz um orçamento sem compromisso.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Em quanto tempo começa a funcionar?</summary>
+          <p>Em poucos dias. Você nos envia os contratos e logo em seguida já começa a ver tudo funcionando no painel.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+      <h2>Pronto pra tirar o peso das suas costas?</h2>
+      <p>Conversa de 10 minutos com a gente já te dá clareza de como funciona. Sem enrolação.</p>
+      <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Nosredna%20e%20quero%20conversar." class="btn-primary" target="_blank" rel="noopener">
+        Chamar no WhatsApp
+      </a>
     </section>
   </div>
 
+  <!-- FOOTER -->
   <footer>
     <div class="container">
-      <div class="logo" style="font-size: 1.2rem; margin-bottom: 8px;">NOSREDNA</div>
-      <p>© 2026 Nosredna OaaS. Gestão inteligente de empréstimos.</p>
-      <p style="margin-top: 8px; opacity: 0.6;">www.nosredna.com.br</p>
+      <div class="logo">NOSREDNA</div>
+      <p>© 2026 Nosredna. Gestão de empréstimos feita por gente, pra gente.</p>
+      <p class="small">www.nosredna.com.br</p>
     </div>
   </footer>
 
-  <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Nosredna%20e%20gostaria%20de%20saber%20mais." class="whatsapp-float" target="_blank" aria-label="Falar no WhatsApp">
-    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <!-- WHATSAPP FLUTUANTE -->
+  <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20vi%20o%20site%20da%20Nosredna%20e%20gostaria%20de%20saber%20mais." class="whatsapp-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
   </a>
 
 </body>
