@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1121">
+<title>NOSREDNA — Logotipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     INSTRUÇÕES DE USO:
+     1. Abra esta página no navegador
+     2. O quadrado cinza é a área do print (100vmin)
+     3. Use Ctrl/Cmd + Shift + S (Firefox) ou Win+Shift+S
+     4. Para perfil do Insta: printe só a marca "N"
+     5. Para post no feed: printe o quadrado inteiro
+     ============================================ */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #05070f;
+    display: grid;
+    place-items: center;
+    /* Fundo geral (fora do quadrado) — mais escuro pra dar destaque */
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 60%);
+  }
+
+  /* ============================================
+     ÁREA DO PRINT — Quadrado perfeito 1:1
+     ============================================ */
+  .square {
+    width: 100vmin;
+    height: 100vmin;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #0b1121;
+    background-image:
+      radial-gradient(circle at 50% 40%, rgba(59, 130, 246, 0.18) 0%, transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+      radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+  }
+
+  /* Textura sutil de pontos no fundo do quadrado (dá profundidade) */
+  .square::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 3vmin 3vmin;
+    opacity: 0.4;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 80%);
+  }
+
+  /* ============================================
+     LOGOTIPO
+     ============================================ */
+  .logo {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5vmin;
+  }
+
+  /* Marca "N" — quadrado com gradiente e brilho */
+  .brand-mark {
+    width: 34vmin;
+    height: 34vmin;
+    border-radius: 7vmin;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 4vmin 10vmin -2vmin rgba(59, 130, 246, 0.55),
+      0 0 0 0.3vmin rgba(255, 255, 255, 0.06),
+      inset 0 1vmin 2vmin rgba(255, 255, 255, 0.1);
+  }
+
+  /* Brilho diagonal no canto (profundidade) */
+  .brand-mark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 60%);
+  }
+
+  /* Glow suave atrás da marca */
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.4) 0%, transparent 60%);
+    z-index: -1;
+    filter: blur(4vmin);
+  }
+
+  /* Letra "N" geométrica (3 barras) */
+  .n-shape {
+    width: 17vmin;
+    height: 17vmin;
+    position: relative;
+    z-index: 1;
+  }
+
+  .n-shape::before,
+  .n-shape::after {
+    content: '';
+    position: absolute;
+    background: #ffffff;
+    border-radius: 0.6vmin;
+    width: 3vmin;
+    height: 100%;
+    top: 0;
+    box-shadow: 0 0 1vmin rgba(255, 255, 255, 0.2);
+  }
+
+  .n-shape::before { left: 0; }
+  .n-shape::after  { right: 0; }
+
+  .n-diagonal {
+    position: absolute;
+    width: 3vmin;
+    height: 118%;
+    background: #ffffff;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(30deg);
+    border-radius: 0.6vmin;
+    z-index: 1;
+    box-shadow: 0 0 1vmin rgba(255, 255, 255, 0.2);
+  }
+
+  /* Nome NOSREDNA */
+  .brand-name {
+    font-size: 11vmin;
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+  }
+
+  /* Slogan */
+  .brand-slogan {
+    font-size: 2.6vmin;
+    color: #94a3b8;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-align: center;
+    padding-left: 0.28em; /* compensa o letter-spacing */
+    margin-top: -2vmin;
+    position: relative;
+  }
+
+  /* Linha decorativa abaixo do slogan */
+  .brand-slogan::after {
+    content: '';
+    display: block;
+    width: 12vmin;
+    height: 0.3vmin;
+    background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+    margin: 2vmin auto 0;
+    border-radius: 1vmin;
+  }
+
+  /* ============================================
+     AJUSTE PARA TELAS MUITO PEQUENAS
+     (o quadrado ainda cabe, mas prioriza a marca)
+     ============================================ */
+  @media (max-width: 500px) {
+    .logo { gap: 4vmin; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ÁREA DO PRINT (100vmin = sempre um quadrado perfeito) -->
+  <div class="square">
+
+    <div class="logo">
+
+      <!-- Marca "N" -->
+      <div class="brand-mark" aria-label="Logotipo Nosredna">
+        <div class="n-shape">
+          <div class="n-diagonal"></div>
+        </div>
+      </div>
+
+      <!-- Nome -->
+      <div class="brand-name">NOSREDNA</div>
+
+      <!-- Slogan -->
+      <div class="brand-slogan">Controle do início ao fim. Só seu.</div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
