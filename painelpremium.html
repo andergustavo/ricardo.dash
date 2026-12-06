@@ -25,17 +25,72 @@ body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-fami
 h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* HEADER */
-.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 30px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); }
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.hero h1{font-size:1.3rem;font-weight:800;margin-top:4px}
-.welcome { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 2px; display: block;}
-.hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
-.logout-btn { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; padding:6px 12px; border-radius:8px; font-size:0.75rem; text-decoration:none; }
-.btn-header-clientes { background:rgba(59, 130, 246, 0.2); border:1px solid rgba(59, 130, 246, 0.4); color:#93c5fd; padding:6px 12px; border-radius:8px; font-size:0.75rem; font-weight:700; cursor:pointer; margin-right:8px; transition:all 0.2s; }
-.btn-header-clientes:hover { background:rgba(59, 130, 246, 0.3); color:#fff; }
+/* =========================================================
+   NOVO CABEÇALHO (HEADER) EXECUTIVO
+   ========================================================= */
+.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:20px 0 25px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); }
+.hero-top{display:flex; flex-direction:column; gap:16px;}
 
-/* KPIS */
+@media(min-width: 760px) {
+  .hero-top { flex-direction: row; align-items: flex-start; justify-content: space-between; }
+}
+
+/* Lado Esquerdo: Perfil e Status */
+.header-left { display: flex; flex-direction: column; gap: 10px; }
+.user-profile { display: flex; align-items: center; gap: 12px; }
+.user-avatar { 
+  width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #000; 
+  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.3rem;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+}
+.user-info-text { display: flex; flex-direction: column; line-height: 1.2; }
+.welcome { font-size: 0.9rem; color: #fff; font-weight: 700; }
+.premium-badge { 
+  display: inline-block; background: rgba(234, 179, 8, 0.2); color: var(--gold); 
+  font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 4px; 
+  letter-spacing: 0.05em; margin-top: 2px; border: 1px solid rgba(234, 179, 8, 0.4);
+}
+.sync-status { 
+  display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--muted); font-weight: 600; 
+}
+.sync-dot { 
+  width: 8px; height: 8px; border-radius: 50%; background: var(--green); 
+  box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; 
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Lado Direito: Ações e Resumo Financeiro */
+.header-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+@media(min-width: 760px) { .header-right { align-items: flex-end; } }
+
+.header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-header-action { 
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; 
+  padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; 
+  cursor: pointer; transition: all 0.2s; text-decoration: none; border: 1px solid transparent;
+}
+.btn-header-action.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(59,130,246,0.3); }
+.btn-header-action.btn-primary:hover { background: #2563eb; }
+.btn-header-action.btn-outline { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); color: var(--ink); }
+.btn-header-action.btn-outline:hover { background: rgba(255,255,255,0.1); }
+.btn-header-action.btn-outline.danger { border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
+.btn-header-action.btn-outline.danger:hover { background: rgba(239, 68, 68, 0.1); }
+
+.header-summary { 
+  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); 
+  padding: 8px 16px; border-radius: 99px; font-size: 0.8rem; color: var(--muted);
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.header-summary strong { color: var(--ink); font-weight: 800; }
+.summary-divider { width: 1px; height: 14px; background: rgba(255,255,255,0.2); }
+
+/* =========================================================
+   RESTO DO LAYOUT (MANTIDO)
+   ========================================================= */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow);}
@@ -44,14 +99,12 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);}
 .kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)} .kpi-value.purple{color:var(--purple)}
 
-/* BOTÕES */
 .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 @media(max-width:480px) { .action-buttons { grid-template-columns: 1fr; } }
 .btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: all 0.2s; }
 .btn-primary-action { background: var(--blue); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
 .btn-green-action { background: var(--green); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
 
-/* CARDS E GRÁFICOS */
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px;}
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -71,7 +124,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .leg-name{font-weight:700}
 
-/* LISTAS */
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:14px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item-main{flex:1; min-width: 0;}
@@ -156,21 +208,37 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 
 <header class="hero">
   <div class="inner hero-top">
-    <div>
-      <span class="welcome" id="welcome-msg">Bem-vindo(a)</span>
-      <p style="font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:#93c5fd; font-weight:700;">Painel Premium</p>
-      <h1>Carteira de Empréstimos</h1>
-    </div>
-    <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:10px;">
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn-header-clientes" onclick="abrirTelaClientes()">👥 Controle de Clientes</button>
-        <a href="acesso.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a>
+    
+    <!-- LADO ESQUERDO: PERFIL -->
+    <div class="header-left">
+      <div class="user-profile">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info-text">
+          <span class="welcome" id="welcome-msg">Bem-vindo(a),</span>
+          <span class="premium-badge">PREMIUM</span>
+        </div>
       </div>
-      <span class="hero-pill" id="hero-pill">—</span>
+      <div class="sync-status">
+        <div class="sync-dot"></div> Sincronizado em tempo real
+      </div>
     </div>
-  </div>
-  <div class="inner">
-    <p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p>
+
+    <!-- LADO DIREITO: AÇÕES E RESUMO -->
+    <div class="header-right">
+      <div class="header-actions">
+        <button type="button" class="btn-header-action btn-primary" onclick="abrirModalContrato()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo
+        </button>
+        <button type="button" class="btn-header-action btn-outline" onclick="abrirTelaClientes()">👥 Clientes</button>
+        <a href="acesso.html" class="btn-header-action btn-outline danger" onclick="sessionStorage.clear()">Sair</a>
+      </div>
+      
+      <!-- Resumo atualizado via JS -->
+      <div class="header-summary" id="header-summary">
+        Carregando dados...
+      </div>
+    </div>
+
   </div>
 </header>
 
@@ -179,7 +247,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 
   <div class="action-buttons">
     <button type="button" class="btn-action btn-primary-action" onclick="abrirModalContrato()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo Contrato</button>
-    <button type="button" class="btn-action btn-green-action" onclick="abrirCalculadora()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line></svg> Simulador</button>
+    <button type="button" class="btn-action btn-green-action" onclick="abrirCalculadora()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line></svg> Simulador de Proposta</button>
   </div>
 
   <section class="card" style="margin-top:16px">
@@ -325,7 +393,11 @@ const db = getFirestore(app);
 let currentUser = sessionStorage.getItem('nosredna_user');
 if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.location.href = 'acesso.html'; }
 currentUser = currentUser.trim(); 
-document.getElementById('welcome-msg').innerText = `Bem-vindo(a), ${currentUser}`;
+
+// Preenche o cabeçalho com o nome e avatar
+const nomeCapitalizado = currentUser.charAt(0).toUpperCase() + currentUser.slice(1);
+document.getElementById('welcome-msg').innerText = `Bem-vindo, ${nomeCapitalizado}`;
+document.getElementById('user-avatar').innerText = currentUser.charAt(0).toUpperCase();
 
 let DADOS = []; 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
@@ -423,7 +495,6 @@ window.salvarContrato = async function(e) {
   }
 }
 
-// REGISTRAR PAGAMENTO DE JUROS
 window.registrarJuros = async function(docId) {
   const item = DADOS.find(d => d.docId === docId);
   if (!item) return;
@@ -559,9 +630,14 @@ function initDashboard() {
   });
   const G = s => GRUPOS.find(x => x.status === s);
 
+  // Atualiza o Resumo do Cabeçalho
+  document.getElementById('header-summary').innerHTML = `
+    Saldo: <strong style="color:var(--red)">${brl(T.saldo)}</strong> 
+    <div class="summary-divider"></div> 
+    Contratos: <strong>${T.contratos}</strong>
+  `;
+
   // KPIs
-  document.getElementById('hero-pill').textContent = `${T.contratos} contratos`; 
-  document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
   document.getElementById('kpis').innerHTML = `
     <div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div>
     <div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div>
@@ -639,8 +715,6 @@ function initDashboard() {
   // =========================================================
   // RENDERIZAÇÃO DOS NOVOS GRÁFICOS AVANÇADOS
   // =========================================================
-
-  // 1. Gráfico de Aging (Atrasos)
   const atrasados = DADOS.filter(d => d.status === 'Em Atraso');
   const faixas = { '1-30 dias': 0, '31-60 dias': 0, '61-90 dias': 0, '+90 dias': 0 };
   
@@ -676,7 +750,6 @@ function initDashboard() {
     });
   } catch (e) { console.error("Erro gráfico Aging:", e); }
 
-  // 2. Gráfico de Composição (Capital x Juros)
   const totalCapital = soma(DADOS, 'valor');
   const totalJuros = soma(DADOS, 'juros');
 
@@ -699,18 +772,14 @@ function initDashboard() {
     });
   } catch (e) { console.error("Erro gráfico Composição:", e); }
 
-  // 3. Gráfico de Evolução de Recebimentos (Mensal)
   const recebimentosPorMes = {};
-  
   DADOS.filter(d => d.status === 'Pago').forEach(d => {
-    // Agrupa pelo mês/ano do vencimento
     const partes = d.venc.split('/');
-    const mesAno = `${partes[1]}/${partes[2]}`; // MM/YYYY
+    const mesAno = `${partes[1]}/${partes[2]}`; 
     if (!recebimentosPorMes[mesAno]) recebimentosPorMes[mesAno] = 0;
     recebimentosPorMes[mesAno] += d.pago;
   });
 
-  // Ordena cronologicamente
   const labelsEvolucao = Object.keys(recebimentosPorMes).sort((a,b) => {
     const [mesA, anoA] = a.split('/');
     const [mesB, anoB] = b.split('/');
