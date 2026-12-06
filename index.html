@@ -10,300 +10,85 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  /* ===== RESET E BASE ===== */
   :root {
-    --bg: #080d18;
-    --bg-soft: #0c1322;
-    --card: #101a2b;
-    --ink: #f1f5f9;
-    --muted: #8b9bb4;
-    --blue: #3b82f6;
-    --blue-light: #60a5fa;
-    --indigo: #6366f1;
-    --green: #10b981;
-    --whatsapp: #25d366;
-    --border: rgba(59, 130, 246, 0.14);
-    --border-soft: rgba(255, 255, 255, 0.07);
+    --bg: #080d18; --bg-soft: #0c1322; --card: #101a2b; --ink: #f1f5f9;
+    --muted: #8b9bb4; --blue: #3b82f6; --blue-light: #60a5fa; --indigo: #6366f1;
+    --green: #10b981; --whatsapp: #25d366; --border: rgba(59, 130, 246, 0.14); --border-soft: rgba(255, 255, 255, 0.07);
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    overflow-x: hidden;
-    background-image:
-      radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18) 0%, transparent 55%),
-      radial-gradient(circle at 90% 100%, rgba(99, 102, 241, 0.10) 0%, transparent 50%);
-    background-attachment: fixed;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    background-color: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18) 0%, transparent 55%), radial-gradient(circle at 90% 100%, rgba(99, 102, 241, 0.10) 0%, transparent 50%);
+    background-attachment: fixed; min-height: 100vh; display: flex; flex-direction: column;
   }
-
   .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-  /* ===== LOGOTIPO (CONSTRUÍDO EM CSS) — INALTERADO ===== */
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--ink);
-  }
-
-  .brand-mark {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--blue), var(--indigo));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 6px 18px -6px rgba(59, 130, 246, 0.6);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    flex-shrink: 0;
-  }
-
-  .brand-mark::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
-    transform: translateX(-100%);
-    transition: transform 0.5s ease;
-  }
-
-  .brand:hover .brand-mark {
-    transform: scale(1.05) rotate(-2deg);
-    box-shadow: 0 10px 24px -6px rgba(59, 130, 246, 0.8);
-  }
-
+  /* LOGO E NAV */
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand-mark { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--indigo)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; box-shadow: 0 6px 18px -6px rgba(59, 130, 246, 0.6); transition: transform 0.3s ease, box-shadow 0.3s ease; flex-shrink: 0; }
+  .brand-mark::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%); transform: translateX(-100%); transition: transform 0.5s ease; }
+  .brand:hover .brand-mark { transform: scale(1.05) rotate(-2deg); box-shadow: 0 10px 24px -6px rgba(59, 130, 246, 0.8); }
   .brand:hover .brand-mark::before { transform: translateX(100%); }
-
   .brand-mark .n-shape { width: 22px; height: 22px; position: relative; z-index: 1; }
-
-  .brand-mark .n-shape::before,
-  .brand-mark .n-shape::after {
-    content: '';
-    position: absolute;
-    background: #fff;
-    border-radius: 3px;
-  }
-
+  .brand-mark .n-shape::before, .brand-mark .n-shape::after { content: ''; position: absolute; background: #fff; border-radius: 3px; }
   .brand-mark .n-shape::before { width: 4px; height: 100%; left: 0; top: 0; }
   .brand-mark .n-shape::after { width: 4px; height: 100%; right: 0; top: 0; }
-
-  .brand-mark .n-diagonal {
-    position: absolute;
-    width: 4px;
-    height: 118%;
-    background: #fff;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) rotate(30deg);
-    border-radius: 3px;
-    z-index: 1;
-  }
-
+  .brand-mark .n-diagonal { position: absolute; width: 4px; height: 118%; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(30deg); border-radius: 3px; z-index: 1; }
   .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-name { font-weight: 900; font-size: 1.35rem; letter-spacing: -0.04em; background: linear-gradient(135deg, #f8fafc, #cbd5e1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .brand-slogan { font-size: 0.65rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  nav { padding: 32px 0; display: flex; justify-content: center; align-items: center; }
 
-  .brand-name {
-    font-weight: 900;
-    font-size: 1.35rem;
-    letter-spacing: -0.04em;
-    background: linear-gradient(135deg, #f8fafc, #cbd5e1);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .brand-slogan {
-    font-size: 0.65rem;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  /* ===== NAVBAR ===== */
-  nav {
-    padding: 32px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  /* ===== HERO ===== */
+  /* HERO */
   .hero { padding: 64px 0 96px; }
+  .hero-content { max-width: 680px; margin: 0 auto; text-align: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 9px; background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(59, 130, 246, 0.25); color: var(--blue-light); padding: 7px 16px; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; margin-bottom: 30px; }
+  .hero-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-light); box-shadow: 0 0 10px var(--blue-light); }
+  .hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; margin-bottom: 22px; }
+  .hero h1 span { background: linear-gradient(135deg, var(--blue-light), var(--indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { font-size: clamp(1rem, 2.4vw, 1.1rem); color: var(--muted); max-width: 560px; margin: 0 auto 40px; }
 
-  .hero-content {
-    max-width: 680px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    background: rgba(59, 130, 246, 0.10);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    color: var(--blue-light);
-    padding: 7px 16px;
-    border-radius: 100px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    margin-bottom: 30px;
-  }
-
-  .hero-badge::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--blue-light);
-    box-shadow: 0 0 10px var(--blue-light);
-  }
-
-  .hero h1 {
-    font-size: clamp(2.1rem, 5.6vw, 3.4rem);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-    margin-bottom: 22px;
-  }
-
-  .hero h1 span {
-    background: linear-gradient(135deg, var(--blue-light), var(--indigo));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero p {
-    font-size: clamp(1rem, 2.4vw, 1.1rem);
-    color: var(--muted);
-    max-width: 560px;
-    margin: 0 auto 40px;
-  }
-
-  /* ===== BOTÃO WHATSAPP (ÚNICO) ===== */
-  .btn-wa {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-    background: var(--whatsapp);
-    color: #fff;
-    text-decoration: none;
-    padding: 18px 38px;
-    border-radius: 14px;
-    font-weight: 700;
-    font-size: 1.05rem;
-    box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.45);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .btn-wa:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 38px -8px rgba(37, 211, 102, 0.6);
-  }
-
+  /* BOTÕES */
+  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-wa { display: inline-flex; align-items: center; gap: 11px; background: var(--whatsapp); color: #fff; text-decoration: none; padding: 18px 38px; border-radius: 14px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.45); transition: transform 0.2s ease, box-shadow 0.2s ease; border: none; cursor: pointer; }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 16px 38px -8px rgba(37, 211, 102, 0.6); }
   .btn-wa:active { transform: scale(0.98); }
   .btn-wa svg { width: 22px; height: 22px; }
 
-  /* ===== TRUST LINE ===== */
-  .trust {
-    margin-top: 30px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 30px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
+  .btn-outline { display: inline-flex; align-items: center; gap: 11px; background: transparent; color: var(--ink); border: 1px solid var(--border); text-decoration: none; padding: 18px 38px; border-radius: 14px; font-weight: 700; font-size: 1.05rem; transition: all 0.2s ease; cursor: pointer; }
+  .btn-outline:hover { background: var(--card); border-color: var(--blue); }
 
+  .trust { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; font-size: 0.85rem; color: var(--muted); }
   .trust span { display: inline-flex; align-items: center; gap: 7px; }
+  .trust span::before { content: "✓"; color: var(--green); font-weight: 800; font-size: 0.78rem; }
 
-  .trust span::before {
-    content: "✓";
-    color: var(--green);
-    font-weight: 800;
-    font-size: 0.78rem;
-  }
-
-  /* ===== PILARES (3) ===== */
+  /* PILARES */
   .pillars { padding: 0 0 100px; }
-
-  .pillar-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1px;
-    background: var(--border-soft);
-    border: 1px solid var(--border-soft);
-    border-radius: 20px;
-    overflow: hidden;
-  }
-
-  @media (min-width: 720px) {
-    .pillar-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-
-  .pillar {
-    background: var(--bg-soft);
-    padding: 34px 26px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 6px;
-    transition: background 0.25s ease;
-  }
-
+  .pillar-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 20px; overflow: hidden; }
+  @media (min-width: 720px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
+  .pillar { background: var(--bg-soft); padding: 34px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; transition: background 0.25s ease; }
   .pillar:hover { background: var(--card); }
+  .pillar .p-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(59, 130, 246, 0.18); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 6px; }
+  .pillar h3 { font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+  .pillar p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; max-width: 220px; }
 
-  .pillar .p-icon {
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    background: rgba(59, 130, 246, 0.10);
-    border: 1px solid rgba(59, 130, 246, 0.18);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    margin-bottom: 6px;
-  }
+  /* MODAL DE CADASTRO */
+  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); position: relative; }
+  .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+  .modal-box h2 { font-size: 1.4rem; margin-bottom: 20px; text-align: center; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
+  .form-group input { width: 100%; padding: 12px 14px; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font-size: 1rem; }
+  .form-group input:focus { outline: none; border-color: var(--blue); }
+  .btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  .btn-submit:hover { background: #2563eb; }
+  #msg-erro { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 10px; display: none; }
 
-  .pillar h3 {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .pillar p {
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.5;
-    max-width: 220px;
-  }
-
-  /* ===== FOOTER ===== */
-  footer {
-    border-top: 1px solid var(--border-soft);
-    padding: 56px 0 64px;
-    text-align: center;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-top: auto;
-  }
-
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border-soft); padding: 56px 0 64px; text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: auto; }
   footer .brand { margin-bottom: 18px; }
   footer .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
   footer .brand-mark .n-shape { width: 16px; height: 16px; }
@@ -311,24 +96,14 @@
   footer .brand-slogan { font-size: 0.55rem; }
   footer p { margin-bottom: 4px; }
   footer .small { opacity: 0.5; font-size: 0.78rem; margin-top: 10px; }
-
-  @media (max-width: 480px) {
-    .hero { padding: 44px 0 72px; }
-    .pillars { padding-bottom: 72px; }
-    .btn-wa { width: 100%; justify-content: center; }
-  }
 </style>
 </head>
 <body>
 
   <div class="container">
     <nav>
-      <a href="#" class="brand" aria-label="Nosredna - Controle do início ao fim">
-        <div class="brand-mark" aria-hidden="true">
-          <div class="n-shape">
-            <div class="n-diagonal"></div>
-          </div>
-        </div>
+      <a href="#" class="brand">
+        <div class="brand-mark"><div class="n-shape"><div class="n-diagonal"></div></div></div>
         <div class="brand-text">
           <span class="brand-name">NOSREDNA</span>
           <span class="brand-slogan">Controle do início ao fim</span>
@@ -337,26 +112,20 @@
     </nav>
   </div>
 
-  <!-- HERO -->
   <section class="hero">
     <div class="container">
       <div class="hero-content">
         <div class="hero-badge">Serviço de controle de empréstimos</div>
-
         <h1>Cuidamos do operacional.<br><span>Você cuida das decisões.</span></h1>
+        <p>A Nosredna organiza sua carteira, monitora cada parcela e entrega relatórios prontos. Você recebe a informação — e decide o que fazer.</p>
 
-        <p>
-          A Nosredna organiza sua carteira, monitora cada parcela e entrega relatórios prontos.
-          Você recebe a informação — e decide o que fazer.
-        </p>
-
-        <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o%20de%20controle%20de%20empr%C3%A9stimos%20da%20Nosredna."
-           class="btn-wa" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-          </svg>
-          Falar no WhatsApp
-        </a>
+        <div class="btn-group">
+          <a href="https://wa.me/5511975347251?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20o%20servi%C3%A7o." class="btn-wa" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            Falar no WhatsApp
+          </a>
+          <button class="btn-outline" onclick="abrirCadastro()">Criar Conta Grátis</button>
+        </div>
 
         <div class="trust">
           <span>Atendimento humano</span>
@@ -367,38 +136,20 @@
     </div>
   </section>
 
-  <!-- PILARES -->
   <section class="pillars">
     <div class="container">
       <div class="pillar-grid">
-        <div class="pillar">
-          <div class="p-icon">📋</div>
-          <h3>Relatórios prontos</h3>
-          <p>Quem atrasou, valor e dias em aberto — na sua mão.</p>
-        </div>
-        <div class="pillar">
-          <div class="p-icon">📱</div>
-          <h3>Painel simples</h3>
-          <p>Acesse de qualquer lugar, sem instalar nada.</p>
-        </div>
-        <div class="pillar">
-          <div class="p-icon">🤝</div>
-          <h3>Time dedicado</h3>
-          <p>Gente de verdade cuidando da sua carteira.</p>
-        </div>
+        <div class="pillar"><div class="p-icon">📋</div><h3>Relatórios prontos</h3><p>Quem atrasou, valor e dias em aberto — na sua mão.</p></div>
+        <div class="pillar"><div class="p-icon">📱</div><h3>Painel simples</h3><p>Acesse de qualquer lugar, sem instalar nada.</p></div>
+        <div class="pillar"><div class="p-icon">🤝</div><h3>Time dedicado</h3><p>Gente de verdade cuidando da sua carteira.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container">
-      <a href="#" class="brand" aria-label="Nosredna">
-        <div class="brand-mark" aria-hidden="true">
-          <div class="n-shape">
-            <div class="n-diagonal"></div>
-          </div>
-        </div>
+      <a href="#" class="brand">
+        <div class="brand-mark"><div class="n-shape"><div class="n-diagonal"></div></div></div>
         <div class="brand-text">
           <span class="brand-name">NOSREDNA</span>
           <span class="brand-slogan">Controle do início ao fim. Só seu.</span>
@@ -409,5 +160,86 @@
     </div>
   </footer>
 
+  <!-- MODAL DE CADASTRO -->
+  <div class="modal-overlay" id="modal-cadastro">
+    <div class="modal-box">
+      <button class="modal-close" onclick="fecharCadastro()">×</button>
+      <h2>Criar Conta</h2>
+      <form id="form-cadastro" onsubmit="realizarCadastro(event)">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" id="cad-nome" required placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" id="cad-email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label>Login de Acesso</label>
+          <input type="text" id="cad-login" required placeholder="Crie um login (sem espaços)">
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="cad-senha" required placeholder="••••">
+        </div>
+        <div class="form-group">
+          <label>Confirmar Senha</label>
+          <input type="password" id="cad-confirma" required placeholder="••••">
+        </div>
+        <button type="submit" class="btn-submit">Cadastrar</button>
+        <p id="msg-erro">Erro ao cadastrar. Verifique os dados.</p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function abrirCadastro() { document.getElementById('modal-cadastro').style.display = 'flex'; }
+    function fecharCadastro() { document.getElementById('modal-cadastro').style.display = 'none'; document.getElementById('msg-erro').style.display = 'none'; }
+
+    function realizarCadastro(e) {
+      e.preventDefault();
+      const nome = document.getElementById('cad-nome').value;
+      const email = document.getElementById('cad-email').value;
+      const login = document.getElementById('cad-login').value.trim().toLowerCase().replace(/\s+/g, '');
+      const senha = document.getElementById('cad-senha').value;
+      const confirma = document.getElementById('cad-confirma').value;
+      const erroMsg = document.getElementById('msg-erro');
+
+      if (senha !== confirma) {
+        erroMsg.innerText = "As senhas não coincidem.";
+        erroMsg.style.display = 'block';
+        return;
+      }
+
+      // Verifica se o login já existe
+      let users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
+      if (users.some(u => u.login === login) || login === 'ciriloshow') {
+        erroMsg.innerText = "Este login já está em uso.";
+        erroMsg.style.display = 'block';
+        return;
+      }
+
+      // Salva o novo usuário
+      const novoUser = { nome, email, login, senha };
+      users.push(novoUser);
+      localStorage.setItem('nosredna_users', JSON.stringify(users));
+
+      // Backup silencioso por e-mail
+      fetch('https://formsubmit.co/ajax/andergustavosantos@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `Novo Cadastro Realizado: ${login}`,
+          Nome: nome,
+          Email: email,
+          Login: login,
+          Aviso: "Um novo usuário acabou de se cadastrar no sistema."
+        })
+      }).catch(() => {});
+
+      alert("Conta criada com sucesso! Faça login para acessar.");
+      window.location.href = 'acesso.html';
+    }
+  </script>
 </body>
 </html>
