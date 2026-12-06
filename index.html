@@ -142,6 +142,9 @@
   </div>
 
   <script>
+    // Chave de acesso do Web3Forms
+    const WEB3FORMS_ACCESS_KEY = "ec1c6be5-75f6-4755-800e-e445cedd4958";
+
     function abrirCadastro() { document.getElementById('modal-cadastro').style.display = 'flex'; }
     function fecharCadastro() { document.getElementById('modal-cadastro').style.display = 'none'; }
 
@@ -162,11 +165,18 @@
       users.push({ nome, email, login, senha });
       localStorage.setItem('nosredna_users', JSON.stringify(users));
 
-      // Backup de Cadastro (Tenta enviar, se falhar, o usuário não vê)
-      fetch('https://formsubmit.co/ajax/andergustavosantos@gmail.com', {
+      // Backup de Cadastro via Web3Forms
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: `Novo Cadastro: ${login}`, Nome: nome, Email: email, Login: login })
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Novo Cadastro: ${login}`,
+          from_name: "Nosredna",
+          Nome: nome,
+          Email: email,
+          Login: login
+        })
       }).catch(() => {});
 
       alert("Conta criada! Faça login.");
