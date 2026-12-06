@@ -51,49 +51,29 @@
 
   /* BOTÕES */
   .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
-  
-  .btn-primary { 
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; 
-    text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; 
-    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5), 0 0 15px rgba(99, 102, 241, 0.3); 
-    border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
-  }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5), 0 0 15px rgba(99, 102, 241, 0.3); border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.6), 0 0 20px rgba(99, 102, 241, 0.4); }
-
-  .btn-wa-outline { 
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    background: rgba(37, 211, 102, 0.05); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3);
-    text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; 
-    cursor: pointer; transition: all 0.2s;
-  }
+  .btn-wa-outline { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: rgba(37, 211, 102, 0.05); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: all 0.2s; }
   .btn-wa-outline:hover { background: rgba(37, 211, 102, 0.1); border-color: #25d366; }
   .btn-wa-outline svg { width: 20px; height: 20px; fill: currentColor; }
-
   .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 0.85rem; color: var(--muted); margin-bottom: 60px; }
   .trust span { display: inline-flex; align-items: center; gap: 7px; }
   .trust span::before { content: "✓"; color: var(--green); font-weight: 800; font-size: 0.8rem; }
 
-  /* DASHBOARD MOCKUP (Visual) */
+  /* MOCKUP */
   .mockup-wrapper { position: relative; max-width: 900px; margin: 0 auto; perspective: 1000px; }
-  .mockup-window { 
-    background: var(--card); border: 1px solid var(--border); border-radius: 16px; 
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7), 0 0 40px rgba(59, 130, 246, 0.1); 
-    overflow: hidden; transform: rotateX(2deg); transition: transform 0.5s;
-  }
+  .mockup-window { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7), 0 0 40px rgba(59, 130, 246, 0.1); overflow: hidden; transform: rotateX(2deg); transition: transform 0.5s; }
   .mockup-window:hover { transform: rotateX(0deg) translateY(-5px); }
   .window-header { background: #0f172a; padding: 12px 16px; display: flex; gap: 8px; border-bottom: 1px solid var(--border); }
   .dot-window { width: 10px; height: 10px; border-radius: 50%; }
   .mockup-body { padding: 24px; display: grid; grid-template-columns: 1fr; gap: 16px; }
   @media(min-width: 768px) { .mockup-body { grid-template-columns: 1fr 2fr; } }
-  
   .mockup-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; }
   .mockup-title { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
   .mockup-value { font-size: 1.4rem; font-weight: 800; color: var(--ink); }
   .mockup-value.green { color: var(--green); }
-  
   .fake-chart { display: flex; align-items: flex-end; gap: 8px; height: 100px; margin-top: 16px; }
-  .fake-bar { flex: 1; background: rgba(59, 130, 246, 0.2); border-radius: 4px 4px 0 0; transition: height 1s; }
+  .fake-bar { flex: 1; background: rgba(59, 130, 246, 0.2); border-radius: 4px 4px 0 0; }
   .fake-bar:nth-child(1) { height: 40%; }
   .fake-bar:nth-child(2) { height: 70%; background: rgba(59, 130, 246, 0.4); }
   .fake-bar:nth-child(3) { height: 50%; }
@@ -104,32 +84,14 @@
   .section { padding: 80px 0; }
   .section-title { text-align: center; font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
   .section-subtitle { text-align: center; color: var(--muted); margin-bottom: 48px; font-size: 1.05rem; }
-  
   .pillar-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
   @media (min-width: 768px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
-  
-  .pillar { 
-    background: rgba(16, 26, 43, 0.6); backdrop-filter: blur(10px); border: 1px solid var(--border-soft); 
-    border-radius: 20px; padding: 32px 24px; transition: all 0.3s; 
-  }
+  .pillar { background: rgba(16, 26, 43, 0.6); backdrop-filter: blur(10px); border: 1px solid var(--border-soft); border-radius: 20px; padding: 32px 24px; transition: all 0.3s; }
   .pillar:hover { border-color: var(--border); transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2); }
   .p-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
   .p-icon svg { width: 24px; height: 24px; stroke: var(--blue-light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .pillar h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
   .pillar p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
-
-  /* COMO FUNCIONA */
-  .steps-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
-  .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; margin-bottom: 16px; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
-  .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
-  .step p { font-size: 0.9rem; color: var(--muted); }
-
-  /* CTA FINAL */
-  .cta-box { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(99,102,241,0.05)); border: 1px solid rgba(59,130,246,0.2); border-radius: 24px; padding: 48px 24px; text-align: center; margin: 40px 0 80px; }
-  .cta-box h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; }
-  .cta-box p { color: var(--muted); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
 
   /* MODAL DE CADASTRO */
   .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
@@ -181,7 +143,6 @@
         <span>Sigilo garantido</span>
       </div>
 
-      <!-- MOCKUP VISUAL DO PAINEL -->
       <div class="mockup-wrapper">
         <div class="mockup-window">
           <div class="window-header">
@@ -213,76 +174,32 @@
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- SEÇÃO DE RECURSOS -->
   <section class="section" style="background: rgba(255,255,255,0.01);">
     <div class="container">
       <h2 class="section-title">Tudo o que sua financeira precisa</h2>
       <p class="section-subtitle">Sem sistemas complexos. Nós fazemos o trabalho duro por você.</p>
-      
       <div class="pillar-grid">
         <div class="pillar">
-          <div class="p-icon">
-            <svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 0 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-          </div>
+          <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 0 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg></div>
           <h3>Relatórios Prontos</h3>
           <p>Saiba exatamente quem atrasou, os dias em aberto e os valores. Exporte para o seu e-mail em um clique.</p>
         </div>
         <div class="pillar">
-          <div class="p-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-          </div>
+          <div class="p-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg></div>
           <h3>Painel Inteligente</h3>
           <p>Acesse de qualquer celular ou computador. Lançar contratos, editar e quitar dívidas de forma simples e visual.</p>
         </div>
         <div class="pillar">
-          <div class="p-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-          </div>
+          <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
           <h3>Backup e Segurança</h3>
           <p>Cada ação no painel é registrada. Você tem o backup automático de tudo o que acontece na sua carteira.</p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- COMO FUNCIONA -->
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title">Como a Nosredna atua</h2>
-      <p class="section-subtitle">Nós não somos apenas um sistema. Somos o seu time de operações.</p>
-      
-      <div class="steps-grid">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h4>Você cria sua conta</h4>
-          <p>Cadastro gratuito e acesso imediato ao painel para começar a lançar seus contratos.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h4>Alimenta os dados</h4>
-          <p>Adicione os clientes, valores e vencimentos. O sistema calcula juros e organiza tudo para você.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h4>Foque no crescimento</h4>
-          <p>Nós cuidamos do acompanhamento de atrasos. Você recebe alertas e toma as decisões estratégicas.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA FINAL -->
-  <div class="container">
-    <div class="cta-box">
-      <h2>Pronto para profissionalizar sua carteira?</h2>
-      <p>Junte-se aos gestores que já economizam horas de trabalho manual todos os meses.</p>
-      <button class="btn-primary" onclick="abrirCadastro()">Começar Agora Grátis</button>
-    </div>
-  </div>
 
   <footer>
     <div class="container">
@@ -291,7 +208,6 @@
     </div>
   </footer>
 
-  <!-- MODAL DE CADASTRO -->
   <div class="modal-overlay" id="modal-cadastro">
     <div class="modal-box">
       <button class="modal-close" onclick="fecharCadastro()">×</button>
@@ -309,9 +225,7 @@
   </div>
 
   <script>
-    // Chave de acesso do Web3Forms
     const WEB3FORMS_ACCESS_KEY = "ec1c6be5-75f6-4755-800e-e445cedd4958";
-
     function abrirCadastro() { document.getElementById('modal-cadastro').style.display = 'flex'; }
     function fecharCadastro() { document.getElementById('modal-cadastro').style.display = 'none'; }
 
@@ -325,25 +239,16 @@
       const erroMsg = document.getElementById('msg-erro');
 
       if (senha !== confirma) { erroMsg.innerText = "As senhas não coincidem."; erroMsg.style.display = 'block'; return; }
-
       let users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
-      if (users.some(u => u.login === login) || login === 'ciriloshow') { erroMsg.innerText = "Login já em uso."; erroMsg.style.display = 'block'; return; }
+      if (users.some(u => u.login === login) || login === 'andergustavo') { erroMsg.innerText = "Login já em uso."; erroMsg.style.display = 'block'; return; }
 
       users.push({ nome, email, login, senha });
       localStorage.setItem('nosredna_users', JSON.stringify(users));
 
-      // Backup de Cadastro via Web3Forms
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Novo Cadastro: ${login}`,
-          from_name: "Nosredna",
-          Nome: nome,
-          Email: email,
-          Login: login
-        })
+        body: JSON.stringify({ access_key: WEB3FORMS_ACCESS_KEY, subject: `Novo Cadastro: ${login}`, from_name: "Nosredna", Nome: nome, Email: email, Login: login })
       }).catch(() => {});
 
       alert("Conta criada! Faça login.");
