@@ -13,13 +13,16 @@ body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-fami
 h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
+/* HEADER */
 .hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px; }
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.hero h1{font-size:1.3rem;font-weight:800;margin-top:6px}
+.hero h1{font-size:1.3rem;font-weight:800;margin-top:4px}
+.welcome { font-size: 0.85rem; color: #93c5fd; font-weight: 600; margin-bottom: 2px; display: block;}
 .hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2); padding:6px 11px;border-radius:999px;font-size:.7rem;font-weight:700;}
 .hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
 .logout-btn { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; padding:6px 12px; border-radius:8px; font-size:0.75rem; text-decoration:none; }
 
+/* KPIS */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-34px}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow)}
@@ -28,10 +31,13 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);}
 .kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)}
 
-/* BOTÃO NOVO CONTRATO EVIDENTE */
-.add-btn-container { margin-top: 16px; }
-.btn-add-large { width: 100%; background: var(--blue); color: #fff; border: none; padding: 16px; border-radius: 12px; font-size: 1.1rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s; }
-.btn-add-large:active { background: #2563eb; }
+/* BOTÕES OPERACIONAIS */
+.action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+@media(max-width:480px) { .action-buttons { grid-template-columns: 1fr; } }
+.btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: filter 0.2s; }
+.btn-action:active { filter: brightness(0.8); }
+.btn-primary-action { background: var(--blue); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
+.btn-green-action { background: var(--green); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px;}
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -72,10 +78,10 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .btn-wa-cobranca:hover { background: rgba(37, 211, 102, 0.25); }
 .btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
 
-/* MODAIS */
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+/* MODAIS GERAIS */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; overflow-y: auto;}
 .modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto; }
-.modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+.modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; z-index: 10;}
 .modal-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
 .form-group { margin-bottom: 12px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -83,6 +89,37 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
 .form-group input:focus { outline: none; border-color: var(--blue); }
 .btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px; }
+
+/* =========================================================
+   ESTILOS ESPECÍFICOS DA CALCULADORA (INTEGRADOS)
+   ========================================================= */
+#modal-calculadora .modal-box { max-width: 950px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
+.calc-container { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative;}
+.calc-header { text-align: center; margin-bottom: 20px; padding-right: 20px;}
+.calc-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
+.calc-header p { color: var(--muted); font-size: 0.9rem; }
+
+.calc-grid-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media(min-width: 800px) { .calc-grid-layout { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.calc-form-section { background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+.calc-box-atraso { background: rgba(239, 68, 68, 0.05); border: 1px dashed rgba(239, 68, 68, 0.3); padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+.calc-box-atraso h3 { font-size: 0.85rem; color: #fca5a5; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.calc-box-desconto { background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3); padding: 16px; border-radius: 12px; }
+.calc-box-desconto h3 { font-size: 0.85rem; color: #6ee7b7; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+
+.proposta-card { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.proposta-header { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
+.proposta-header h2 { font-size: 1.3rem; font-weight: 900; letter-spacing: 0.1em; color: var(--blue); }
+.proposta-header p { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.proposta-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
+.proposta-row span:first-child { color: var(--muted); }
+.proposta-row span:last-child { font-weight: 700; }
+.proposta-total { background: rgba(59, 130, 246, 0.1); border: 1px solid var(--blue); border-radius: 12px; padding: 14px; margin-top: 16px; text-align: center; }
+.proposta-total p { font-size: 0.75rem; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+.proposta-total h3 { font-size: 1.8rem; font-weight: 900; color: var(--ink); margin-top: 4px; }
+.proposta-obs { font-size: 0.65rem; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.4; }
+.btn-copy { width: 100%; padding: 14px; background: var(--green); color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 </style>
 </head>
 <body>
@@ -90,6 +127,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 <header class="hero">
   <div class="inner hero-top">
     <div>
+      <span class="welcome" id="welcome-msg">Bem-vindo(a)</span>
       <p style="font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:#93c5fd; font-weight:700;">Painel da financeira</p>
       <h1>Carteira de Empréstimos</h1>
     </div>
@@ -106,11 +144,15 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 <main class="inner">
   <section class="kpis" id="kpis"></section>
 
-  <!-- BOTÃO NOVO CONTRATO BEM EVIDENTE -->
-  <div class="add-btn-container">
-    <button class="btn-add-large" onclick="abrirModalContrato()">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-      Lançar Novo Contrato
+  <!-- BOTÕES OPERACIONAIS -->
+  <div class="action-buttons">
+    <button class="btn-action btn-primary-action" onclick="abrirModalContrato()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Novo Contrato
+    </button>
+    <button class="btn-action btn-green-action" onclick="abrirCalculadora()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line></svg>
+      Simulador
     </button>
   </div>
 
@@ -181,12 +223,119 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
+<!-- MODAL CALCULADORA INTEGRADA -->
+<div class="modal-overlay" id="modal-calculadora">
+  <div class="modal-box">
+    <button class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:10px; right:15px;">&times;</button>
+    <div class="calc-container">
+      <div class="calc-header">
+        <h1>Simulador de Proposta</h1>
+        <p>Preencha os dados e envie para o cliente.</p>
+      </div>
+
+      <div class="calc-grid-layout">
+        <!-- FORMULÁRIO -->
+        <div class="calc-form-section">
+          <div class="form-group">
+            <label>Nome do Cliente</label>
+            <input type="text" id="calc-nome" placeholder="Ex: João Silva" oninput="calcularSimulacao()">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Valor (R$)</label>
+              <input type="number" id="calc-valor" placeholder="10000" oninput="calcularSimulacao()">
+            </div>
+            <div class="form-group">
+              <label>Juros (%)</label>
+              <input type="number" id="calc-taxa" placeholder="15" oninput="calcularSimulacao()">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Parcelas</label>
+              <input type="number" id="calc-parcelas" placeholder="12" oninput="calcularSimulacao()">
+            </div>
+            <div class="form-group">
+              <label>Vencimento</label>
+              <input type="date" id="calc-venc" oninput="calcularSimulacao()">
+            </div>
+          </div>
+
+          <div class="calc-box-atraso">
+            <h3>⚠️ Atraso (Opcional)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Quitação</label>
+                <input type="date" id="calc-quit" oninput="calcularSimulacao()">
+              </div>
+              <div class="form-group">
+                <label>Multa/Dia (R$)</label>
+                <input type="number" id="calc-multa" placeholder="10.00" oninput="calcularSimulacao()">
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-box-desconto">
+            <h3>🤝 Negociação</h3>
+            <div class="form-group" style="margin-bottom:0">
+              <label>Desconto (R$)</label>
+              <input type="number" id="calc-desconto" placeholder="0.00" oninput="calcularSimulacao()">
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPOSTA -->
+        <div class="proposta-card">
+          <div class="proposta-header">
+            <h2>NOSREDNA</h2>
+            <p>Proposta Financeira</p>
+          </div>
+
+          <div class="proposta-row"><span>Cliente:</span><span id="calc-out-cliente">---</span></div>
+          <div class="proposta-row"><span>Valor Solicitado:</span><span id="calc-out-valor">R$ 0,00</span></div>
+          <div class="proposta-row"><span>Juros Aplicados:</span><span id="calc-out-juros">0%</span></div>
+          <div class="proposta-row"><span>Parcelas:</span><span id="calc-out-parcelas">0x</span></div>
+          <div class="proposta-row" style="border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 10px;">
+            <span>Valor da Parcela:</span><span id="calc-out-parcela">R$ 0,00</span>
+          </div>
+
+          <div class="proposta-row" id="calc-row-atraso" style="display:none; color: #fca5a5;">
+            <span>Multa por Atraso:</span><span id="calc-out-atraso">+ R$ 0,00</span>
+          </div>
+          <div class="proposta-row" id="calc-row-desconto" style="display:none; color: #6ee7b7;">
+            <span>Desconto Especial:</span><span id="calc-out-desconto">- R$ 0,00</span>
+          </div>
+
+          <div class="proposta-total">
+            <p id="calc-label-total">Total a Pagar</p>
+            <h3 id="calc-out-total">R$ 0,00</h3>
+          </div>
+
+          <p class="proposta-obs">
+            Simulação sujeita a aprovação.<br>Válido até <span id="calc-data-hoje"></span>.
+          </p>
+
+          <button class="btn-copy" onclick="copiarSimulacao()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copiar Proposta
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 /* =========================================================
    PROTEÇÃO E CARREGAMENTO
    ========================================================= */
 const currentUser = sessionStorage.getItem('nosredna_user');
 if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.location.href = 'acesso.html'; }
+
+// Mostra mensagem de boas vindas
+document.getElementById('welcome-msg').innerText = `Bem-vindo(a), ${currentUser}`;
 
 const STORAGE_KEY = `nosredna_dados_${currentUser}`;
 let DADOS = JSON.parse(localStorage.getItem(STORAGE_KEY)) || (currentUser === 'ciriloshow' ? [
@@ -195,8 +344,6 @@ let DADOS = JSON.parse(localStorage.getItem(STORAGE_KEY)) || (currentUser === 'c
 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const WEB3FORMS_ACCESS_KEY = "ec1c6be5-75f6-4755-800e-e445cedd4958";
-
-// Função global de formatação de moeda
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 
 /* =========================================================
@@ -289,7 +436,7 @@ function marcarComoPago(id) {
 }
 
 /* =========================================================
-   FUNÇÃO DE COBRANÇA HUMANIZADA NO WHATSAPP (COM VALOR DA PARCELA)
+   FUNÇÃO DE COBRANÇA HUMANIZADA NO WHATSAPP
    ========================================================= */
 function enviarCobrancaWhatsApp(id) {
   const item = DADOS.find(d => d.id === id);
@@ -300,31 +447,20 @@ function enviarCobrancaWhatsApp(id) {
     return;
   }
 
-  // Limpa o número (mantém só dígitos)
   let numero = item.whatsapp.replace(/\D/g, '');
-  
-  // Adiciona o 55 (Brasil) se não existir
-  if(numero.length <= 11 && !numero.startsWith('55')) {
-    numero = '55' + numero;
-  }
+  if(numero.length <= 11 && !numero.startsWith('55')) { numero = '55' + numero; }
 
-  // Calcula o valor da parcela (Total / Nº de parcelas)
   const valorParcela = item.total / (item.prazo || 1);
   const parcelaFormatada = brl(valorParcela);
 
-  // Define a saudação baseada no horário atual
   const hora = new Date().getHours();
   let saudacao = "Bom dia";
   if (hora >= 12 && hora < 18) saudacao = "Boa tarde";
   else if (hora >= 18) saudacao = "Boa noite";
 
-  // Monta a mensagem com o valor da parcela
   const mensagem = `${saudacao}, ${item.nome}! Tudo bem?\n\nEstou passando para conversar sobre o seu contrato de empréstimo (Vencimento: ${item.venc}), pois notamos que o pagamento da parcela no valor de ${parcelaFormatada} está em aberto.\n\nSabemos que imprevistos acontecem e queremos saber se está tudo bem com você e se podemos ajudar a resolver isso da melhor forma possível.\n\nFico à disposição para conversarmos!`;
 
-  // Cria o link do WhatsApp
   const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
-  
-  // Abre em uma nova aba
   window.open(url, '_blank');
 }
 
@@ -382,10 +518,8 @@ function initDashboard() {
     if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
     
     document.getElementById(elId).innerHTML = itens.map(d => {
-      // Botão Pagar
       const btnPagar = status === 'Em Atraso' ? `<button class="btn-pay" onclick="marcarComoPago('${d.id}')">✓ Pagar</button>` : '';
       
-      // Botão WhatsApp (só aparece se estiver em atraso)
       const btnWhatsApp = status === 'Em Atraso' ? `
         <button class="btn-wa-cobranca" onclick="enviarCobrancaWhatsApp('${d.id}')">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
@@ -444,6 +578,107 @@ function editarContrato(id) {
   document.getElementById('modal-contrato').style.display = 'flex';
 }
 
+/* =========================================================
+   LÓGICA DA CALCULADORA DE SIMULAÇÃO
+   ========================================================= */
+const dataHoje = new Date();
+document.getElementById('calc-data-hoje').innerText = dataHoje.toLocaleDateString('pt-BR');
+
+function abrirCalculadora() {
+  document.getElementById('modal-calculadora').style.display = 'flex';
+  calcularSimulacao(); // Roda o cálculo vazio
+}
+function fecharCalculadora() {
+  document.getElementById('modal-calculadora').style.display = 'none';
+}
+
+function calcularSimulacao() {
+  const nome = document.getElementById('calc-nome').value || "---";
+  const valorEmp = parseFloat(document.getElementById('calc-valor').value) || 0;
+  const taxaJuros = parseFloat(document.getElementById('calc-taxa').value) || 0;
+  const parcelas = parseInt(document.getElementById('calc-parcelas').value) || 1;
+  const dataVenc = document.getElementById('calc-venc').value;
+  const dataQuit = document.getElementById('calc-quit').value;
+  const multaDia = parseFloat(document.getElementById('calc-multa').value) || 0;
+  const desconto = parseFloat(document.getElementById('calc-desconto').value) || 0;
+
+  const valorJuros = valorEmp * (taxaJuros / 100);
+  const totalBase = valorEmp + valorJuros;
+  const valorParcela = totalBase / parcelas;
+
+  let diasAtraso = 0;
+  let valorMultaTotal = 0;
+
+  if (dataVenc && dataQuit) {
+    const dVenc = new Date(dataVenc + 'T00:00:00');
+    const dQuit = new Date(dataQuit + 'T00:00:00');
+    if (dQuit > dVenc) {
+      const diffTime = Math.abs(dQuit - dVenc);
+      diasAtraso = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+      valorMultaTotal = diasAtraso * multaDia;
+    }
+  }
+
+  const totalFinal = totalBase + valorMultaTotal - desconto;
+
+  // Atualizar Elementos
+  document.getElementById('calc-out-cliente').innerText = nome;
+  document.getElementById('calc-out-valor').innerText = brl(valorEmp);
+  document.getElementById('calc-out-juros').innerText = taxaJuros + "%";
+  document.getElementById('calc-out-parcelas').innerText = parcelas + "x";
+  document.getElementById('calc-out-parcela').innerText = brl(valorParcela);
+  document.getElementById('calc-out-total').innerText = brl(totalFinal);
+
+  const rowAtraso = document.getElementById('calc-row-atraso');
+  if (diasAtraso > 0) {
+    rowAtraso.style.display = 'flex';
+    document.getElementById('calc-out-atraso').innerText = `+ ${brl(valorMultaTotal)} (${diasAtraso} dias)`;
+  } else {
+    rowAtraso.style.display = 'none';
+  }
+
+  const rowDesconto = document.getElementById('calc-row-desconto');
+  if (desconto > 0) {
+    rowDesconto.style.display = 'flex';
+    document.getElementById('calc-out-desconto').innerText = `- ${brl(desconto)}`;
+  } else {
+    rowDesconto.style.display = 'none';
+  }
+
+  const labelTotal = document.getElementById('calc-label-total');
+  if (diasAtraso > 0) {
+    labelTotal.innerText = "Total para Quitação";
+    labelTotal.style.color = "#fca5a5";
+  } else {
+    labelTotal.innerText = "Total a Pagar";
+    labelTotal.style.color = "#93c5fd";
+  }
+}
+
+function copiarSimulacao() {
+  const nome = document.getElementById('calc-out-cliente').innerText;
+  const valor = document.getElementById('calc-out-valor').innerText;
+  const parcelas = document.getElementById('calc-out-parcelas').innerText;
+  const valorParcela = document.getElementById('calc-out-parcela').innerText;
+  const total = document.getElementById('calc-out-total').innerText;
+  
+  const texto = `*NOSREDNA - PROPOSTA FINANCEIRA*\n\n` +
+                `Olá, *${nome}*!\n` +
+                `Temos uma proposta especial para você:\n\n` +
+                `💰 Valor Solicitado: ${valor}\n` +
+                `💳 Parcelas: ${parcelas} de ${valorParcela}\n` +
+                `✅ Total a Pagar: *${total}*\n\n` +
+                `_Esta é uma simulação sujeita a aprovação._\n` +
+                `Fale conosco para fechar negócio!`;
+
+  navigator.clipboard.writeText(texto).then(() => {
+    alert("✅ Proposta copiada! Agora é só colar no WhatsApp do cliente.");
+  }).catch(err => {
+    alert("Erro ao copiar. Por favor, selecione o texto na tela e copie manualmente.");
+  });
+}
+
+// Inicializa o Dashboard
 initDashboard();
 </script>
 </body>
