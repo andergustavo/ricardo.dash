@@ -124,6 +124,26 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .leg-name{font-weight:700}
 
+/* NOVO BOTÃO BANNER CONTROLE DE CLIENTES */
+.btn-banner-clientes {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 16px;
+  padding: 16px 20px; margin-top: 14px; cursor: pointer; transition: all 0.2s;
+  width: 100%; text-align: left;
+}
+.btn-banner-clientes:hover {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(168, 85, 247, 0.2));
+  border-color: rgba(59, 130, 246, 0.5); transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+}
+.btn-banner-clientes .icon-text {
+  display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--ink); font-size: 1rem;
+}
+.btn-banner-clientes .arrow {
+  color: var(--blue); font-size: 1.2rem; font-weight: bold;
+}
+
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:14px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item-main{flex:1; min-width: 0;}
@@ -264,6 +284,15 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
+  <!-- NOVO BOTÃO DE CONTROLE DE CLIENTES INSERIDO AQUI -->
+  <button type="button" class="btn-banner-clientes" onclick="abrirTelaClientes()">
+    <div class="icon-text">
+      <span style="font-size: 1.4rem;">👥</span>
+      Acessar Controle de Clientes
+    </div>
+    <div class="arrow">→</div>
+  </button>
+
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--purple);display:inline-block"></i> Juros</h2><span class="badge badge-purple" id="badge-juros">—</span></div><ul id="lista-juros"></ul></section>
 
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block"></i> Em atraso</h2><span class="badge badge-red" id="badge-atraso">—</span></div><ul id="lista-atraso"></ul></section>
@@ -281,7 +310,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   </div>
 
   <div class="grid-graficos-avancados">
-    <!-- Gráfico 1: Aging de Atrasos -->
     <div class="grafico-card">
       <h3>⚠️ Aging de Atrasos (Risco)</h3>
       <div style="position: relative; height: 200px; width: 100%;">
@@ -289,7 +317,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       </div>
     </div>
 
-    <!-- Gráfico 2: Composição Capital x Juros -->
     <div class="grafico-card">
       <h3>💰 Composição Capital x Juros</h3>
       <div style="position: relative; height: 200px; width: 100%;">
@@ -297,7 +324,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       </div>
     </div>
 
-    <!-- Gráfico 3: Evolução de Recebimentos -->
     <div class="grafico-card" style="grid-column: 1 / -1;">
       <h3>📈 Evolução de Recebimentos (Mensal)</h3>
       <div style="position: relative; height: 220px; width: 100%;">
