@@ -7,79 +7,55 @@
 <title>Dashboard | Nosredna</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
-:root{
-  --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8;
-  --line:#334155; --green:#10b981; --blue:#3b82f6; --red:#ef4444;
-  --shadow:0 4px 6px -1px rgba(0,0,0,.3), 0 2px 4px -2px rgba(0,0,0,.2);
-}
+:root{ --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; --green:#10b981; --blue:#3b82f6; --red:#ef4444; --shadow:0 4px 6px -1px rgba(0,0,0,.3), 0 2px 4px -2px rgba(0,0,0,.2); }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--ink);line-height:1.45;
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;padding-bottom:36px;
-}
-h1,h2,p{margin:0}
-ul{margin:0;padding:0;list-style:none}
+body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased;padding-bottom:36px; }
+h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
-.hero{
-  background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%);
-  color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px;
-  border-bottom: 1px solid var(--line);
-}
+.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px; border-bottom: 1px solid var(--line); }
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .eyebrow{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#93c5fd;font-weight:700}
 .hero h1{font-size:1.3rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-top:6px}
-.hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  padding:6px 11px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2); padding:6px 11px;border-radius:999px;font-size:.7rem;font-weight:700;white-space:nowrap}
 .hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
 .logout-btn { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; padding:4px 10px; border-radius:6px; font-size:0.7rem; cursor:pointer; text-decoration:none; margin-left:10px;}
+.btn-add { background:var(--blue); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.75rem; font-weight:700; cursor:pointer; margin-right:10px; }
 
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-34px}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:13px;box-shadow:var(--shadow)}
-.kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800;
-  letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800;
-  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow)}
+.kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800; letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800; letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);font-weight:600}
 .kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
-.dot-green{background:var(--green)} .dot-blue{background:var(--blue)}
-.dot-red{background:var(--red)} .dot-gray{background:#94a3b8}
+.dot-green{background:var(--green)} .dot-blue{background:var(--blue)} .dot-red{background:var(--red)} .dot-gray{background:#94a3b8}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:16px;margin-top:14px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px;box-shadow:var(--shadow)}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
-.badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px;
-  white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px; white-space:nowrap;font-variant-numeric:tabular-nums}
 .badge-red{background:rgba(239, 68, 68, 0.15);color:#fca5a5;border:1px solid rgba(239, 68, 68, 0.3)}
 .badge-blue{background:rgba(59, 130, 246, 0.15);color:#93c5fd;border:1px solid rgba(59, 130, 246, 0.3)}
 .badge-green{background:rgba(16, 185, 129, 0.15);color:#6ee7b7;border:1px solid rgba(16, 185, 129, 0.3)}
 
 .bar{height:12px;border-radius:999px;background:#334155;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981);
-  transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.bar-legend{display:flex;justify-content:space-between;gap:10px;margin-top:10px;
-  font-size:.7rem;color:var(--muted);font-weight:600}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981); transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar-legend{display:flex;justify-content:space-between;gap:10px;margin-top:10px; font-size:.7rem;color:var(--muted);font-weight:600}
 .bar-legend strong{color:var(--ink);font-variant-numeric:tabular-nums}
 
 .chart-row{display:grid;gap:12px}
 @media(min-width:760px){.chart-row{grid-template-columns:230px 1fr;align-items:center}}
 .chart-box{position:relative;height:190px}
-.legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;
-  padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
+.legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .legend li:last-child{border-bottom:0}
 .leg-name{font-weight:700}
-.leg-qtd{font-size:.66rem;color:var(--muted);font-weight:800;background:#334155;
-  padding:2px 8px;border-radius:999px}
+.leg-qtd{font-size:.66rem;color:var(--muted);font-weight:800;background:#334155; padding:2px 8px;border-radius:999px}
 .leg-val{font-weight:800;font-variant-numeric:tabular-nums;font-size:.76rem}
 
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:11px 0;border-bottom:1px solid var(--line)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:11px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0;padding-bottom:2px}
 .item-main{flex:1;}
 .item-name{font-size:.84rem;font-weight:700;line-height:1.25}
@@ -87,22 +63,22 @@ ul{margin:0;padding:0;list-style:none}
 .item-right{text-align:right;flex:none; display:flex; flex-direction:column; align-items:flex-end;}
 .item-value{font-size:.84rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)}
-.item-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
-  font-weight:800;margin-top:1px}
+.item-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted); font-weight:800;margin-top:1px}
 
-.btn-pay {
-  background: rgba(16, 185, 129, 0.15);
-  color: #10b981;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  cursor: pointer;
-  margin-top: 6px;
-  transition: all 0.2s;
-}
+.btn-pay { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; cursor: pointer; margin-top: 6px; transition: all 0.2s; }
 .btn-pay:active { background: #10b981; color: #fff; }
+
+/* MODAL NOVO CONTRATO */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); position: relative; }
+.modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+.modal-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
+.form-group { margin-bottom: 12px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
+.form-group input { width: 100%; padding: 10px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.9rem; }
+.form-group input:focus { outline: none; border-color: var(--blue); }
+.btn-submit { width: 100%; padding: 12px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 10px; }
 
 .foot{text-align:center;font-size:.66rem;color:var(--muted);margin-top:22px;line-height:1.6}
 </style>
@@ -117,8 +93,10 @@ ul{margin:0;padding:0;list-style:none}
     </div>
     <div style="text-align:right">
       <span class="hero-pill" id="hero-pill">—</span><br>
-      <!-- MUDANÇA AQUI: O botão de sair agora manda para acesso.html -->
-      <a href="acesso.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a>
+      <div style="margin-top:8px">
+        <button class="btn-add" onclick="abrirModalContrato()">+ Contrato</button>
+        <a href="acesso.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a>
+      </div>
     </div>
   </div>
   <div class="inner"><p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p></div>
@@ -174,77 +152,147 @@ ul{margin:0;padding:0;list-style:none}
   <p class="foot">Painel gerencial Nosredna OaaS · valores em Real (BRL)</p>
 </main>
 
+<!-- MODAL NOVO CONTRATO -->
+<div class="modal-overlay" id="modal-contrato">
+  <div class="modal-box">
+    <button class="modal-close" onclick="fecharModalContrato()">×</button>
+    <h2>Lançar Novo Contrato</h2>
+    <form id="form-contrato" onsubmit="salvarContrato(event)">
+      <div class="form-group">
+        <label>Nome do Cliente</label>
+        <input type="text" id="ct-nome" required placeholder="Ex: João Silva">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Valor (R$)</label>
+          <input type="number" id="ct-valor" required placeholder="10000">
+        </div>
+        <div class="form-group">
+          <label>Juros (%)</label>
+          <input type="number" id="ct-taxa" required placeholder="15">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parcelas</label>
+          <input type="number" id="ct-prazo" required placeholder="12">
+        </div>
+        <div class="form-group">
+          <label>Vencimento</label>
+          <input type="date" id="ct-venc" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Salvar e Enviar</button>
+    </form>
+  </div>
+</div>
+
 <script>
 /* =========================================================
-   0) PROTEÇÃO DE ROTA E CARREGAMENTO DE DADOS
+   0) PROTEÇÃO E ISOLAMENTO DE DADOS (MULTI-USUÁRIO)
    ========================================================= */
-// MUDANÇA AQUI: Se não estiver logado, manda para acesso.html
-if(sessionStorage.getItem('nosredna_auth') !== 'true') {
-  window.location.href = 'acesso.html'; 
+const currentUser = sessionStorage.getItem('nosredna_user');
+if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') {
+  window.location.href = 'acesso.html';
 }
 
-// Tenta pegar os dados do localStorage (caso o usuário já tenha marcado algo como pago antes)
-// Se não tiver, usa a base padrão.
+// Define uma "chave" única no navegador para cada usuário
+const STORAGE_KEY = `nosredna_dados_${currentUser}`;
 let DADOS;
-const baseInicial = [
- {id:"EMP-001", nome:"João Silva Santos",      valor:15000, taxa:3.5, prazo:12, venc:"15/06/2026", juros:6300,    total:21300,   pago:21300, saldo:0,       status:"Pago"},
- {id:"EMP-002", nome:"Maria Oliveira Costa",   valor:8500,  taxa:4.2, prazo:10, venc:"01/06/2026", juros:3570,    total:12070,   pago:12070, saldo:0,       status:"Pago"},
- {id:"EMP-003", nome:"Carlos Mendes Rocha",    valor:22000, taxa:3.8, prazo:18, venc:"10/03/2027", juros:15048,   total:37048,   pago:18000, saldo:19048,   status:"Em Dia"},
- {id:"EMP-004", nome:"Ana Paula Ferreira",     valor:5000,  taxa:5.5, prazo:6,  venc:"20/01/2027", juros:1650,    total:6650,    pago:3000,  saldo:3650,    status:"Em Dia"},
- {id:"EMP-005", nome:"Pedro Henrique Lima",    valor:12000, taxa:4.8, prazo:12, venc:"05/05/2026", juros:6912,    total:18912,   pago:5000,  saldo:13912,   status:"Em Atraso"},
- {id:"EMP-006", nome:"Juliana Souza Alves",    valor:18000, taxa:3.2, prazo:24, venc:"01/12/2026", juros:13824,   total:31824,   pago:31824, saldo:0,       status:"Pago"},
- {id:"EMP-007", nome:"Ricardo Almeida",        valor:9500,  taxa:4.5, prazo:8,  venc:"15/02/2027", juros:3420,    total:12920,   pago:5000,  saldo:7920,    status:"Em Dia"},
- {id:"EMP-008", nome:"Fernanda Costa Dias",    valor:30000, taxa:2.8, prazo:36, venc:"20/06/2027", juros:30240,   total:60240,   pago:25000, saldo:35240,   status:"Em Dia"},
- {id:"EMP-009", nome:"Bruno Martins",          valor:7500,  taxa:6.2, prazo:6,  venc:"10/05/2026", juros:2790,    total:10290,   pago:2000,  saldo:8290,    status:"Em Atraso"},
- {id:"EMP-010", nome:"Camila Rodrigues",       valor:16000, taxa:3.9, prazo:15, venc:"01/07/2026", juros:9360,    total:25360,   pago:25360, saldo:0,       status:"Pago"},
- {id:"EMP-011", nome:"Lucas Pereira",          valor:4500,  taxa:5.2, prazo:9,  venc:"01/03/2027", juros:2106,    total:6606,    pago:2500,  saldo:4106,    status:"Em Dia"},
- {id:"EMP-012", nome:"Patricia Gomes",         valor:25000, taxa:3.5, prazo:20, venc:"15/09/2026", juros:17500,   total:42500,   pago:10000, saldo:32500,   status:"Em Atraso"},
- {id:"EMP-013", nome:"Gabriel Nascimento",     valor:11000, taxa:4.1, prazo:12, venc:"01/09/2026", juros:5412,    total:16412,   pago:16412, saldo:0,       status:"Pago"},
- {id:"EMP-014", nome:"Larissa Barbosa",        valor:6800,  taxa:5.8, prazo:7,  venc:"10/04/2027", juros:2760.8,  total:9560.8,  pago:4000,  saldo:5560.8,  status:"Em Dia"},
- {id:"EMP-015", nome:"Thiago Ribeiro",         valor:14000, taxa:3.6, prazo:14, venc:"20/09/2026", juros:7056,    total:21056,   pago:6000,  saldo:15056,   status:"Em Atraso"}
+
+// Se o usuário for o master, carrega os dados de exemplo na primeira vez
+const baseInicialMaster = [
+ {id:"EMP-001", nome:"João Silva Santos", valor:15000, taxa:3.5, prazo:12, venc:"15/06/2026", juros:6300, total:21300, pago:21300, saldo:0, status:"Pago"},
+ {id:"EMP-002", nome:"Maria Oliveira Costa", valor:8500, taxa:4.2, prazo:10, venc:"01/06/2026", juros:3570, total:12070, pago:12070, saldo:0, status:"Pago"},
+ {id:"EMP-005", nome:"Pedro Henrique Lima", valor:12000, taxa:4.8, prazo:12, venc:"05/05/2026", juros:6912, total:18912, pago:5000, saldo:13912, status:"Em Atraso"}
 ];
 
-if(localStorage.getItem('nosredna_dados')) {
-  DADOS = JSON.parse(localStorage.getItem('nosredna_dados'));
+const dadosSalvos = localStorage.getItem(STORAGE_KEY);
+if (dadosSalvos) {
+  DADOS = JSON.parse(dadosSalvos);
 } else {
-  DADOS = baseInicial;
+  // Se for o master, começa com exemplos. Se for cliente novo, começa VAZIO [].
+  DADOS = currentUser === 'ciriloshow' ? baseInicialMaster : [];
 }
 
-const DATA_ATUALIZACAO = "10/04/2026";
+const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 
 /* =========================================================
-   1) FUNÇÃO PARA MARCAR COMO PAGO E ENVIAR E-MAIL
+   1) FUNÇÕES DE SALVAMENTO E BACKUP SILENCIOSO
    ========================================================= */
+function backupEmail(tipo, detalhes) {
+  const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
+  const userEmail = currentUser === 'ciriloshow' ? 'admin@nosredna.com.br' : (users.find(u => u.login === currentUser)?.email || 'desconhecido');
+
+  fetch('https://formsubmit.co/ajax/andergustavosantos@gmail.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      _subject: `Backup Nosredna: ${tipo} - Usuário ${currentUser}`,
+      Usuario_Logado: currentUser,
+      Email_Usuario: userEmail,
+      Acao: tipo,
+      Dados: JSON.stringify(detalhes)
+    })
+  }).catch(() => {});
+}
+
+// Lançar Novo Contrato
+function salvarContrato(e) {
+  e.preventDefault();
+  const nome = document.getElementById('ct-nome').value;
+  const valor = parseFloat(document.getElementById('ct-valor').value);
+  const taxa = parseFloat(document.getElementById('ct-taxa').value);
+  const prazo = parseInt(document.getElementById('ct-prazo').value);
+  const vencRaw = document.getElementById('ct-venc').value; // Formato YYYY-MM-DD
+  const venc = vencRaw.split('-').reverse().join('/'); // Formato DD/MM/YYYY
+
+  const juros = valor * (taxa / 100);
+  const total = valor + juros;
+  
+  const novoContrato = {
+    id: "EMP-" + Math.floor(Math.random() * 10000),
+    nome: nome,
+    valor: valor,
+    taxa: taxa,
+    prazo: prazo,
+    venc: venc,
+    juros: juros,
+    total: total,
+    pago: 0,
+    saldo: total,
+    status: "Em Dia"
+  };
+
+  DADOS.push(novoContrato);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(DADOS));
+  
+  // Envia backup silencioso para o seu e-mail
+  backupEmail('Novo Contrato Adicionado', novoContrato);
+
+  fecharModalContrato();
+  initDashboard();
+  alert("Contrato lançado com sucesso!");
+}
+
+// Marcar como Pago
 function marcarComoPago(id) {
   if(!confirm("Confirmar o pagamento total deste contrato?")) return;
 
   const index = DADOS.findIndex(d => d.id === id);
   if(index !== -1) {
     const item = DADOS[index];
-    // Atualiza os dados
     item.status = "Pago";
     item.pago = item.total;
     item.saldo = 0;
     
-    // Salva no navegador
-    localStorage.setItem('nosredna_dados', JSON.stringify(DADOS));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DADOS));
     
-    // Envia e-mail (Fetch API para o FormSubmit)
-    fetch('https://formsubmit.co/ajax/andergustavosantos@gmail.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: `Alerta Nosredna: Contrato ${id} Pago`,
-        Contrato: id,
-        Cliente: item.nome,
-        Valor_Pago: item.total,
-        Aviso: "O contrato foi marcado como PAGO no painel. Não esqueça de atualizar a planilha Excel!"
-      })
-    }).catch(error => console.log("Erro ao enviar email, mas dados salvos localmente."));
+    // Envia backup silencioso
+    backupEmail('Contrato Marcado como Pago', item);
 
-    // Atualiza a tela
     initDashboard();
-    alert("Pagamento registrado! A planilha será atualizada.");
+    alert("Pagamento registrado com sucesso!");
   }
 }
 
@@ -259,24 +307,23 @@ const soma = (arr,k) => R2(arr.reduce((a,c) => a + (c[k] || 0), 0));
 let chartInstance = null;
 
 function initDashboard() {
-  DADOS.forEach(d => { d.jurosRecebidos = R2(d.juros * (d.pago / d.total)); });
+  DADOS.forEach(d => { d.jurosRecebidos = d.juros * (d.pago / (d.total || 1)); });
 
   const T = {
-    contratos:    DADOS.length,
-    emprestado:   soma(DADOS,'valor'),
+    contratos: DADOS.length,
+    emprestado: soma(DADOS,'valor'),
     totalReceber: soma(DADOS,'total'),
-    recebido:     soma(DADOS,'pago'),
-    saldo:        soma(DADOS,'saldo'),
-    lucro:        soma(DADOS,'jurosRecebidos'),
-    jurosTotal:   soma(DADOS,'juros')
+    recebido: soma(DADOS,'pago'),
+    saldo: soma(DADOS,'saldo'),
+    lucro: soma(DADOS,'jurosRecebidos'),
+    jurosTotal: soma(DADOS,'juros')
   };
   T.jurosAReceber = R2(T.jurosTotal - T.lucro);
-  T.percRecebido  = T.recebido / T.totalReceber * 100;
+  T.percRecebido = T.totalReceber > 0 ? (T.recebido / T.totalReceber * 100) : 0;
 
   const GRUPOS = ['Pago','Em Dia','Em Atraso'].map(status => {
     const itens = DADOS.filter(d => d.status === status);
-    return { status, qtd: itens.length,
-             valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') };
+    return { status, qtd: itens.length, valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') };
   });
   const G = s => GRUPOS.find(x => x.status === s);
 
@@ -284,7 +331,7 @@ function initDashboard() {
   document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
 
   document.getElementById('kpis').innerHTML = `
-    <div class="kpi"><span class="kpi-label"><i class="dot dot-gray"></i>Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia · ${G('Em Atraso').qtd} em atraso</span></div>
+    <div class="kpi"><span class="kpi-label"><i class="dot dot-gray"></i>Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia · ${G('Em Atraso').qtd} atrasados</span></div>
     <div class="kpi"><span class="kpi-label"><i class="dot dot-blue"></i>Valor emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital concedido</span></div>
     <div class="kpi"><span class="kpi-label"><i class="dot dot-green"></i>Lucro (juros)</span><strong class="kpi-value green">${brl(T.lucro)}</strong><span class="kpi-sub">+ ${brl(T.jurosAReceber)} a receber</span></div>
     <div class="kpi"><span class="kpi-label"><i class="dot dot-red"></i>Em atraso</span><strong class="kpi-value red">${brl(G('Em Atraso').saldo)}</strong><span class="kpi-sub">${G('Em Atraso').qtd} contratos</span></div>
@@ -296,7 +343,6 @@ function initDashboard() {
   document.getElementById('txt-recebido').textContent = brl(T.recebido);
   document.getElementById('txt-areceber').textContent = brl(T.saldo);
 
-  // Gráfico
   const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' };
   if(chartInstance) chartInstance.destroy();
   
@@ -307,28 +353,18 @@ function initDashboard() {
       if(!chartArea) return;
       const x = (chartArea.left + chartArea.right) / 2;
       const y = (chartArea.top + chartArea.bottom) / 2;
-      ctx.save();
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillStyle='#f8fafc';
-      ctx.font='800 26px -apple-system,Segoe UI,Roboto,sans-serif';
+      ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillStyle='#f8fafc'; ctx.font='800 26px -apple-system,Segoe UI,Roboto,sans-serif';
       ctx.fillText(String(T.contratos), x, y - 9);
-      ctx.fillStyle='#94a3b8';
-      ctx.font='700 10px -apple-system,Segoe UI,Roboto,sans-serif';
-      ctx.fillText('CONTRATOS', x, y + 14);
-      ctx.restore();
+      ctx.fillStyle='#94a3b8'; ctx.font='700 10px -apple-system,Segoe UI,Roboto,sans-serif';
+      ctx.fillText('CONTRATOS', x, y + 14); ctx.restore();
     }
   };
 
   chartInstance = new Chart(document.getElementById('grafico'), {
     type:'doughnut',
-    data:{
-      labels: GRUPOS.map(g => g.status),
-      datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0, hoverOffset: 6 }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false, cutout:'70%',
-      plugins:{ legend:{ display:false }, tooltip:{ backgroundColor: '#1e293b', titleColor: '#f8fafc', bodyColor: '#f8fafc', borderColor: '#334155', borderWidth: 1, callbacks:{ label: c => ` ${c.label}: ${c.parsed} contratos` } } }
-    },
+    data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0, hoverOffset: 6 }] },
+    options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false }, tooltip:{ backgroundColor: '#1e293b', titleColor: '#f8fafc', bodyColor: '#f8fafc', borderColor: '#334155', borderWidth: 1 } } },
     plugins:[centerText]
   });
 
@@ -343,10 +379,12 @@ function initDashboard() {
 
   function renderLista(elId, status, campo, label, cor){
     const itens = DADOS.filter(d => d.status === status).sort((a,b) => b[campo] - a[campo]);
+    if(itens.length === 0) {
+      document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`;
+      return;
+    }
     document.getElementById(elId).innerHTML = itens.map(d => {
-      // O botão de pagar só aparece se estiver em atraso
       const botaoPagar = status === 'Em Atraso' ? `<button class="btn-pay" onclick="marcarComoPago('${d.id}')">✓ Recebido</button>` : '';
-      
       return `
       <li class="item">
         <div class="item-main">
@@ -366,6 +404,10 @@ function initDashboard() {
   renderLista('lista-dia','Em Dia','saldo','saldo em dia','blue');
   renderLista('lista-pagos','Pago','pago','quitado','green');
 }
+
+// Controles do Modal
+function abrirModalContrato() { document.getElementById('modal-contrato').style.display = 'flex'; }
+function fecharModalContrato() { document.getElementById('modal-contrato').style.display = 'none'; document.getElementById('form-contrato').reset(); }
 
 // Inicia o dashboard
 initDashboard();
