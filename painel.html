@@ -165,7 +165,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       
       <div class="form-group">
         <label>WhatsApp (Opcional)</label>
-        <input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888 (Apenas números)">
+        <input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888">
       </div>
 
       <div class="form-row">
@@ -194,9 +194,10 @@ let DADOS = JSON.parse(localStorage.getItem(STORAGE_KEY)) || (currentUser === 'c
 ] : []);
 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
-
-// Chave de acesso do Web3Forms
 const WEB3FORMS_ACCESS_KEY = "ec1c6be5-75f6-4755-800e-e445cedd4958";
+
+// Função global de formatação de moeda
+const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 
 /* =========================================================
    BACKUP SILENCIOSO POR E-MAIL (WEB3FORMS)
@@ -288,7 +289,7 @@ function marcarComoPago(id) {
 }
 
 /* =========================================================
-   FUNÇÃO DE COBRANÇA HUMANIZADA NO WHATSAPP
+   FUNÇÃO DE COBRANÇA HUMANIZADA NO WHATSAPP (COM VALOR DA PARCELA)
    ========================================================= */
 function enviarCobrancaWhatsApp(id) {
   const item = DADOS.find(d => d.id === id);
@@ -307,14 +308,18 @@ function enviarCobrancaWhatsApp(id) {
     numero = '55' + numero;
   }
 
+  // Calcula o valor da parcela (Total / Nº de parcelas)
+  const valorParcela = item.total / (item.prazo || 1);
+  const parcelaFormatada = brl(valorParcela);
+
   // Define a saudação baseada no horário atual
   const hora = new Date().getHours();
   let saudacao = "Bom dia";
   if (hora >= 12 && hora < 18) saudacao = "Boa tarde";
   else if (hora >= 18) saudacao = "Boa noite";
 
-  // Monta a mensagem humanizada
-  const mensagem = `${saudacao}, ${item.nome}! Tudo bem?\n\nEstou entrando em contato em nome da Nosredna, pois notamos que o pagamento referente ao seu contrato (Vencimento: ${item.venc}) está em aberto.\n\nSabemos que imprevistos acontecem e queremos saber se está tudo bem com você e se podemos ajudar a resolver isso da melhor forma possível.\n\nFico à disposição para conversarmos!`;
+  // Monta a mensagem com o valor da parcela
+  const mensagem = `${saudacao}, ${item.nome}! Tudo bem?\n\nEstou passando para conversar sobre o seu contrato de empréstimo (Vencimento: ${item.venc}), pois notamos que o pagamento da parcela no valor de ${parcelaFormatada} está em aberto.\n\nSabemos que imprevistos acontecem e queremos saber se está tudo bem com você e se podemos ajudar a resolver isso da melhor forma possível.\n\nFico à disposição para conversarmos!`;
 
   // Cria o link do WhatsApp
   const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
@@ -326,7 +331,6 @@ function enviarCobrancaWhatsApp(id) {
 /* =========================================================
    RENDERIZAÇÃO DO DASHBOARD
    ========================================================= */
-const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const pctf = n => n.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
 const soma = (arr,k) => arr.reduce((a,c) => a + (c[k] || 0), 0);
 let chartInstance = null;
