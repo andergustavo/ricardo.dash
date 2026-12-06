@@ -148,7 +148,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     <button class="modal-close" onclick="fecharModalContrato()">×</button>
     <h2 id="titulo-modal">Lançar Novo Contrato</h2>
     <form id="form-contrato" onsubmit="salvarContrato(event)">
-      <input type="hidden" id="ct-id"> <!-- Guarda o ID se for edição -->
+      <input type="hidden" id="ct-id">
       <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required></div>
       <div class="form-row">
         <div class="form-group"><label>Valor (R$)</label><input type="number" id="ct-valor" required></div>
@@ -177,18 +177,23 @@ let DADOS = JSON.parse(localStorage.getItem(STORAGE_KEY)) || (currentUser === 'c
 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 
+// Chave de acesso do Web3Forms
+const WEB3FORMS_ACCESS_KEY = "ec1c6be5-75f6-4755-800e-e445cedd4958";
+
 /* =========================================================
-   BACKUP SILENCIOSO POR E-MAIL
+   BACKUP SILENCIOSO POR E-MAIL (WEB3FORMS)
    ========================================================= */
 function backupEmail(acao, dados) {
   const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
   const emailUser = currentUser === 'ciriloshow' ? 'admin@nosredna.com.br' : (users.find(u => u.login === currentUser)?.email || 'N/A');
 
-  fetch('https://formsubmit.co/ajax/andergustavosantos@gmail.com', {
+  fetch('https://api.web3forms.com/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
-      _subject: `Backup Nosredna: ${acao} por ${currentUser}`,
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `Backup Nosredna: ${acao} por ${currentUser}`,
+      from_name: "Nosredna Backup",
       Usuario: currentUser,
       Email_Usuario: emailUser,
       Acao: acao,
@@ -214,7 +219,6 @@ function salvarContrato(e) {
   const total = valor + juros;
 
   if (id) {
-    // EDIÇÃO
     const index = DADOS.findIndex(d => d.id === id);
     if (index !== -1) {
       DADOS[index] = { ...DADOS[index], nome, valor, taxa, prazo, venc, juros, total };
@@ -223,7 +227,6 @@ function salvarContrato(e) {
       backupEmail('Contrato Editado', DADOS[index]);
     }
   } else {
-    // NOVO
     const novo = { id: "EMP-" + Math.floor(Math.random() * 10000), nome, valor, taxa, prazo, venc, juros, total, pago: 0, saldo: total, status: "Em Dia" };
     DADOS.push(novo);
     backupEmail('Novo Contrato', novo);
@@ -363,7 +366,6 @@ function editarContrato(id) {
   document.getElementById('ct-valor').value = item.valor;
   document.getElementById('ct-taxa').value = item.taxa;
   document.getElementById('ct-prazo').value = item.prazo;
-  // Converte DD/MM/YYYY de volta para YYYY-MM-DD para o input date
   if(item.venc) {
     const parts = item.venc.split('/');
     if(parts.length === 3) document.getElementById('ct-venc').value = `${parts[2]}-${parts[1]}-${parts[0]}`;
