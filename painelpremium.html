@@ -21,37 +21,36 @@
   --shadow:0 4px 6px -1px rgba(0,0,0,.3); 
 }
 *,*::before,*::after{box-sizing:border-box}
-body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:36px; transition: background 0.3s; }
+body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:36px; }
 h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* HEADER E TOGGLE */
-.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 30px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); position: relative; z-index: 10;}
+/* HEADER */
+.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 30px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); }
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .hero h1{font-size:1.3rem;font-weight:800;margin-top:4px}
 .welcome { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 2px; display: block;}
 .hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
 .logout-btn { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; padding:6px 12px; border-radius:8px; font-size:0.75rem; text-decoration:none; }
-.ui-toggle { display: inline-flex; background: rgba(0,0,0,0.4); border-radius: 99px; padding: 4px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); }
-.ui-toggle button { background: transparent; border: none; color: var(--muted); padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
-.ui-toggle button.active { background: var(--gold); color: #000; box-shadow: 0 2px 10px rgba(234, 179, 8, 0.4); }
 
-/* KPIS E BOTÕES */
+/* KPIS */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow); transition: all 0.3s;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow);}
 .kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800; text-transform:uppercase;color:var(--muted)}
 .kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800;}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);}
 .kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)}
 
+/* BOTÕES */
 .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 @media(max-width:480px) { .action-buttons { grid-template-columns: 1fr; } }
-.btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: all 0.3s; }
+.btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: all 0.2s; }
 .btn-primary-action { background: var(--blue); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
 .btn-green-action { background: var(--green); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px; transition: all 0.3s;}
+/* CARDS E GRÁFICOS */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px;}
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
 .badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px;}
@@ -63,13 +62,13 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981); transition:width .9s;}
 .bar-legend{display:flex;justify-content:space-between;margin-top:10px; font-size:.7rem;color:var(--muted);}
 
-/* GRÁFICOS E LISTAS */
 .chart-row{display:grid;gap:12px}
 @media(min-width:760px){.chart-row{grid-template-columns:230px 1fr;align-items:center}}
 .chart-box{position:relative;height:190px}
 .legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .leg-name{font-weight:700}
 
+/* LISTAS */
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:14px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item-main{flex:1; min-width: 0;}
@@ -79,38 +78,21 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .item-value{font-size:.95rem;font-weight:800; white-space:nowrap;}
 .item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)}
 .item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center;}
-.btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px; transition: background 0.2s;}
-.btn-icon:hover { background: rgba(255,255,255,0.1); }
-.select-status { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; text-align: center;}
-.btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.2s; }
+.btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;}
+.select-status { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; outline: none; text-align: center;}
+.btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px;}
 .btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
-
-/* V2 MODERNO */
-body.v2-mode { background: #060b14; } 
-body.v2-mode .hero { border-bottom: none; background: radial-gradient(circle at top, #1d4ed8 0%, #020617 70%); }
-body.v2-mode .kpi { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
-body.v2-mode .card { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
-body.v2-mode .btn-primary-action { background: linear-gradient(135deg, #3b82f6, #6366f1); border-radius: 16px; box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.5); }
-body.v2-mode .btn-green-action { background: linear-gradient(135deg, #10b981, #059669); border-radius: 16px; box-shadow: 0 8px 25px -5px rgba(16, 185, 129, 0.5); }
-body.v2-mode .select-status, body.v2-mode .btn-icon { border-radius: 12px; border-color: rgba(255,255,255,0.15); }
-body.v2-mode .item { border-bottom: 1px solid rgba(255,255,255,0.05); }
-.v2-only { display: none !important; }
-body.v2-mode .v2-only { display: block !important; }
-body.v2-mode .v1-only { display: none !important; }
-body.v2-mode .chart-row { grid-template-columns: 1fr; } 
-@media(min-width:760px){ body.v2-mode .chart-row { grid-template-columns: 1fr 1fr; } }
 
 /* MODAIS */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; overflow-y: auto;}
 .modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto; }
-.modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; z-index: 10;}
+.modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer;}
 .modal-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
 .form-group { margin-bottom: 12px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-group label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
 .form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
-.form-group input:focus { outline: none; border-color: var(--blue); }
-.btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+.btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px;}
 .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
 
 /* CALCULADORA */
@@ -140,7 +122,7 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
 .btn-copy { width: 100%; padding: 14px; background: var(--green); color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 </style>
 </head>
-<body class="v1-mode">
+<body>
 
 <header class="hero">
   <div class="inner hero-top">
@@ -154,12 +136,8 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
       <div style="margin-top:10px;"><a href="acesso.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a></div>
     </div>
   </div>
-  <div class="inner" style="display:flex; justify-content:space-between; align-items:flex-end;">
+  <div class="inner">
     <p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p>
-    <div class="ui-toggle">
-      <button type="button" id="btn-v1" onclick="setUIVersion('v1')" class="active">V1 Simples</button>
-      <button type="button" id="btn-v2" onclick="setUIVersion('v2')">V2 Moderno</button>
-    </div>
   </div>
 </header>
 
@@ -179,16 +157,9 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
 
   <section class="card">
     <div class="card-head"><h2>Visão Geral (Gráficos)</h2></div>
-    <div class="chart-row v1-only">
+    <div class="chart-row">
       <div class="chart-box"><canvas id="grafico-v1"></canvas></div>
       <ul class="legend" id="legenda-v1"></ul>
-    </div>
-    <div class="v2-only">
-      <div class="chart-row">
-        <div class="chart-box" style="height: 220px;"><canvas id="grafico-v2-doughnut"></canvas></div>
-        <div class="chart-box" style="height: 220px; margin-top: 20px;"><canvas id="grafico-v2-bar"></canvas></div>
-      </div>
-      <ul class="legend" id="legenda-v2" style="margin-top:20px;"></ul>
     </div>
   </section>
 
@@ -264,32 +235,17 @@ const db = getFirestore(app);
 
 let currentUser = sessionStorage.getItem('nosredna_user');
 if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.location.href = 'acesso.html'; }
-// Garantir que o nome do usuário não tenha espaços extras que quebrem a busca no banco
 currentUser = currentUser.trim(); 
 document.getElementById('welcome-msg').innerText = `Bem-vindo(a), ${currentUser}`;
 
 let DADOS = []; 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
-let chartV1 = null, chartV2Doughnut = null, chartV2Bar = null;
+let chartV1 = null;
 
 // =========================================================
 // FUNÇÕES GLOBAIS (Para os botões sempre funcionarem)
 // =========================================================
-window.setUIVersion = function(version) {
-  localStorage.setItem('nosredna_premium_ui', version);
-  document.body.className = version + '-mode';
-  
-  if(version === 'v1') {
-    document.getElementById('btn-v1').classList.add('active');
-    document.getElementById('btn-v2').classList.remove('active');
-  } else {
-    document.getElementById('btn-v2').classList.add('active');
-    document.getElementById('btn-v1').classList.remove('active');
-  }
-  initDashboard(); 
-}
-
 window.abrirModalContrato = function() { 
   document.getElementById('form-contrato').reset(); 
   document.getElementById('ct-doc-id').value = ''; 
@@ -304,11 +260,9 @@ window.abrirCalculadora = function() {
 }
 window.fecharCalculadora = function() { document.getElementById('modal-calculadora').style.display = 'none'; }
 
-// CORREÇÃO PRINCIPAL: TRATAMENTO DE ERRO E FEEDBACK VISUAL NO SALVAR
 window.salvarContrato = async function(e) {
   e.preventDefault();
   
-  // Bloqueia o botão para evitar duplo clique
   const btnSubmit = document.getElementById('btn-salvar-contrato');
   const textoOriginal = btnSubmit.innerText;
   btnSubmit.innerText = 'Salvando...';
@@ -322,7 +276,6 @@ window.salvarContrato = async function(e) {
   const prazo = parseInt(document.getElementById('ct-prazo').value);
   const vencRaw = document.getElementById('ct-venc').value;
   
-  // Previne erros se o usuário digitar letras nos campos numéricos
   if (isNaN(valor) || isNaN(taxa) || isNaN(prazo)) {
     alert("Erro: Verifique se os campos de Valor, Juros e Parcelas estão preenchidos com números válidos.");
     btnSubmit.innerText = textoOriginal;
@@ -336,7 +289,6 @@ window.salvarContrato = async function(e) {
 
   try {
     if (docId) {
-      // EDITAR
       const docRef = doc(db, "contratos", docId);
       const itemAtual = DADOS.find(d => d.docId === docId);
       let pago = itemAtual ? itemAtual.pago : 0;
@@ -345,21 +297,17 @@ window.salvarContrato = async function(e) {
       
       await updateDoc(docRef, { nome, whatsapp, valor, taxa, prazo, venc, juros, total, pago, saldo });
     } else {
-      // NOVO
       await addDoc(collection(db, "contratos"), { 
         usuarioId: currentUser, 
         nome, whatsapp, valor, taxa, prazo, venc, juros, total, 
         pago: 0, saldo: total, status: "Em Dia" 
       });
     }
-    // Se chegou aqui, salvou com sucesso
     fecharModalContrato();
   } catch (error) { 
-    // Se o Firebase bloquear (por exemplo, regras de segurança), mostramos o erro real
     console.error("Erro detalhado do Firebase:", error); 
-    alert("Erro ao salvar no banco.\n\nMotivo: " + error.message + "\n\nDica: Verifique se as Regras do Firestore no Firebase Console estão permitindo leitura e escrita."); 
+    alert("Erro ao salvar no banco.\n\nMotivo: " + error.message); 
   } finally {
-    // Restaura o botão independente de ter dado certo ou errado
     btnSubmit.innerText = textoOriginal;
     btnSubmit.disabled = false;
   }
@@ -376,7 +324,7 @@ window.alterarStatus = async function(docId, novoStatus) {
     await updateDoc(docRef, { status: novoStatus, pago: pago, saldo: saldo });
   } catch (error) { 
     console.error("Erro ao alterar status: ", error); 
-    alert("Erro ao alterar status. Verifique sua conexão ou as regras do banco.");
+    alert("Erro ao alterar status.");
   }
 }
 
@@ -386,7 +334,7 @@ window.excluirContrato = async function(docId) {
     await deleteDoc(doc(db, "contratos", docId)); 
   } catch (error) { 
     console.error("Erro ao excluir: ", error); 
-    alert("Erro ao excluir. Verifique as regras do banco.");
+    alert("Erro ao excluir.");
   }
 }
 
@@ -434,11 +382,8 @@ window.copiarSimulacao = function() {
 }
 
 // =========================================================
-// LÓGICA DE DADOS E RENDERIZAÇÃO
+// LÓGICA DE DADOS E RENDERIZAÇÃO (V1)
 // =========================================================
-const savedUI = localStorage.getItem('nosredna_premium_ui') || 'v1';
-setUIVersion(savedUI);
-
 function carregarDados() {
   const q = query(collection(db, "contratos"), where("usuarioId", "==", currentUser));
   onSnapshot(q, 
@@ -468,37 +413,37 @@ function initDashboard() {
   });
   const G = s => GRUPOS.find(x => x.status === s);
 
+  // Atualiza KPIs e Header
   document.getElementById('hero-pill').textContent = `${T.contratos} contratos`; 
   document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
   document.getElementById('kpis').innerHTML = `<div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div><div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div><div class="kpi"><span class="kpi-label">Lucro</span><strong class="kpi-value green">${brl(T.lucro)}</strong><span class="kpi-sub">${brl(T.jurosAReceber)} a receber</span></div><div class="kpi"><span class="kpi-label">Em atraso</span><strong class="kpi-value red">${brl(G('Em Atraso').saldo)}</strong><span class="kpi-sub">${G('Em Atraso').qtd} contratos</span></div><div class="kpi"><span class="kpi-label">Recebido</span><strong class="kpi-value green">${brl(T.recebido)}</strong><span class="kpi-sub">${pctf(T.percRecebido)}</span></div><div class="kpi"><span class="kpi-label">A receber</span><strong class="kpi-value">${brl(T.saldo)}</strong><span class="kpi-sub">saldo devedor</span></div>`;
   
+  // Atualiza Barra de Progresso
   document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido'; 
   document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%'; 
   document.getElementById('txt-recebido').textContent = brl(T.recebido); 
   document.getElementById('txt-areceber').textContent = brl(T.saldo);
 
+  // Atualiza Gráfico V1 (Com proteção para não quebrar a tela se falhar)
   const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' };
-  const isV2 = document.body.classList.contains('v2-mode');
-
-  if(!isV2) {
-    if(chartV2Doughnut) { chartV2Doughnut.destroy(); chartV2Doughnut = null; }
-    if(chartV2Bar) { chartV2Bar.destroy(); chartV2Bar = null; }
+  try {
     if(chartV1) chartV1.destroy();
-    chartV1 = new Chart(document.getElementById('grafico-v1'), { type:'doughnut', data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } });
+    chartV1 = new Chart(document.getElementById('grafico-v1'), { 
+      type:'doughnut', 
+      data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0 }] }, 
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } 
+    });
     document.getElementById('legenda-v1').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
-  } else {
-    if(chartV1) { chartV1.destroy(); chartV1 = null; }
-    if(chartV2Doughnut) chartV2Doughnut.destroy();
-    if(chartV2Bar) chartV2Bar.destroy();
-    chartV2Doughnut = new Chart(document.getElementById('grafico-v2-doughnut'), { type:'doughnut', data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0, hoverOffset: 10 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'75%', plugins:{ legend:{ display:false } }, layout: { padding: 10 } } });
-    chartV2Bar = new Chart(document.getElementById('grafico-v2-bar'), { type: 'bar', data: { labels: ['Capital', 'Recebido', 'A Receber'], datasets: [{ label: 'Visão Financeira (R$)', data: [T.emprestado, T.recebido, T.saldo], backgroundColor: ['#3b82f6', '#10b981', '#ef4444'], borderRadius: 8, barThickness: 30 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } }, x: { grid: { display: false }, ticks: { color: '#94a3b8' } } } } });
-    document.getElementById('legenda-v2').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
+  } catch (error) {
+    console.error("Erro ao renderizar gráfico:", error);
   }
 
+  // Atualiza Badges das listas
   document.getElementById('badge-atraso').textContent = brl(G('Em Atraso').saldo); 
   document.getElementById('badge-dia').textContent = brl(G('Em Dia').saldo); 
   document.getElementById('badge-pagos').textContent = brl(G('Pago').pago);
 
+  // Renderiza as Listas
   function renderLista(elId, status, campo, label, cor){
     const itens = DADOS.filter(d => d.status === status); 
     if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
@@ -506,9 +451,8 @@ function initDashboard() {
     document.getElementById(elId).innerHTML = itens.map(d => {
       const btnWhatsApp = status === 'Em Atraso' ? `<button type="button" class="btn-wa-cobranca" onclick="enviarCobrancaWhatsApp('${d.docId}')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>` : '';
       const selectStatus = `<select class="select-status" onchange="alterarStatus('${d.docId}', this.value)"><option value="Em Dia" ${d.status === 'Em Dia' ? 'selected' : ''}>Em Dia</option><option value="Em Atraso" ${d.status === 'Em Atraso' ? 'selected' : ''}>Em Atraso</option><option value="Pago" ${d.status === 'Pago' ? 'selected' : ''}>Pago</option></select>`;
-      const statusDot = isV2 ? `<span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${CORES[status]}; margin-right:6px;"></span>` : '';
 
-      return `<li class="item"><div class="item-main"><p class="item-name" title="${d.nome}">${statusDot}${d.nome}</p><p class="item-meta">Venc: ${d.venc}</p></div><div class="item-right"><p class="item-value ${cor}">${brl(d[campo])}</p><div class="item-actions">${btnWhatsApp}${selectStatus}<button type="button" class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button><button type="button" class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button></div></div></li>`;
+      return `<li class="item"><div class="item-main"><p class="item-name" title="${d.nome}">${d.nome}</p><p class="item-meta">Venc: ${d.venc}</p></div><div class="item-right"><p class="item-value ${cor}">${brl(d[campo])}</p><div class="item-actions">${btnWhatsApp}${selectStatus}<button type="button" class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button><button type="button" class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button></div></div></li>`;
     }).join('');
   }
   
