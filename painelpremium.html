@@ -17,7 +17,7 @@
 <style>
 :root{ 
   --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; 
-  --green:#10b981; --blue:#3b82f6; --red:#ef4444; --gold:#eab308;
+  --green:#10b981; --blue:#3b82f6; --red:#ef4444; --gold:#eab308; --purple:#a855f7;
   --shadow:0 4px 6px -1px rgba(0,0,0,.3); 
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -40,7 +40,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800; text-transform:uppercase;color:var(--muted)}
 .kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800;}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);}
-.kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)}
+.kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)} .kpi-value.purple{color:var(--purple)}
 
 /* BOTÕES */
 .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
@@ -57,6 +57,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .badge-red{background:rgba(239, 68, 68, 0.15);color:#fca5a5;}
 .badge-blue{background:rgba(59, 130, 246, 0.15);color:#93c5fd;}
 .badge-green{background:rgba(16, 185, 129, 0.15);color:#6ee7b7;}
+.badge-purple{background:rgba(168, 85, 247, 0.15);color:#d8b4fe;}
 
 .bar{height:12px;border-radius:999px;background:#334155;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981); transition:width .9s;}
@@ -76,12 +77,13 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .item-meta{font-size:.7rem;color:var(--muted);margin-top:2px;}
 .item-right{text-align:right;flex:none; display:flex; flex-direction:column; align-items:flex-end;}
 .item-value{font-size:.95rem;font-weight:800; white-space:nowrap;}
-.item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)}
+.item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)} .item-value.purple{color:var(--purple)}
 .item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center;}
 .btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;}
 .select-status { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; outline: none; text-align: center;}
 .btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px;}
 .btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
+.btn-juros { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer;}
 
 /* MODAIS */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; overflow-y: auto;}
@@ -163,8 +165,12 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     </div>
   </section>
 
+  <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--purple);display:inline-block"></i> Só Juros</h2><span class="badge badge-purple" id="badge-juros">—</span></div><ul id="lista-juros"></ul></section>
+
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block"></i> Em atraso</h2><span class="badge badge-red" id="badge-atraso">—</span></div><ul id="lista-atraso"></ul></section>
+  
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block"></i> Em dia</h2><span class="badge badge-blue" id="badge-dia">—</span></div><ul id="lista-dia"></ul></section>
+  
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></i> Pagos / quitados</h2><span class="badge badge-green" id="badge-pagos">—</span></div><ul id="lista-pagos"></ul></section>
 </main>
 
@@ -177,7 +183,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       <input type="hidden" id="ct-doc-id">
       <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required placeholder="Nome completo"></div>
       <div class="form-group"><label>WhatsApp (Opcional)</label><input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888"></div>
-      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (%)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
+      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
       <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div><div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div></div>
       <button type="submit" class="btn-submit" id="btn-salvar-contrato">Salvar Alterações</button>
     </form>
@@ -243,8 +249,16 @@ const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 let chartV1 = null;
 
+// Função auxiliar para avançar exatamente 1 mês na data
+function avancarUmMes(dataStr) {
+  const [dia, mes, ano] = dataStr.split('/').map(Number);
+  let d = new Date(ano, mes - 1, dia);
+  d.setMonth(d.getMonth() + 1);
+  return d.toLocaleDateString('pt-BR');
+}
+
 // =========================================================
-// FUNÇÕES GLOBAIS (Para os botões sempre funcionarem)
+// FUNÇÕES GLOBAIS
 // =========================================================
 window.abrirModalContrato = function() { 
   document.getElementById('form-contrato').reset(); 
@@ -300,7 +314,7 @@ window.salvarContrato = async function(e) {
       await addDoc(collection(db, "contratos"), { 
         usuarioId: currentUser, 
         nome, whatsapp, valor, taxa, prazo, venc, juros, total, 
-        pago: 0, saldo: total, status: "Em Dia" 
+        pago: 0, saldo: total, status: "Em Dia", mesesJuros: 0 
       });
     }
     fecharModalContrato();
@@ -313,6 +327,31 @@ window.salvarContrato = async function(e) {
   }
 }
 
+// NOVA FUNÇÃO: REGISTRAR PAGAMENTO SÓ JUROS
+window.registrarJuros = async function(docId) {
+  const item = DADOS.find(d => d.docId === docId);
+  if (!item) return;
+  
+  if(!confirm(`Confirmar recebimento do juros mensal de ${brl(item.valor * (item.taxa/100))}?\n\nO vencimento passará para o próximo mês e o saldo principal continuará em aberto.`)) return;
+
+  try {
+    const docRef = doc(db, "contratos", docId);
+    
+    // Avança a data e o contador de meses de juros
+    const novoVenc = avancarUmMes(item.venc);
+    const novosMesesJuros = (item.mesesJuros || 0) + 1;
+
+    await updateDoc(docRef, { 
+      status: "Só Juros",
+      venc: novoVenc,
+      mesesJuros: novosMesesJuros
+    });
+  } catch (error) { 
+    console.error("Erro ao registrar juros: ", error); 
+    alert("Erro ao registrar juros.");
+  }
+}
+
 window.alterarStatus = async function(docId, novoStatus) {
   try {
     const docRef = doc(db, "contratos", docId);
@@ -320,7 +359,9 @@ window.alterarStatus = async function(docId, novoStatus) {
     let pago = item.pago;
     let saldo = item.total - pago;
     if(novoStatus === 'Pago') { pago = item.total; saldo = 0; } 
-    else if (item.status === 'Pago') { pago = 0; saldo = item.total; }
+    else if (item.status === 'Pago' && novoStatus !== 'Pago') { pago = 0; saldo = item.total; }
+    
+    // Se o usuário mudou de "Só Juros" para "Em Dia" ou "Em Atraso", mantemos o histórico de mesesJuros
     await updateDoc(docRef, { status: novoStatus, pago: pago, saldo: saldo });
   } catch (error) { 
     console.error("Erro ao alterar status: ", error); 
@@ -382,7 +423,7 @@ window.copiarSimulacao = function() {
 }
 
 // =========================================================
-// LÓGICA DE DADOS E RENDERIZAÇÃO (V1)
+// LÓGICA DE DADOS E RENDERIZAÇÃO (V1 ATUALIZADA)
 // =========================================================
 function carregarDados() {
   const q = query(collection(db, "contratos"), where("usuarioId", "==", currentUser));
@@ -407,25 +448,31 @@ function initDashboard() {
   const T = { contratos: DADOS.length, emprestado: soma(DADOS,'valor'), totalReceber: soma(DADOS,'total'), recebido: soma(DADOS,'pago'), saldo: soma(DADOS,'saldo'), lucro: soma(DADOS,'jurosRecebidos'), jurosTotal: soma(DADOS,'juros') };
   T.jurosAReceber = T.jurosTotal - T.lucro; T.percRecebido = T.totalReceber > 0 ? (T.recebido / T.totalReceber * 100) : 0;
   
-  const GRUPOS = ['Pago','Em Dia','Em Atraso'].map(status => { 
+  const GRUPOS = ['Pago','Em Dia','Em Atraso', 'Só Juros'].map(status => { 
     const itens = DADOS.filter(d => d.status === status); 
     return { status, qtd: itens.length, valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') }; 
   });
   const G = s => GRUPOS.find(x => x.status === s);
 
-  // Atualiza KPIs e Header
+  // KPIs
   document.getElementById('hero-pill').textContent = `${T.contratos} contratos`; 
   document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
-  document.getElementById('kpis').innerHTML = `<div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div><div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div><div class="kpi"><span class="kpi-label">Lucro</span><strong class="kpi-value green">${brl(T.lucro)}</strong><span class="kpi-sub">${brl(T.jurosAReceber)} a receber</span></div><div class="kpi"><span class="kpi-label">Em atraso</span><strong class="kpi-value red">${brl(G('Em Atraso').saldo)}</strong><span class="kpi-sub">${G('Em Atraso').qtd} contratos</span></div><div class="kpi"><span class="kpi-label">Recebido</span><strong class="kpi-value green">${brl(T.recebido)}</strong><span class="kpi-sub">${pctf(T.percRecebido)}</span></div><div class="kpi"><span class="kpi-label">A receber</span><strong class="kpi-value">${brl(T.saldo)}</strong><span class="kpi-sub">saldo devedor</span></div>`;
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div>
+    <div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div>
+    <div class="kpi"><span class="kpi-label">Lucro</span><strong class="kpi-value green">${brl(T.lucro)}</strong><span class="kpi-sub">${brl(T.jurosAReceber)} a receber</span></div>
+    <div class="kpi"><span class="kpi-label">Em atraso</span><strong class="kpi-value red">${brl(G('Em Atraso').saldo)}</strong><span class="kpi-sub">${G('Em Atraso').qtd} contratos</span></div>
+    <div class="kpi"><span class="kpi-label">Só Juros</span><strong class="kpi-value purple">${G('Só Juros').qtd} ct</strong><span class="kpi-sub">Saldo de ${brl(G('Só Juros').saldo)}</span></div>
+    <div class="kpi"><span class="kpi-label">Recebido</span><strong class="kpi-value green">${brl(T.recebido)}</strong><span class="kpi-sub">${pctf(T.percRecebido)}</span></div>`;
   
-  // Atualiza Barra de Progresso
+  // Barra de Progresso
   document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido'; 
   document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%'; 
   document.getElementById('txt-recebido').textContent = brl(T.recebido); 
   document.getElementById('txt-areceber').textContent = brl(T.saldo);
 
-  // Atualiza Gráfico V1 (Com proteção para não quebrar a tela se falhar)
-  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' };
+  // Gráfico
+  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444', 'Só Juros':'#a855f7' };
   try {
     if(chartV1) chartV1.destroy();
     chartV1 = new Chart(document.getElementById('grafico-v1'), { 
@@ -434,11 +481,10 @@ function initDashboard() {
       options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } 
     });
     document.getElementById('legenda-v1').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
-  } catch (error) {
-    console.error("Erro ao renderizar gráfico:", error);
-  }
+  } catch (error) { console.error("Erro ao renderizar gráfico:", error); }
 
-  // Atualiza Badges das listas
+  // Badges das listas
+  document.getElementById('badge-juros').textContent = brl(G('Só Juros').saldo);
   document.getElementById('badge-atraso').textContent = brl(G('Em Atraso').saldo); 
   document.getElementById('badge-dia').textContent = brl(G('Em Dia').saldo); 
   document.getElementById('badge-pagos').textContent = brl(G('Pago').pago);
@@ -450,12 +496,38 @@ function initDashboard() {
     
     document.getElementById(elId).innerHTML = itens.map(d => {
       const btnWhatsApp = status === 'Em Atraso' ? `<button type="button" class="btn-wa-cobranca" onclick="enviarCobrancaWhatsApp('${d.docId}')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>` : '';
-      const selectStatus = `<select class="select-status" onchange="alterarStatus('${d.docId}', this.value)"><option value="Em Dia" ${d.status === 'Em Dia' ? 'selected' : ''}>Em Dia</option><option value="Em Atraso" ${d.status === 'Em Atraso' ? 'selected' : ''}>Em Atraso</option><option value="Pago" ${d.status === 'Pago' ? 'selected' : ''}>Pago</option></select>`;
+      
+      const selectStatus = `<select class="select-status" onchange="alterarStatus('${d.docId}', this.value)">
+        <option value="Em Dia" ${d.status === 'Em Dia' ? 'selected' : ''}>Em Dia</option>
+        <option value="Em Atraso" ${d.status === 'Em Atraso' ? 'selected' : ''}>Em Atraso</option>
+        <option value="Só Juros" ${d.status === 'Só Juros' ? 'selected' : ''}>Só Juros</option>
+        <option value="Pago" ${d.status === 'Pago' ? 'selected' : ''}>Pago</option>
+      </select>`;
 
-      return `<li class="item"><div class="item-main"><p class="item-name" title="${d.nome}">${d.nome}</p><p class="item-meta">Venc: ${d.venc}</p></div><div class="item-right"><p class="item-value ${cor}">${brl(d[campo])}</p><div class="item-actions">${btnWhatsApp}${selectStatus}<button type="button" class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button><button type="button" class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button></div></div></li>`;
+      // Mostra quantos meses ele está pagando apenas juros
+      const tagJuros = d.mesesJuros > 0 ? `<span style="color:var(--purple); font-weight:700;"> · ${d.mesesJuros}x só juros</span>` : '';
+
+      return `
+      <li class="item">
+        <div class="item-main">
+          <p class="item-name" title="${d.nome}">${d.nome}</p>
+          <p class="item-meta">Venc: ${d.venc}${tagJuros}</p>
+        </div>
+        <div class="item-right">
+          <p class="item-value ${cor}">${brl(d[campo])}</p>
+          <div class="item-actions">
+            ${btnWhatsApp}
+            ${selectStatus}
+            ${status !== 'Pago' ? `<button type="button" class="btn-juros" onclick="registrarJuros('${d.docId}')" title="Registrar pagamento apenas de juros">+ Juros</button>` : ''}
+            <button type="button" class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button>
+            <button type="button" class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button>
+          </div>
+        </div>
+      </li>`;
     }).join('');
   }
   
+  renderLista('lista-juros','Só Juros','saldo','em aberto','purple'); 
   renderLista('lista-atraso','Em Atraso','saldo','em atraso','red'); 
   renderLista('lista-dia','Em Dia','saldo','saldo','blue'); 
   renderLista('lista-pagos','Pago','pago','pago','green');
