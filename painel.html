@@ -51,30 +51,38 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .leg-name{font-weight:700}
 
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:12px 0;border-bottom:1px solid var(--line)}
+/* LISTAS OPERACIONAIS */
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:14px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
-.item-main{flex:1;}
-.item-name{font-size:.9rem;font-weight:700;}
+.item-main{flex:1; min-width: 0;}
+.item-name{font-size:.9rem;font-weight:700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
 .item-meta{font-size:.7rem;color:var(--muted);margin-top:2px;}
 .item-right{text-align:right;flex:none; display:flex; flex-direction:column; align-items:flex-end;}
-.item-value{font-size:.9rem;font-weight:800;}
+.item-value{font-size:.95rem;font-weight:800; white-space:nowrap;}
 .item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)}
-.item-actions { display: flex; gap: 6px; margin-top: 8px; }
-.btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px; }
+
+.item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px; transition: background 0.2s;}
 .btn-icon:hover { background: rgba(255,255,255,0.1); }
-.btn-pay { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 5px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+
+.btn-pay { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; transition: background 0.2s;}
+.btn-pay:hover { background: rgba(16, 185, 129, 0.25); }
+
+.btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.2s; }
+.btn-wa-cobranca:hover { background: rgba(37, 211, 102, 0.25); }
+.btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
 
 /* MODAIS */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
-.modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; position: relative; }
+.modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto; }
 .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
 .modal-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
 .form-group { margin-bottom: 12px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-group label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
-.form-group input { width: 100%; padding: 10px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
 .form-group input:focus { outline: none; border-color: var(--blue); }
-.btn-submit { width: 100%; padding: 12px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 10px; }
+.btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px; }
 </style>
 </head>
 <body>
@@ -149,13 +157,23 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     <h2 id="titulo-modal">Lançar Novo Contrato</h2>
     <form id="form-contrato" onsubmit="salvarContrato(event)">
       <input type="hidden" id="ct-id">
-      <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required></div>
+      
+      <div class="form-group">
+        <label>Nome do Cliente</label>
+        <input type="text" id="ct-nome" required placeholder="Nome completo">
+      </div>
+      
+      <div class="form-group">
+        <label>WhatsApp (Opcional)</label>
+        <input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888 (Apenas números)">
+      </div>
+
       <div class="form-row">
-        <div class="form-group"><label>Valor (R$)</label><input type="number" id="ct-valor" required></div>
-        <div class="form-group"><label>Juros (%)</label><input type="number" id="ct-taxa" required></div>
+        <div class="form-group"><label>Valor (R$)</label><input type="number" id="ct-valor" required placeholder="10000"></div>
+        <div class="form-group"><label>Juros (%)</label><input type="number" id="ct-taxa" required placeholder="15"></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required></div>
+        <div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div>
         <div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div>
       </div>
       <button type="submit" class="btn-submit">Salvar Alterações</button>
@@ -172,7 +190,7 @@ if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.
 
 const STORAGE_KEY = `nosredna_dados_${currentUser}`;
 let DADOS = JSON.parse(localStorage.getItem(STORAGE_KEY)) || (currentUser === 'ciriloshow' ? [
- {id:"EMP-001", nome:"João Silva Santos", valor:15000, taxa:3.5, prazo:12, venc:"15/06/2026", juros:6300, total:21300, pago:21300, saldo:0, status:"Pago"}
+ {id:"EMP-001", nome:"João Silva Santos", whatsapp:"11999998888", valor:15000, taxa:3.5, prazo:12, venc:"15/06/2026", juros:6300, total:21300, pago:21300, saldo:0, status:"Pago"}
 ] : []);
 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
@@ -209,6 +227,7 @@ function salvarContrato(e) {
   e.preventDefault();
   const id = document.getElementById('ct-id').value;
   const nome = document.getElementById('ct-nome').value;
+  const whatsapp = document.getElementById('ct-whatsapp').value;
   const valor = parseFloat(document.getElementById('ct-valor').value);
   const taxa = parseFloat(document.getElementById('ct-taxa').value);
   const prazo = parseInt(document.getElementById('ct-prazo').value);
@@ -221,13 +240,13 @@ function salvarContrato(e) {
   if (id) {
     const index = DADOS.findIndex(d => d.id === id);
     if (index !== -1) {
-      DADOS[index] = { ...DADOS[index], nome, valor, taxa, prazo, venc, juros, total };
+      DADOS[index] = { ...DADOS[index], nome, whatsapp, valor, taxa, prazo, venc, juros, total };
       if(DADOS[index].status === 'Pago') { DADOS[index].saldo = 0; DADOS[index].pago = total; } 
       else { DADOS[index].saldo = total - DADOS[index].pago; }
       backupEmail('Contrato Editado', DADOS[index]);
     }
   } else {
-    const novo = { id: "EMP-" + Math.floor(Math.random() * 10000), nome, valor, taxa, prazo, venc, juros, total, pago: 0, saldo: total, status: "Em Dia" };
+    const novo = { id: "EMP-" + Math.floor(Math.random() * 10000), nome, whatsapp, valor, taxa, prazo, venc, juros, total, pago: 0, saldo: total, status: "Em Dia" };
     DADOS.push(novo);
     backupEmail('Novo Contrato', novo);
   }
@@ -266,6 +285,42 @@ function marcarComoPago(id) {
     backupEmail('Marcado como Pago', DADOS[index]);
     initDashboard();
   }
+}
+
+/* =========================================================
+   FUNÇÃO DE COBRANÇA HUMANIZADA NO WHATSAPP
+   ========================================================= */
+function enviarCobrancaWhatsApp(id) {
+  const item = DADOS.find(d => d.id === id);
+  if(!item) return;
+
+  if(!item.whatsapp || item.whatsapp.trim() === '') {
+    alert("Este cliente não tem um número de WhatsApp cadastrado. Edite o contrato para adicionar.");
+    return;
+  }
+
+  // Limpa o número (mantém só dígitos)
+  let numero = item.whatsapp.replace(/\D/g, '');
+  
+  // Adiciona o 55 (Brasil) se não existir
+  if(numero.length <= 11 && !numero.startsWith('55')) {
+    numero = '55' + numero;
+  }
+
+  // Define a saudação baseada no horário atual
+  const hora = new Date().getHours();
+  let saudacao = "Bom dia";
+  if (hora >= 12 && hora < 18) saudacao = "Boa tarde";
+  else if (hora >= 18) saudacao = "Boa noite";
+
+  // Monta a mensagem humanizada
+  const mensagem = `${saudacao}, ${item.nome}! Tudo bem?\n\nEstou entrando em contato em nome da Nosredna, pois notamos que o pagamento referente ao seu contrato (Vencimento: ${item.venc}) está em aberto.\n\nSabemos que imprevistos acontecem e queremos saber se está tudo bem com você e se podemos ajudar a resolver isso da melhor forma possível.\n\nFico à disposição para conversarmos!`;
+
+  // Cria o link do WhatsApp
+  const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+  
+  // Abre em uma nova aba
+  window.open(url, '_blank');
 }
 
 /* =========================================================
@@ -320,21 +375,31 @@ function initDashboard() {
 
   function renderLista(elId, status, campo, label, cor){
     const itens = DADOS.filter(d => d.status === status);
-    if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Vazio.</li>`; return; }
+    if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
     
     document.getElementById(elId).innerHTML = itens.map(d => {
+      // Botão Pagar
       const btnPagar = status === 'Em Atraso' ? `<button class="btn-pay" onclick="marcarComoPago('${d.id}')">✓ Pagar</button>` : '';
+      
+      // Botão WhatsApp (só aparece se estiver em atraso)
+      const btnWhatsApp = status === 'Em Atraso' ? `
+        <button class="btn-wa-cobranca" onclick="enviarCobrancaWhatsApp('${d.id}')">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Cobrar
+        </button>` : '';
+
       return `
       <li class="item">
         <div class="item-main">
-          <p class="item-name">${d.nome}</p>
+          <p class="item-name" title="${d.nome}">${d.nome}</p>
           <p class="item-meta">${d.id} · Venc: ${d.venc}</p>
         </div>
         <div class="item-right">
           <p class="item-value ${cor}">${brl(d[campo])}</p>
           <div class="item-actions">
+            ${btnWhatsApp}
             ${btnPagar}
-            <button class="btn-icon" onclick="editarContrato('${d.id}')">✏️ Editar</button>
+            <button class="btn-icon" onclick="editarContrato('${d.id}')">✏️</button>
             <button class="btn-icon" onclick="excluirContrato('${d.id}')">🗑️</button>
           </div>
         </div>
@@ -363,6 +428,7 @@ function editarContrato(id) {
   if(!item) return;
   document.getElementById('ct-id').value = item.id;
   document.getElementById('ct-nome').value = item.nome;
+  document.getElementById('ct-whatsapp').value = item.whatsapp || '';
   document.getElementById('ct-valor').value = item.valor;
   document.getElementById('ct-taxa').value = item.taxa;
   document.getElementById('ct-prazo').value = item.prazo;
