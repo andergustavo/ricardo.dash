@@ -15,49 +15,66 @@
   }
 </script>
 <style>
-:root{ --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; --green:#10b981; --blue:#3b82f6; --red:#ef4444; --shadow:0 4px 6px -1px rgba(0,0,0,.3); }
+:root{ 
+  --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; 
+  --green:#10b981; --blue:#3b82f6; --red:#ef4444; --gold:#eab308;
+  --shadow:0 4px 6px -1px rgba(0,0,0,.3); 
+}
 *,*::before,*::after{box-sizing:border-box}
-body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:36px; }
+body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:36px; transition: background 0.3s; }
 h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* HEADER PREMIUM (Borda Dourada) */
-.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px; border-bottom: 2px solid #eab308; }
+/* =========================================================
+   HEADER E TOGGLE V1/V2
+   ========================================================= */
+.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 50px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); position: relative; z-index: 10;}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .hero h1{font-size:1.3rem;font-weight:800;margin-top:4px}
-.welcome { font-size: 0.85rem; color: #eab308; font-weight: 600; margin-bottom: 2px; display: block;}
-.hero-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2); padding:6px 11px;border-radius:999px;font-size:.7rem;font-weight:700;}
+.welcome { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 2px; display: block;}
 .hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
 .logout-btn { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; padding:6px 12px; border-radius:8px; font-size:0.75rem; text-decoration:none; }
 
+/* TOGGLE V1/V2 */
+.ui-toggle { display: inline-flex; background: rgba(0,0,0,0.4); border-radius: 99px; padding: 4px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); }
+.ui-toggle button { background: transparent; border: none; color: var(--muted); padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+.ui-toggle button.active { background: var(--gold); color: #000; box-shadow: 0 2px 10px rgba(234, 179, 8, 0.4); }
+
+/* =========================================================
+   ESTILOS GERAIS (V1 - PADRÃO)
+   ========================================================= */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-34px}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow)}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow); transition: all 0.3s;}
 .kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800; text-transform:uppercase;color:var(--muted)}
 .kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800;}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted);}
 .kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)}
+
 .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 @media(max-width:480px) { .action-buttons { grid-template-columns: 1fr; } }
-.btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: filter 0.2s; }
-.btn-action:active { filter: brightness(0.8); }
+.btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: all 0.3s; }
 .btn-primary-action { background: var(--blue); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
 .btn-green-action { background: var(--green); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px;}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px; transition: all 0.3s;}
 .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
 .badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px;}
 .badge-red{background:rgba(239, 68, 68, 0.15);color:#fca5a5;}
 .badge-blue{background:rgba(59, 130, 246, 0.15);color:#93c5fd;}
 .badge-green{background:rgba(16, 185, 129, 0.15);color:#6ee7b7;}
+
 .bar{height:12px;border-radius:999px;background:#334155;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981); transition:width .9s;}
 .bar-legend{display:flex;justify-content:space-between;margin-top:10px; font-size:.7rem;color:var(--muted);}
+
 .chart-row{display:grid;gap:12px}
 @media(min-width:760px){.chart-row{grid-template-columns:230px 1fr;align-items:center}}
 .chart-box{position:relative;height:190px}
 .legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
 .leg-name{font-weight:700}
+
 .item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:14px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item-main{flex:1; min-width: 0;}
@@ -70,10 +87,45 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px; transition: background 0.2s;}
 .btn-icon:hover { background: rgba(255,255,255,0.1); }
 .select-status { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; text-align: center;}
-.select-status:focus { border-color: var(--blue); }
 .btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.2s; }
-.btn-wa-cobranca:hover { background: rgba(37, 211, 102, 0.25); }
 .btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* =========================================================
+   ESTILOS V2 (MODERNO / PREMIUM)
+   ========================================================= */
+body.v2-mode { background: #060b14; } /* Fundo levemente mais escuro */
+
+body.v2-mode .hero { border-bottom: none; background: radial-gradient(circle at top, #1d4ed8 0%, #020617 70%); }
+body.v2-mode .kpi { 
+  background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); 
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+body.v2-mode .card { 
+  background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); 
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 24px;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+body.v2-mode .btn-primary-action { 
+  background: linear-gradient(135deg, #3b82f6, #6366f1); border-radius: 16px; 
+  box-shadow: 0 8px 25px -5px rgba(59, 130, 246, 0.5); 
+}
+body.v2-mode .btn-green-action { 
+  background: linear-gradient(135deg, #10b981, #059669); border-radius: 16px; 
+  box-shadow: 0 8px 25px -5px rgba(16, 185, 129, 0.5); 
+}
+body.v2-mode .select-status, body.v2-mode .btn-icon { border-radius: 12px; border-color: rgba(255,255,255,0.15); }
+body.v2-mode .item { border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+/* Gráficos e Layouts Específicos do V2 */
+.v2-only { display: none !important; }
+body.v2-mode .v2-only { display: block !important; }
+body.v2-mode .v1-only { display: none !important; }
+
+body.v2-mode .chart-row { grid-template-columns: 1fr; } /* No V2 o gráfico de barras fica em cima */
+@media(min-width:760px){ body.v2-mode .chart-row { grid-template-columns: 1fr 1fr; } }
+
+/* MODAIS */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; overflow-y: auto;}
 .modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto; }
 .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; z-index: 10;}
@@ -84,6 +136,8 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
 .form-group input:focus { outline: none; border-color: var(--blue); }
 .btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px; }
+
+/* CALCULADORA */
 #modal-calculadora .modal-box { max-width: 950px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
 .calc-container { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative;}
 .calc-header { text-align: center; margin-bottom: 20px; padding-right: 20px;}
@@ -110,7 +164,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .btn-copy { width: 100%; padding: 14px; background: var(--green); color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 </style>
 </head>
-<body>
+<body class="v1-mode">
 
 <header class="hero">
   <div class="inner hero-top">
@@ -124,29 +178,55 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       <div style="margin-top:10px;"><a href="acesso.html" class="logout-btn" onclick="sessionStorage.clear()">Sair</a></div>
     </div>
   </div>
-  <div class="inner"><p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p></div>
+  <div class="inner" style="display:flex; justify-content:space-between; align-items:flex-end;">
+    <p class="hero-sub">Dados atualizados em <span id="data-base">—</span></p>
+    <div class="ui-toggle">
+      <button id="btn-v1" onclick="setUIVersion('v1')" class="active">V1 Simples</button>
+      <button id="btn-v2" onclick="setUIVersion('v2')">V2 Moderno</button>
+    </div>
+  </div>
 </header>
 
 <main class="inner">
   <section class="kpis" id="kpis"></section>
+
   <div class="action-buttons">
     <button class="btn-action btn-primary-action" onclick="abrirModalContrato()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo Contrato</button>
     <button class="btn-action btn-green-action" onclick="abrirCalculadora()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line></svg> Simulador</button>
   </div>
+
   <section class="card" style="margin-top:16px">
     <div class="card-head"><h2>Recebimento da carteira</h2><span class="badge badge-green" id="badge-progresso">—</span></div>
     <div class="bar"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
     <div class="bar-legend"><span>Recebido <strong id="txt-recebido">—</strong></span><span>A receber <strong id="txt-areceber">—</strong></span></div>
   </section>
+
+  <!-- ÁREA DE GRÁFICOS -->
   <section class="card">
-    <div class="card-head"><h2>Distribuição dos contratos</h2></div>
-    <div class="chart-row"><div class="chart-box"><canvas id="grafico"></canvas></div><ul class="legend" id="legenda"></ul></div>
+    <div class="card-head"><h2>Visão Geral (Gráficos)</h2></div>
+    
+    <!-- V1 Gráfico (Doughnut) -->
+    <div class="chart-row v1-only">
+      <div class="chart-box"><canvas id="grafico-v1"></canvas></div>
+      <ul class="legend" id="legenda-v1"></ul>
+    </div>
+
+    <!-- V2 Gráficos (Doughnut + Bar) -->
+    <div class="v2-only">
+      <div class="chart-row">
+        <div class="chart-box" style="height: 220px;"><canvas id="grafico-v2-doughnut"></canvas></div>
+        <div class="chart-box" style="height: 220px; margin-top: 20px;"><canvas id="grafico-v2-bar"></canvas></div>
+      </div>
+      <ul class="legend" id="legenda-v2" style="margin-top:20px;"></ul>
+    </div>
   </section>
+
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block"></i> Em atraso</h2><span class="badge badge-red" id="badge-atraso">—</span></div><ul id="lista-atraso"></ul></section>
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block"></i> Em dia</h2><span class="badge badge-blue" id="badge-dia">—</span></div><ul id="lista-dia"></ul></section>
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></i> Pagos / quitados</h2><span class="badge badge-green" id="badge-pagos">—</span></div><ul id="lista-pagos"></ul></section>
 </main>
 
+<!-- MODAL NOVO CONTRATO / EDITAR -->
 <div class="modal-overlay" id="modal-contrato">
   <div class="modal-box">
     <button class="modal-close" onclick="fecharModalContrato()">×</button>
@@ -162,6 +242,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
+<!-- MODAL CALCULADORA -->
 <div class="modal-overlay" id="modal-calculadora">
   <div class="modal-box">
     <button class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:10px; right:15px;">&times;</button>
@@ -217,9 +298,33 @@ document.getElementById('welcome-msg').innerText = `Bem-vindo(a), ${currentUser}
 let DADOS = []; 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
-let chartInstance = null;
+let chartV1 = null, chartV2Doughnut = null, chartV2Bar = null;
 
-// 1. Carrega dados em tempo real
+// =========================================================
+// LÓGICA DE ALTERNÂNCIA V1 / V2
+// =========================================================
+window.setUIVersion = function(version) {
+  localStorage.setItem('nosredna_premium_ui', version);
+  document.body.className = version + '-mode';
+  
+  if(version === 'v1') {
+    document.getElementById('btn-v1').classList.add('active');
+    document.getElementById('btn-v2').classList.remove('active');
+  } else {
+    document.getElementById('btn-v2').classList.add('active');
+    document.getElementById('btn-v1').classList.remove('active');
+  }
+  
+  initDashboard(); // Redesenha os gráficos corretos
+}
+
+// Verifica preferência salva ao carregar
+const savedUI = localStorage.getItem('nosredna_premium_ui') || 'v1';
+setUIVersion(savedUI);
+
+// =========================================================
+// FIREBASE - CARREGAR DADOS
+// =========================================================
 function carregarDados() {
   const q = query(collection(db, "contratos"), where("usuarioId", "==", currentUser));
   onSnapshot(q, (snapshot) => {
@@ -229,7 +334,6 @@ function carregarDados() {
   });
 }
 
-// 2. Salvar / Editar
 window.salvarContrato = async function(e) {
   e.preventDefault();
   const docId = document.getElementById('ct-doc-id').value;
@@ -258,7 +362,6 @@ window.salvarContrato = async function(e) {
   } catch (error) { console.error("Erro ao salvar: ", error); alert("Erro ao salvar no banco de dados."); }
 }
 
-// 3. Alterar Status
 window.alterarStatus = async function(docId, novoStatus) {
   try {
     const docRef = doc(db, "contratos", docId);
@@ -271,13 +374,11 @@ window.alterarStatus = async function(docId, novoStatus) {
   } catch (error) { console.error("Erro ao alterar status: ", error); }
 }
 
-// 4. Excluir
 window.excluirContrato = async function(docId) {
   if(!confirm("Tem certeza que deseja apagar este contrato?")) return;
   try { await deleteDoc(doc(db, "contratos", docId)); } catch (error) { console.error("Erro ao excluir: ", error); }
 }
 
-// 5. WhatsApp
 window.enviarCobrancaWhatsApp = function(docId) {
   const item = DADOS.find(d => d.docId === docId);
   if(!item || !item.whatsapp || item.whatsapp.trim() === '') { alert("Este cliente não tem WhatsApp cadastrado."); return; }
@@ -291,6 +392,9 @@ window.enviarCobrancaWhatsApp = function(docId) {
   window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, '_blank');
 }
 
+// =========================================================
+// RENDERIZAÇÃO
+// =========================================================
 const pctf = n => n.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
 const soma = (arr,k) => arr.reduce((a,c) => a + (c[k] || 0), 0);
 
@@ -298,30 +402,106 @@ function initDashboard() {
   DADOS.forEach(d => { d.jurosRecebidos = d.juros * (d.pago / (d.total || 1)); });
   const T = { contratos: DADOS.length, emprestado: soma(DADOS,'valor'), totalReceber: soma(DADOS,'total'), recebido: soma(DADOS,'pago'), saldo: soma(DADOS,'saldo'), lucro: soma(DADOS,'jurosRecebidos'), jurosTotal: soma(DADOS,'juros') };
   T.jurosAReceber = T.jurosTotal - T.lucro; T.percRecebido = T.totalReceber > 0 ? (T.recebido / T.totalReceber * 100) : 0;
-  const GRUPOS = ['Pago','Em Dia','Em Atraso'].map(status => { const itens = DADOS.filter(d => d.status === status); return { status, qtd: itens.length, valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') }; });
+  
+  const GRUPOS = ['Pago','Em Dia','Em Atraso'].map(status => { 
+    const itens = DADOS.filter(d => d.status === status); 
+    return { status, qtd: itens.length, valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') }; 
+  });
   const G = s => GRUPOS.find(x => x.status === s);
 
-  document.getElementById('hero-pill').textContent = `${T.contratos} contratos`; document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
+  // Header e KPIs
+  document.getElementById('hero-pill').textContent = `${T.contratos} contratos`; 
+  document.getElementById('data-base').textContent = DATA_ATUALIZACAO;
   document.getElementById('kpis').innerHTML = `<div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div><div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div><div class="kpi"><span class="kpi-label">Lucro</span><strong class="kpi-value green">${brl(T.lucro)}</strong><span class="kpi-sub">${brl(T.jurosAReceber)} a receber</span></div><div class="kpi"><span class="kpi-label">Em atraso</span><strong class="kpi-value red">${brl(G('Em Atraso').saldo)}</strong><span class="kpi-sub">${G('Em Atraso').qtd} contratos</span></div><div class="kpi"><span class="kpi-label">Recebido</span><strong class="kpi-value green">${brl(T.recebido)}</strong><span class="kpi-sub">${pctf(T.percRecebido)}</span></div><div class="kpi"><span class="kpi-label">A receber</span><strong class="kpi-value">${brl(T.saldo)}</strong><span class="kpi-sub">saldo devedor</span></div>`;
-  document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido'; document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%'; document.getElementById('txt-recebido').textContent = brl(T.recebido); document.getElementById('txt-areceber').textContent = brl(T.saldo);
   
-  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' }; if(chartInstance) chartInstance.destroy();
-  chartInstance = new Chart(document.getElementById('grafico'), { type:'doughnut', data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } });
-  
-  document.getElementById('legenda').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
-  document.getElementById('badge-atraso').textContent = brl(G('Em Atraso').saldo); document.getElementById('badge-dia').textContent = brl(G('Em Dia').saldo); document.getElementById('badge-pagos').textContent = brl(G('Pago').pago);
+  // Barra de Progresso
+  document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido'; 
+  document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%'; 
+  document.getElementById('txt-recebido').textContent = brl(T.recebido); 
+  document.getElementById('txt-areceber').textContent = brl(T.saldo);
+
+  // -------------------------------------------------------
+  // RENDERIZAÇÃO DOS GRÁFICOS (V1 ou V2)
+  // -------------------------------------------------------
+  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444' };
+  const isV2 = document.body.classList.contains('v2-mode');
+
+  if(!isV2) {
+    // Gráfico V1
+    if(chartV2Doughnut) { chartV2Doughnut.destroy(); chartV2Doughnut = null; }
+    if(chartV2Bar) { chartV2Bar.destroy(); chartV2Bar = null; }
+    if(chartV1) chartV1.destroy();
+    
+    chartV1 = new Chart(document.getElementById('grafico-v1'), { 
+      type:'doughnut', 
+      data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0 }] }, 
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } 
+    });
+    document.getElementById('legenda-v1').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
+  } else {
+    // Gráficos V2
+    if(chartV1) { chartV1.destroy(); chartV1 = null; }
+    if(chartV2Doughnut) chartV2Doughnut.destroy();
+    if(chartV2Bar) chartV2Bar.destroy();
+
+    // 1. Doughnut V2 (Moderno)
+    chartV2Doughnut = new Chart(document.getElementById('grafico-v2-doughnut'), { 
+      type:'doughnut', 
+      data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0, hoverOffset: 10 }] }, 
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'75%', plugins:{ legend:{ display:false } }, layout: { padding: 10 } } 
+    });
+
+    // 2. Bar Chart V2 (Finanças)
+    chartV2Bar = new Chart(document.getElementById('grafico-v2-bar'), {
+      type: 'bar',
+      data: {
+        labels: ['Capital', 'Recebido', 'A Receber'],
+        datasets: [{
+          label: 'Visão Financeira (R$)',
+          data: [T.emprestado, T.recebido, T.saldo],
+          backgroundColor: ['#3b82f6', '#10b981', '#ef4444'],
+          borderRadius: 8,
+          barThickness: 30
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+        }
+      }
+    });
+    document.getElementById('legenda-v2').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
+  }
+
+  // Badges e Listas
+  document.getElementById('badge-atraso').textContent = brl(G('Em Atraso').saldo); 
+  document.getElementById('badge-dia').textContent = brl(G('Em Dia').saldo); 
+  document.getElementById('badge-pagos').textContent = brl(G('Pago').pago);
 
   function renderLista(elId, status, campo, label, cor){
-    const itens = DADOS.filter(d => d.status === status); if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
+    const itens = DADOS.filter(d => d.status === status); 
+    if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
+    
     document.getElementById(elId).innerHTML = itens.map(d => {
       const btnWhatsApp = status === 'Em Atraso' ? `<button class="btn-wa-cobranca" onclick="enviarCobrancaWhatsApp('${d.docId}')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>` : '';
       const selectStatus = `<select class="select-status" onchange="alterarStatus('${d.docId}', this.value)"><option value="Em Dia" ${d.status === 'Em Dia' ? 'selected' : ''}>Em Dia</option><option value="Em Atraso" ${d.status === 'Em Atraso' ? 'selected' : ''}>Em Atraso</option><option value="Pago" ${d.status === 'Pago' ? 'selected' : ''}>Pago</option></select>`;
-      return `<li class="item"><div class="item-main"><p class="item-name" title="${d.nome}">${d.nome}</p><p class="item-meta">Venc: ${d.venc}</p></div><div class="item-right"><p class="item-value ${cor}">${brl(d[campo])}</p><div class="item-actions">${btnWhatsApp}${selectStatus}<button class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button><button class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button></div></div></li>`;
+      
+      // No V2 adiciona um pontinho colorido antes do nome
+      const statusDot = isV2 ? `<span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:${CORES[status]}; margin-right:6px;"></span>` : '';
+
+      return `<li class="item"><div class="item-main"><p class="item-name" title="${d.nome}">${statusDot}${d.nome}</p><p class="item-meta">Venc: ${d.venc}</p></div><div class="item-right"><p class="item-value ${cor}">${brl(d[campo])}</p><div class="item-actions">${btnWhatsApp}${selectStatus}<button class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button><button class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button></div></div></li>`;
     }).join('');
   }
-  renderLista('lista-atraso','Em Atraso','saldo','em atraso','red'); renderLista('lista-dia','Em Dia','saldo','saldo','blue'); renderLista('lista-pagos','Pago','pago','pago','green');
+  
+  renderLista('lista-atraso','Em Atraso','saldo','em atraso','red'); 
+  renderLista('lista-dia','Em Dia','saldo','saldo','blue'); 
+  renderLista('lista-pagos','Pago','pago','pago','green');
 }
 
+// Controles de Modal
 window.abrirModalContrato = function() { document.getElementById('form-contrato').reset(); document.getElementById('ct-doc-id').value = ''; document.getElementById('titulo-modal').innerText = 'Lançar Novo Contrato'; document.getElementById('modal-contrato').style.display = 'flex'; }
 window.fecharModalContrato = function() { document.getElementById('modal-contrato').style.display = 'none'; }
 window.editarContrato = function(docId) {
@@ -332,6 +512,7 @@ window.editarContrato = function(docId) {
   document.getElementById('titulo-modal').innerText = 'Editar Contrato'; document.getElementById('modal-contrato').style.display = 'flex';
 }
 
+// Calculadora
 const dataHoje = new Date(); document.getElementById('calc-data-hoje').innerText = dataHoje.toLocaleDateString('pt-BR');
 window.abrirCalculadora = function() { document.getElementById('modal-calculadora').style.display = 'flex'; calcularSimulacao(); }
 window.fecharCalculadora = function() { document.getElementById('modal-calculadora').style.display = 'none'; }
