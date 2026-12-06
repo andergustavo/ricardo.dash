@@ -18,7 +18,7 @@
 :root{ 
   --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; 
   --green:#10b981; --blue:#3b82f6; --red:#ef4444; --gold:#eab308; 
-  --amber:#f59e0b; /* Substituindo o roxo por âmbar */
+  --amber:#f59e0b;
   --shadow:0 4px 6px -1px rgba(0,0,0,.3); 
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -26,9 +26,7 @@ body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-fami
 h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* =========================================================
-   CABEÇALHO (HEADER) EXECUTIVO - ATUALIZADO
-   ========================================================= */
+/* CABEÇALHO (HEADER) EXECUTIVO */
 .hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:20px 0 25px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); }
 .hero-top{display:flex; flex-direction:column; gap:20px;}
 
@@ -36,7 +34,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   .hero-top { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 
-/* Lado Esquerdo: Perfil */
 .header-left { display: flex; flex-direction: column; gap: 10px; }
 .user-profile { display: flex; align-items: center; gap: 12px; }
 .user-avatar { 
@@ -64,7 +61,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
-/* Centro: Saldo Devedor em Destaque */
 .header-center {
   background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
   padding: 10px 20px; border-radius: 16px; display: flex; flex-direction: column; align-items: center;
@@ -73,7 +69,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .total-debt-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .total-debt-value { font-size: 1.6rem; font-weight: 900; color: var(--red); font-variant-numeric: tabular-nums; text-shadow: 0 2px 10px rgba(239, 68, 68, 0.3); }
 
-/* Lado Direito: Ações */
 .header-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 @media(min-width: 760px) { .header-right { align-items: flex-end; } }
 
@@ -90,9 +85,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .btn-header-action.btn-outline.danger { border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
 .btn-header-action.btn-outline.danger:hover { background: rgba(239, 68, 68, 0.1); }
 
-/* =========================================================
-   RESTO DO LAYOUT
-   ========================================================= */
+/* LAYOUT GERAL */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow);}
@@ -100,7 +93,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800; font-variant-numeric: tabular-nums;}
 .kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted); font-variant-numeric: tabular-nums;}
 .kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)} .kpi-value.amber{color:var(--amber)}
-.kpi-value.muted-risk { color: var(--muted); } /* Para quando não há atrasos */
+.kpi-value.muted-risk { color: var(--muted); }
 
 .action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 @media(max-width:480px) { .action-buttons { grid-template-columns: 1fr; } }
@@ -202,9 +195,16 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 
 /* TELA DE CLIENTES (CONTROLE) */
 .tela-cheia { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 2000; overflow-y: auto; display: none; flex-direction: column; padding-bottom: 40px;}
-.tela-header { background: linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); padding: 20px; border-radius: 0 0 26px 26px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px solid var(--gold);}
+.tela-header { background: linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); padding: 20px; border-radius: 0 0 26px 26px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; border-bottom: 2px solid var(--gold);}
+@media(min-width: 760px) { .tela-header { flex-direction: row; justify-content: space-between; align-items: center; } }
 .tela-header h2 { font-size: 1.2rem; font-weight: 800; color: #fff; }
 .btn-voltar { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+/* FILTRO DE CLIENTES */
+.filtro-clientes-container { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); width: 100%; max-width: 300px;}
+.select-filtro { width: 100%; background: transparent; border: none; color: var(--ink); font-size: 0.85rem; font-weight: 700; outline: none; cursor: pointer; }
+.select-filtro option { background: var(--card); color: var(--ink); }
+
 .cliente-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
 .cliente-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
 .cliente-nome { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
@@ -224,7 +224,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 @media(min-width: 800px) { .grid-graficos-avancados { grid-template-columns: 1fr 1fr; } }
 .grafico-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column;}
 .grafico-card h3 { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
-/* Estilo para o estado vazio do gráfico */
 .empty-chart-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .empty-chart-state span { font-size: 2rem; margin-bottom: 8px; }
 </style>
@@ -317,7 +316,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 
   <div class="grid-graficos-avancados">
     <div class="grafico-card">
-      <h3>⚠️ Aging de Atrasos (Risco)</h3>
+      <h3>⚠️ Atrasos por Período</h3>
       <div style="position: relative; height: 200px; width: 100%;" id="container-grafico-aging">
         <canvas id="grafico-aging"></canvas>
       </div>
@@ -344,6 +343,18 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 <div class="tela-cheia" id="tela-clientes">
   <div class="tela-header">
     <h2>Controle de Clientes</h2>
+    
+    <!-- NOVO FILTRO DE CLIENTES -->
+    <div class="filtro-clientes-container">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold); flex-shrink:0;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+      <select class="select-filtro" id="filtro-clientes" onchange="renderizarTelaClientes()">
+        <option value="saldo">Maior Saldo Devedor</option>
+        <option value="contratos">Mais Contratos</option>
+        <option value="juros">Apenas Juros</option>
+        <option value="lucro">Maior Lucro</option>
+      </select>
+    </div>
+
     <button class="btn-voltar" onclick="fecharTelaClientes()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
       Voltar ao Painel
@@ -364,7 +375,12 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required placeholder="Nome completo"></div>
       <div class="form-group"><label>WhatsApp (Opcional)</label><input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888"></div>
       <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
-      <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div><div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div></div>
+      <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div></div>
+      <div class="form-row">
+        <!-- NOVO CAMPO: DATA DE INÍCIO -->
+        <div class="form-group"><label>Data de Início</label><input type="date" id="ct-inicio" required></div>
+        <div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div>
+      </div>
       
       <button type="submit" class="btn-submit" id="btn-salvar-contrato">Salvar Alterações</button>
       <button type="button" class="btn-cancelar" onclick="fecharModalContrato()">Cancelar</button>
@@ -486,6 +502,7 @@ window.salvarContrato = async function(e) {
   const taxa = parseFloat(document.getElementById('ct-taxa').value);
   const prazo = parseInt(document.getElementById('ct-prazo').value);
   const vencRaw = document.getElementById('ct-venc').value;
+  const inicioRaw = document.getElementById('ct-inicio').value;
   
   if (isNaN(valor) || isNaN(taxa) || isNaN(prazo)) {
     alert("Erro: Verifique se os campos de Valor, Juros e Parcelas estão preenchidos com números válidos.");
@@ -495,6 +512,7 @@ window.salvarContrato = async function(e) {
   }
 
   const venc = vencRaw.split('-').reverse().join('/');
+  const inicio = inicioRaw.split('-').reverse().join('/');
   const juros = valor * (taxa / 100);
   const total = valor + juros;
 
@@ -506,11 +524,11 @@ window.salvarContrato = async function(e) {
       let saldo = total - pago;
       if(itemAtual && itemAtual.status === 'Pago') { saldo = 0; pago = total; }
       
-      await updateDoc(docRef, { nome, whatsapp, valor, taxa, prazo, venc, juros, total, pago, saldo });
+      await updateDoc(docRef, { nome, whatsapp, valor, taxa, prazo, venc, inicio, juros, total, pago, saldo });
     } else {
       await addDoc(collection(db, "contratos"), { 
         usuarioId: currentUser, 
-        nome, whatsapp, valor, taxa, prazo, venc, juros, total, 
+        nome, whatsapp, valor, taxa, prazo, venc, inicio, juros, total, 
         pago: 0, saldo: total, status: "Em Dia", mesesJuros: 0 
       });
     }
@@ -586,7 +604,12 @@ window.editarContrato = function(docId) {
   document.getElementById('ct-valor').value = item.valor; 
   document.getElementById('ct-taxa').value = item.taxa; 
   document.getElementById('ct-prazo').value = item.prazo;
+  
   if(item.venc) { const parts = item.venc.split('/'); if(parts.length === 3) document.getElementById('ct-venc').value = `${parts[2]}-${parts[1]}-${parts[0]}`; }
+  // Preenche a data de inicio (se existir)
+  if(item.inicio) { const parts = item.inicio.split('/'); if(parts.length === 3) document.getElementById('ct-inicio').value = `${parts[2]}-${parts[1]}-${parts[0]}`; }
+  else { document.getElementById('ct-inicio').value = ''; }
+
   document.getElementById('titulo-modal').innerText = 'Editar Contrato'; 
   document.getElementById('modal-contrato').style.display = 'flex';
 }
@@ -871,6 +894,7 @@ window.fecharTelaClientes = function() {
 
 function renderizarTelaClientes() {
   const container = document.getElementById('lista-clientes-container');
+  const filtro = document.getElementById('filtro-clientes').value;
   
   const mapaClientes = new Map();
   
@@ -909,10 +933,28 @@ function renderizarTelaClientes() {
     else if (c.status === 'Pago') cli.pagos++;
   });
 
-  const clientesArray = Array.from(mapaClientes.values()).sort((a,b) => b.saldoTotal - a.saldoTotal);
+  let clientesArray = Array.from(mapaClientes.values());
+
+  // Aplica a ordenação baseada no filtro selecionado
+  switch (filtro) {
+    case 'contratos':
+      clientesArray.sort((a, b) => b.qtdContratos - a.qtdContratos);
+      break;
+    case 'juros':
+      // Mostra apenas clientes que têm pelo menos 1 contrato em juros, ordenado por maior saldo
+      clientesArray = clientesArray.filter(c => c.juros > 0).sort((a, b) => b.juros - a.juros);
+      break;
+    case 'lucro':
+      clientesArray.sort((a, b) => b.lucroTotal - a.lucroTotal);
+      break;
+    case 'saldo':
+    default:
+      clientesArray.sort((a, b) => b.saldoTotal - a.saldoTotal);
+      break;
+  }
 
   if(clientesArray.length === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--muted);">Nenhum cliente cadastrado ainda.</div>`;
+    container.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--muted);">Nenhum cliente encontrado com este filtro.</div>`;
     return;
   }
 
