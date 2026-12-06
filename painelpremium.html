@@ -36,18 +36,38 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 
 .header-left { display: flex; flex-direction: column; gap: 10px; }
 .user-profile { display: flex; align-items: center; gap: 12px; }
+
+/* AVATAR COM LOGO NOSREDNA */
 .user-avatar { 
-  width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: #000; 
-  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.3rem;
-  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4);
+  width: 44px; height: 44px; border-radius: 50%; background: var(--gold); 
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4); flex-shrink: 0;
 }
+.logo-n-avatar { width: 20px; height: 20px; position: relative; }
+.logo-n-avatar::before, .logo-n-avatar::after { 
+  content: ''; position: absolute; background: var(--bg); border-radius: 2px; 
+}
+.logo-n-avatar::before { width: 4px; height: 100%; left: 0; top: 0; }
+.logo-n-avatar::after { width: 4px; height: 100%; right: 0; top: 0; }
+.logo-n-diagonal { 
+  position: absolute; width: 4px; height: 118%; background: var(--bg); 
+  left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(30deg); 
+  border-radius: 2px; z-index: 1; 
+}
+
 .user-info-text { display: flex; flex-direction: column; line-height: 1.2; }
-.welcome { font-size: 0.9rem; color: #fff; font-weight: 700; }
+.welcome { font-size: 0.95rem; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;}
+
+/* SELO PREMIUM ESTILO TWITTER/X */
 .premium-badge { 
-  display: inline-block; background: rgba(234, 179, 8, 0.2); color: var(--gold); 
-  font-size: 0.6rem; font-weight: 900; padding: 2px 6px; border-radius: 4px; 
-  letter-spacing: 0.05em; margin-top: 2px; border: 1px solid rgba(234, 179, 8, 0.4);
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(234, 179, 8, 0.15); color: var(--gold); 
+  font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; 
+  letter-spacing: 0.05em; margin-top: 4px; border: 1px solid rgba(234, 179, 8, 0.3);
+  width: fit-content;
 }
+.premium-badge svg { width: 12px; height: 12px; fill: currentColor; }
+
 .sync-status { 
   display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--muted); font-weight: 600; 
 }
@@ -236,10 +256,21 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     <!-- Lado Esquerdo: Perfil -->
     <div class="header-left">
       <div class="user-profile">
-        <div class="user-avatar" id="user-avatar">A</div>
+        <!-- LOGO NOSREDNA NO AVATAR -->
+        <div class="user-avatar" id="user-avatar">
+          <div class="logo-n-avatar">
+            <div class="logo-n-diagonal"></div>
+          </div>
+        </div>
         <div class="user-info-text">
           <span class="welcome" id="welcome-msg">Bem-vindo(a),</span>
-          <span class="premium-badge">PREMIUM</span>
+          <!-- SELO ESTILO TWITTER/X -->
+          <span class="premium-badge">
+            <svg viewBox="0 0 24 24">
+              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.918-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.337 2.25c-.416-.165-.866-.25-1.336-.25-2.21 0-3.918 1.79-3.918 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 1.5.79 2.825 2.01 3.5-.12.4-.188.83-.188 1.25 0 2.21 1.71 3.998 3.918 3.998.47 0 .92-.084 1.336-.25.52 1.33 1.818 2.25 3.337 2.25s2.816-.917 3.337-2.25c.416.165.866.25 1.336.25 2.21 0 3.918-1.79 3.918-4 0-.42-.068-.85-.188-1.25 1.22-.675 2.01-2 2.01-3.5zM10.75 16.25l-3.5-3.5 1.414-1.414 2.086 2.086 6.086-6.086 1.414 1.414-7.5 7.5z"></path>
+            </svg>
+            PREMIUM
+          </span>
         </div>
       </div>
       <div class="sync-status">
@@ -344,7 +375,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   <div class="tela-header">
     <h2>Controle de Clientes</h2>
     
-    <!-- NOVO FILTRO DE CLIENTES -->
+    <!-- FILTRO DE CLIENTES -->
     <div class="filtro-clientes-container">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold); flex-shrink:0;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
       <select class="select-filtro" id="filtro-clientes" onchange="renderizarTelaClientes()">
@@ -377,7 +408,6 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
       <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div></div>
       <div class="form-row">
-        <!-- NOVO CAMPO: DATA DE INÍCIO -->
         <div class="form-group"><label>Data de Início</label><input type="date" id="ct-inicio" required></div>
         <div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div>
       </div>
@@ -442,9 +472,16 @@ let currentUser = sessionStorage.getItem('nosredna_user');
 if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.location.href = 'acesso.html'; }
 currentUser = currentUser.trim(); 
 
-const nomeCapitalizado = currentUser.charAt(0).toUpperCase() + currentUser.slice(1);
-document.getElementById('welcome-msg').innerText = `Bem-vindo, ${nomeCapitalizado}`;
-document.getElementById('user-avatar').innerText = currentUser.charAt(0).toUpperCase();
+// BUSCA O NOME REAL DO USUÁRIO
+let nomeExibicao = currentUser.charAt(0).toUpperCase() + currentUser.slice(1); // Fallback
+const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
+const userObj = users.find(u => u.login === currentUser.toLowerCase());
+if (userObj && userObj.nome) {
+    // Pega apenas o primeiro nome ou o nome completo, se preferir
+    nomeExibicao = userObj.nome; 
+}
+document.getElementById('welcome-msg').innerText = `Bem-vindo, ${nomeExibicao}`;
+// A inicial do avatar não é mais definida por JS, pois agora temos o logo em CSS.
 
 let DADOS = []; 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
@@ -606,7 +643,6 @@ window.editarContrato = function(docId) {
   document.getElementById('ct-prazo').value = item.prazo;
   
   if(item.venc) { const parts = item.venc.split('/'); if(parts.length === 3) document.getElementById('ct-venc').value = `${parts[2]}-${parts[1]}-${parts[0]}`; }
-  // Preenche a data de inicio (se existir)
   if(item.inicio) { const parts = item.inicio.split('/'); if(parts.length === 3) document.getElementById('ct-inicio').value = `${parts[2]}-${parts[1]}-${parts[0]}`; }
   else { document.getElementById('ct-inicio').value = ''; }
 
@@ -680,14 +716,11 @@ function initDashboard() {
   });
   const G = s => GRUPOS.find(x => x.status === s);
 
-  // Atualiza o Saldo Devedor no Header (Herói)
   document.getElementById('header-total-debt').innerText = brl(T.saldo);
 
-  // Lógica para o KPI de Atraso: Fica neutro se for 0, vermelho se tiver valor.
   const atrasoValor = G('Em Atraso').saldo;
   const atrasoClass = atrasoValor > 0 ? 'red' : 'muted-risk';
 
-  // KPIs
   document.getElementById('kpis').innerHTML = `
     <div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div>
     <div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div>
@@ -696,14 +729,12 @@ function initDashboard() {
     <div class="kpi"><span class="kpi-label">Juros</span><strong class="kpi-value amber">${G('Juros').qtd} ct</strong><span class="kpi-sub">Saldo de ${brl(G('Juros').saldo)}</span></div>
     <div class="kpi"><span class="kpi-label">Recebido</span><strong class="kpi-value green">${brl(T.recebido)}</strong><span class="kpi-sub">${pctf(T.percRecebido)}</span></div>`;
   
-  // Barra de Progresso
   document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido'; 
   document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%'; 
   document.getElementById('txt-recebido').textContent = brl(T.recebido); 
   document.getElementById('txt-areceber').textContent = brl(T.saldo);
 
-  // Gráfico de Status
-  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444', 'Juros':'#f59e0b' }; // Roxo -> Âmbar
+  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444', 'Juros':'#f59e0b' };
   try {
     if(chartV1) chartV1.destroy();
     chartV1 = new Chart(document.getElementById('grafico-v1'), { 
@@ -714,13 +745,11 @@ function initDashboard() {
     document.getElementById('legenda-v1').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
   } catch (error) { console.error("Erro ao renderizar gráfico de status:", error); }
 
-  // Badges das listas
   document.getElementById('badge-juros').textContent = brl(G('Juros').saldo);
   document.getElementById('badge-atraso').textContent = brl(G('Em Atraso').saldo); 
   document.getElementById('badge-dia').textContent = brl(G('Em Dia').saldo); 
   document.getElementById('badge-pagos').textContent = brl(G('Pago').pago);
 
-  // Renderiza as Listas
   function renderLista(elId, status, campo, label, cor){
     const itens = DADOS.filter(d => d.status === status); 
     if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
@@ -935,13 +964,11 @@ function renderizarTelaClientes() {
 
   let clientesArray = Array.from(mapaClientes.values());
 
-  // Aplica a ordenação baseada no filtro selecionado
   switch (filtro) {
     case 'contratos':
       clientesArray.sort((a, b) => b.qtdContratos - a.qtdContratos);
       break;
     case 'juros':
-      // Mostra apenas clientes que têm pelo menos 1 contrato em juros, ordenado por maior saldo
       clientesArray = clientesArray.filter(c => c.juros > 0).sort((a, b) => b.juros - a.juros);
       break;
     case 'lucro':
