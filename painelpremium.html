@@ -25,24 +25,18 @@ body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-fami
 h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
 
-/* =========================================================
-   HEADER E TOGGLE V1/V2
-   ========================================================= */
+/* HEADER E TOGGLE */
 .hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:22px 0 30px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); position: relative; z-index: 10;}
 .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .hero h1{font-size:1.3rem;font-weight:800;margin-top:4px}
 .welcome { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin-bottom: 2px; display: block;}
 .hero-sub{margin-top:10px;font-size:.72rem;color:#94a3b8}
 .logout-btn { background:transparent; border:1px solid rgba(255,255,255,.3); color:#fff; padding:6px 12px; border-radius:8px; font-size:0.75rem; text-decoration:none; }
-
-/* TOGGLE V1/V2 */
 .ui-toggle { display: inline-flex; background: rgba(0,0,0,0.4); border-radius: 99px; padding: 4px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); }
 .ui-toggle button { background: transparent; border: none; color: var(--muted); padding: 6px 16px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.3s; }
 .ui-toggle button.active { background: var(--gold); color: #000; box-shadow: 0 2px 10px rgba(234, 179, 8, 0.4); }
 
-/* =========================================================
-   ESTILOS GERAIS (V1 - PADRÃO)
-   ========================================================= */
+/* KPIS E BOTÕES */
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;}
 @media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow); transition: all 0.3s;}
@@ -69,6 +63,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981); transition:width .9s;}
 .bar-legend{display:flex;justify-content:space-between;margin-top:10px; font-size:.7rem;color:var(--muted);}
 
+/* GRÁFICOS E LISTAS */
 .chart-row{display:grid;gap:12px}
 @media(min-width:760px){.chart-row{grid-template-columns:230px 1fr;align-items:center}}
 .chart-box{position:relative;height:190px}
@@ -90,9 +85,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: background 0.2s; }
 .btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
 
-/* =========================================================
-   ESTILOS V2 (MODERNO / PREMIUM)
-   ========================================================= */
+/* V2 MODERNO */
 body.v2-mode { background: #060b14; } 
 body.v2-mode .hero { border-bottom: none; background: radial-gradient(circle at top, #1d4ed8 0%, #020617 70%); }
 body.v2-mode .kpi { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); }
@@ -101,7 +94,6 @@ body.v2-mode .btn-primary-action { background: linear-gradient(135deg, #3b82f6, 
 body.v2-mode .btn-green-action { background: linear-gradient(135deg, #10b981, #059669); border-radius: 16px; box-shadow: 0 8px 25px -5px rgba(16, 185, 129, 0.5); }
 body.v2-mode .select-status, body.v2-mode .btn-icon { border-radius: 12px; border-color: rgba(255,255,255,0.15); }
 body.v2-mode .item { border-bottom: 1px solid rgba(255,255,255,0.05); }
-
 .v2-only { display: none !important; }
 body.v2-mode .v2-only { display: block !important; }
 body.v2-mode .v1-only { display: none !important; }
@@ -118,7 +110,8 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
 .form-group label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
 .form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
 .form-group input:focus { outline: none; border-color: var(--blue); }
-.btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px; }
+.btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px; transition: 0.2s; }
+.btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
 
 /* CALCULADORA */
 #modal-calculadora .modal-box { max-width: 950px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
@@ -184,17 +177,12 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
     <div class="bar-legend"><span>Recebido <strong id="txt-recebido">—</strong></span><span>A receber <strong id="txt-areceber">—</strong></span></div>
   </section>
 
-  <!-- ÁREA DE GRÁFICOS -->
   <section class="card">
     <div class="card-head"><h2>Visão Geral (Gráficos)</h2></div>
-    
-    <!-- V1 Gráfico (Doughnut) -->
     <div class="chart-row v1-only">
       <div class="chart-box"><canvas id="grafico-v1"></canvas></div>
       <ul class="legend" id="legenda-v1"></ul>
     </div>
-
-    <!-- V2 Gráficos (Doughnut + Bar) -->
     <div class="v2-only">
       <div class="chart-row">
         <div class="chart-box" style="height: 220px;"><canvas id="grafico-v2-doughnut"></canvas></div>
@@ -212,15 +200,15 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
 <!-- MODAL NOVO CONTRATO / EDITAR -->
 <div class="modal-overlay" id="modal-contrato">
   <div class="modal-box">
-    <button class="modal-close" onclick="fecharModalContrato()">×</button>
+    <button type="button" class="modal-close" onclick="fecharModalContrato()">×</button>
     <h2 id="titulo-modal">Lançar Novo Contrato</h2>
     <form id="form-contrato" onsubmit="salvarContrato(event)">
       <input type="hidden" id="ct-doc-id">
       <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required placeholder="Nome completo"></div>
       <div class="form-group"><label>WhatsApp (Opcional)</label><input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888"></div>
-      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (%)</label><input type="number" id="ct-taxa" required placeholder="15"></div></div>
+      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (%)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
       <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div><div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div></div>
-      <button type="submit" class="btn-submit">Salvar Alterações</button>
+      <button type="submit" class="btn-submit" id="btn-salvar-contrato">Salvar Alterações</button>
     </form>
   </div>
 </div>
@@ -228,7 +216,7 @@ body.v2-mode .chart-row { grid-template-columns: 1fr; }
 <!-- MODAL CALCULADORA -->
 <div class="modal-overlay" id="modal-calculadora">
   <div class="modal-box">
-    <button class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:10px; right:15px;">&times;</button>
+    <button type="button" class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:10px; right:15px;">&times;</button>
     <div class="calc-container">
       <div class="calc-header"><h1>Simulador de Proposta</h1><p>Preencha os dados e envie para o cliente.</p></div>
       <div class="calc-grid-layout">
@@ -274,12 +262,19 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const currentUser = sessionStorage.getItem('nosredna_user');
+let currentUser = sessionStorage.getItem('nosredna_user');
 if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.location.href = 'acesso.html'; }
+// Garantir que o nome do usuário não tenha espaços extras que quebrem a busca no banco
+currentUser = currentUser.trim(); 
 document.getElementById('welcome-msg').innerText = `Bem-vindo(a), ${currentUser}`;
 
+let DADOS = []; 
+const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
+const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
+let chartV1 = null, chartV2Doughnut = null, chartV2Bar = null;
+
 // =========================================================
-// DEFINIÇÃO DAS FUNÇÕES GLOBAIS LOGO NO INÍCIO
+// FUNÇÕES GLOBAIS (Para os botões sempre funcionarem)
 // =========================================================
 window.setUIVersion = function(version) {
   localStorage.setItem('nosredna_premium_ui', version);
@@ -292,7 +287,6 @@ window.setUIVersion = function(version) {
     document.getElementById('btn-v2').classList.add('active');
     document.getElementById('btn-v1').classList.remove('active');
   }
-  
   initDashboard(); 
 }
 
@@ -310,32 +304,65 @@ window.abrirCalculadora = function() {
 }
 window.fecharCalculadora = function() { document.getElementById('modal-calculadora').style.display = 'none'; }
 
+// CORREÇÃO PRINCIPAL: TRATAMENTO DE ERRO E FEEDBACK VISUAL NO SALVAR
 window.salvarContrato = async function(e) {
   e.preventDefault();
+  
+  // Bloqueia o botão para evitar duplo clique
+  const btnSubmit = document.getElementById('btn-salvar-contrato');
+  const textoOriginal = btnSubmit.innerText;
+  btnSubmit.innerText = 'Salvando...';
+  btnSubmit.disabled = true;
+
   const docId = document.getElementById('ct-doc-id').value;
-  const nome = document.getElementById('ct-nome').value;
-  const whatsapp = document.getElementById('ct-whatsapp').value;
+  const nome = document.getElementById('ct-nome').value.trim();
+  const whatsapp = document.getElementById('ct-whatsapp').value.trim();
   const valor = parseFloat(document.getElementById('ct-valor').value);
   const taxa = parseFloat(document.getElementById('ct-taxa').value);
   const prazo = parseInt(document.getElementById('ct-prazo').value);
   const vencRaw = document.getElementById('ct-venc').value;
+  
+  // Previne erros se o usuário digitar letras nos campos numéricos
+  if (isNaN(valor) || isNaN(taxa) || isNaN(prazo)) {
+    alert("Erro: Verifique se os campos de Valor, Juros e Parcelas estão preenchidos com números válidos.");
+    btnSubmit.innerText = textoOriginal;
+    btnSubmit.disabled = false;
+    return;
+  }
+
   const venc = vencRaw.split('-').reverse().join('/');
   const juros = valor * (taxa / 100);
   const total = valor + juros;
 
   try {
     if (docId) {
+      // EDITAR
       const docRef = doc(db, "contratos", docId);
       const itemAtual = DADOS.find(d => d.docId === docId);
-      let pago = itemAtual.pago;
+      let pago = itemAtual ? itemAtual.pago : 0;
       let saldo = total - pago;
-      if(itemAtual.status === 'Pago') { saldo = 0; pago = total; }
+      if(itemAtual && itemAtual.status === 'Pago') { saldo = 0; pago = total; }
+      
       await updateDoc(docRef, { nome, whatsapp, valor, taxa, prazo, venc, juros, total, pago, saldo });
     } else {
-      await addDoc(collection(db, "contratos"), { usuarioId: currentUser, nome, whatsapp, valor, taxa, prazo, venc, juros, total, pago: 0, saldo: total, status: "Em Dia" });
+      // NOVO
+      await addDoc(collection(db, "contratos"), { 
+        usuarioId: currentUser, 
+        nome, whatsapp, valor, taxa, prazo, venc, juros, total, 
+        pago: 0, saldo: total, status: "Em Dia" 
+      });
     }
+    // Se chegou aqui, salvou com sucesso
     fecharModalContrato();
-  } catch (error) { console.error("Erro ao salvar: ", error); alert("Erro ao salvar no banco de dados."); }
+  } catch (error) { 
+    // Se o Firebase bloquear (por exemplo, regras de segurança), mostramos o erro real
+    console.error("Erro detalhado do Firebase:", error); 
+    alert("Erro ao salvar no banco.\n\nMotivo: " + error.message + "\n\nDica: Verifique se as Regras do Firestore no Firebase Console estão permitindo leitura e escrita."); 
+  } finally {
+    // Restaura o botão independente de ter dado certo ou errado
+    btnSubmit.innerText = textoOriginal;
+    btnSubmit.disabled = false;
+  }
 }
 
 window.alterarStatus = async function(docId, novoStatus) {
@@ -347,12 +374,20 @@ window.alterarStatus = async function(docId, novoStatus) {
     if(novoStatus === 'Pago') { pago = item.total; saldo = 0; } 
     else if (item.status === 'Pago') { pago = 0; saldo = item.total; }
     await updateDoc(docRef, { status: novoStatus, pago: pago, saldo: saldo });
-  } catch (error) { console.error("Erro ao alterar status: ", error); }
+  } catch (error) { 
+    console.error("Erro ao alterar status: ", error); 
+    alert("Erro ao alterar status. Verifique sua conexão ou as regras do banco.");
+  }
 }
 
 window.excluirContrato = async function(docId) {
   if(!confirm("Tem certeza que deseja apagar este contrato?")) return;
-  try { await deleteDoc(doc(db, "contratos", docId)); } catch (error) { console.error("Erro ao excluir: ", error); }
+  try { 
+    await deleteDoc(doc(db, "contratos", docId)); 
+  } catch (error) { 
+    console.error("Erro ao excluir: ", error); 
+    alert("Erro ao excluir. Verifique as regras do banco.");
+  }
 }
 
 window.editarContrato = function(docId) {
@@ -401,21 +436,22 @@ window.copiarSimulacao = function() {
 // =========================================================
 // LÓGICA DE DADOS E RENDERIZAÇÃO
 // =========================================================
-let DADOS = []; 
-const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
-const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
-let chartV1 = null, chartV2Doughnut = null, chartV2Bar = null;
-
 const savedUI = localStorage.getItem('nosredna_premium_ui') || 'v1';
 setUIVersion(savedUI);
 
 function carregarDados() {
   const q = query(collection(db, "contratos"), where("usuarioId", "==", currentUser));
-  onSnapshot(q, (snapshot) => {
-    DADOS = [];
-    snapshot.forEach((doc) => { DADOS.push({ docId: doc.id, ...doc.data() }); });
-    initDashboard();
-  });
+  onSnapshot(q, 
+    (snapshot) => {
+      DADOS = [];
+      snapshot.forEach((doc) => { DADOS.push({ docId: doc.id, ...doc.data() }); });
+      initDashboard();
+    },
+    (error) => {
+      console.error("Erro ao ler dados (onSnapshot):", error);
+      alert("Erro ao carregar os dados. Verifique as regras de leitura no Firebase Console.");
+    }
+  );
 }
 
 const pctf = n => n.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
