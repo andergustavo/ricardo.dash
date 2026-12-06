@@ -22,7 +22,6 @@ h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.05em; background: l
 button { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
 button:active { background: #2563eb; }
 #error-msg { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 12px; display: none; font-weight: 600; }
-.footer { margin-top: 40px; font-size: 0.75rem; color: #475569; text-align: center; }
 .back-link { color: var(--muted); text-decoration: none; display: inline-block; margin-top: 15px; font-size: 0.8rem; }
 .back-link:hover { color: var(--ink); }
 </style>
@@ -57,12 +56,14 @@ function login() {
   const pass = document.getElementById('password').value;
   const errorMsg = document.getElementById('error-msg');
   let isValid = false;
+  let isPremium = false;
 
-  // 1. Validação do Usuário Master (Admin)
-  if (user === 'ciriloshow' && pass === '331') {
+  // 1. Validação do Usuário Master (Admin / Premium)
+  if (user === 'andergustavo' && pass === '3325') {
     isValid = true;
+    isPremium = true;
   } else {
-    // 2. Validação dos usuários cadastrados no navegador
+    // 2. Validação dos usuários cadastrados no navegador (Plano Gratuito)
     const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
     const foundUser = users.find(u => u.login === user && u.senha === pass);
     if (foundUser) {
@@ -73,16 +74,19 @@ function login() {
   if (isValid) {
     sessionStorage.setItem('nosredna_user', user);
     sessionStorage.setItem('nosredna_auth', 'true');
-    window.location.href = 'painel.html';
+    
+    // Roteamento Inteligente
+    if(isPremium) {
+      window.location.href = 'painelpremium.html';
+    } else {
+      window.location.href = 'painel.html';
+    }
   } else {
     errorMsg.style.display = 'block';
     document.getElementById('password').value = '';
   }
 }
-
-document.getElementById('password').addEventListener('keypress', function(e) {
-  if (e.key === 'Enter') login();
-});
+document.getElementById('password').addEventListener('keypress', function(e) { if (e.key === 'Enter') login(); });
 </script>
 </body>
 </html>
