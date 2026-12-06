@@ -98,6 +98,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
 .btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px;}
 .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
+.btn-cancelar { width: 100%; padding: 12px; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
 
 /* CALCULADORA */
 #modal-calculadora .modal-box { max-width: 950px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
@@ -143,6 +144,12 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .cliente-contratos-lista { background: rgba(0,0,0,0.2); border-radius: 12px; padding: 12px; max-height: 200px; overflow-y: auto; }
 .cliente-contrato-item { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
 .cliente-contrato-item:last-child { border-bottom: none; }
+
+/* GRÁFICOS AVANÇADOS */
+.grid-graficos-avancados { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+@media(min-width: 800px) { .grid-graficos-avancados { grid-template-columns: 1fr 1fr; } }
+.grafico-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.grafico-card h3 { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
 </style>
 </head>
 <body>
@@ -182,7 +189,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   </section>
 
   <section class="card">
-    <div class="card-head"><h2>Visão Geral (Gráficos)</h2></div>
+    <div class="card-head"><h2>Visão Geral (Status)</h2></div>
     <div class="chart-row">
       <div class="chart-box"><canvas id="grafico-v1"></canvas></div>
       <ul class="legend" id="legenda-v1"></ul>
@@ -196,6 +203,41 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block"></i> Em dia</h2><span class="badge badge-blue" id="badge-dia">—</span></div><ul id="lista-dia"></ul></section>
   
   <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></i> Pagos / quitados</h2><span class="badge badge-green" id="badge-pagos">—</span></div><ul id="lista-pagos"></ul></section>
+
+  <!-- NOVA SEÇÃO DE ANÁLISE AVANÇADA -->
+  <div style="margin-top: 30px; margin-bottom: 10px;">
+    <h2 style="font-size: 1rem; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+      Análise Avançada da Carteira
+    </h2>
+  </div>
+
+  <div class="grid-graficos-avancados">
+    <!-- Gráfico 1: Aging de Atrasos -->
+    <div class="grafico-card">
+      <h3>⚠️ Aging de Atrasos (Risco)</h3>
+      <div style="position: relative; height: 200px; width: 100%;">
+        <canvas id="grafico-aging"></canvas>
+      </div>
+    </div>
+
+    <!-- Gráfico 2: Composição Capital x Juros -->
+    <div class="grafico-card">
+      <h3>💰 Composição Capital x Juros</h3>
+      <div style="position: relative; height: 200px; width: 100%;">
+        <canvas id="grafico-composicao"></canvas>
+      </div>
+    </div>
+
+    <!-- Gráfico 3: Evolução de Recebimentos -->
+    <div class="grafico-card" style="grid-column: 1 / -1;">
+      <h3>📈 Evolução de Recebimentos (Mensal)</h3>
+      <div style="position: relative; height: 220px; width: 100%;">
+        <canvas id="grafico-evolucao"></canvas>
+      </div>
+    </div>
+  </div>
+
 </main>
 
 <!-- TELA DE CONTROLE DE CLIENTES -->
@@ -223,7 +265,9 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       <div class="form-group"><label>WhatsApp (Opcional)</label><input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888"></div>
       <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
       <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div><div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div></div>
+      
       <button type="submit" class="btn-submit" id="btn-salvar-contrato">Salvar Alterações</button>
+      <button type="button" class="btn-cancelar" onclick="fecharModalContrato()">Cancelar</button>
     </form>
   </div>
 </div>
@@ -254,6 +298,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
           <div class="proposta-total"><p id="calc-label-total">Total a Pagar</p><h3 id="calc-out-total">R$ 0,00</h3></div>
           <p class="proposta-obs">Simulação sujeita a aprovação.<br>Válido até <span id="calc-data-hoje"></span>.</p>
           <button type="button" class="btn-copy" onclick="copiarSimulacao()">Copiar Proposta</button>
+          <button type="button" class="btn-cancelar" onclick="fecharCalculadora()" style="color: var(--muted); border-color: rgba(255,255,255,0.1); margin-top: 8px;">Fechar Simulador</button>
         </div>
       </div>
     </div>
@@ -286,6 +331,9 @@ let DADOS = [];
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 let chartV1 = null;
+let chartAging = null;
+let chartComposicao = null;
+let chartEvolucao = null;
 
 // Função auxiliar para avançar exatamente 1 mês na data
 function avancarUmMes(dataStr) {
@@ -293,6 +341,16 @@ function avancarUmMes(dataStr) {
   let d = new Date(ano, mes - 1, dia);
   d.setMonth(d.getMonth() + 1);
   return d.toLocaleDateString('pt-BR');
+}
+
+// Função para calcular dias de atraso
+function calcularDiasAtraso(vencStr) {
+  const partes = vencStr.split('/');
+  const dataVenc = new Date(partes[2], partes[1]-1, partes[0]);
+  const hoje = new Date();
+  hoje.setHours(0,0,0,0);
+  const diff = hoje - dataVenc;
+  return Math.floor(diff / (1000 * 60 * 60 * 24));
 }
 
 // =========================================================
@@ -365,7 +423,7 @@ window.salvarContrato = async function(e) {
   }
 }
 
-// REGISTRAR PAGAMENTO DE JUROS (Com correção financeira e compatibilidade de status)
+// REGISTRAR PAGAMENTO DE JUROS
 window.registrarJuros = async function(docId) {
   const item = DADOS.find(d => d.docId === docId);
   if (!item) return;
@@ -382,7 +440,7 @@ window.registrarJuros = async function(docId) {
     const novoSaldo = item.total - novoPago;
 
     await updateDoc(docRef, { 
-      status: "Juros", // Salva como "Juros" no banco agora
+      status: "Juros", 
       venc: novoVenc,
       mesesJuros: novosMesesJuros,
       pago: novoPago,
@@ -473,7 +531,6 @@ function carregarDados() {
       DADOS = [];
       snapshot.forEach((doc) => { 
         let data = doc.data();
-        // CORREÇÃO AQUI: Compatibilidade com contratos antigos salvos como "Só Juros"
         if (data.status === 'Só Juros') {
           data.status = 'Juros';
         }
@@ -519,7 +576,7 @@ function initDashboard() {
   document.getElementById('txt-recebido').textContent = brl(T.recebido); 
   document.getElementById('txt-areceber').textContent = brl(T.saldo);
 
-  // Gráfico
+  // Gráfico de Status
   const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444', 'Juros':'#a855f7' };
   try {
     if(chartV1) chartV1.destroy();
@@ -529,7 +586,7 @@ function initDashboard() {
       options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } 
     });
     document.getElementById('legenda-v1').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
-  } catch (error) { console.error("Erro ao renderizar gráfico:", error); }
+  } catch (error) { console.error("Erro ao renderizar gráfico de status:", error); }
 
   // Badges das listas
   document.getElementById('badge-juros').textContent = brl(G('Juros').saldo);
@@ -578,6 +635,119 @@ function initDashboard() {
   renderLista('lista-atraso','Em Atraso','saldo','em atraso','red'); 
   renderLista('lista-dia','Em Dia','saldo','saldo','blue'); 
   renderLista('lista-pagos','Pago','pago','pago','green');
+
+  // =========================================================
+  // RENDERIZAÇÃO DOS NOVOS GRÁFICOS AVANÇADOS
+  // =========================================================
+
+  // 1. Gráfico de Aging (Atrasos)
+  const atrasados = DADOS.filter(d => d.status === 'Em Atraso');
+  const faixas = { '1-30 dias': 0, '31-60 dias': 0, '61-90 dias': 0, '+90 dias': 0 };
+  
+  atrasados.forEach(d => {
+    const dias = calcularDiasAtraso(d.venc);
+    if (dias <= 30) faixas['1-30 dias'] += d.saldo;
+    else if (dias <= 60) faixas['31-60 dias'] += d.saldo;
+    else if (dias <= 90) faixas['61-90 dias'] += d.saldo;
+    else faixas['+90 dias'] += d.saldo;
+  });
+
+  try {
+    if(chartAging) chartAging.destroy();
+    chartAging = new Chart(document.getElementById('grafico-aging'), {
+      type: 'bar',
+      data: {
+        labels: Object.keys(faixas),
+        datasets: [{
+          label: 'Saldo em Atraso (R$)',
+          data: Object.values(faixas),
+          backgroundColor: ['#fbbf24', '#f97316', '#ef4444', '#b91c1c'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+        }
+      }
+    });
+  } catch (e) { console.error("Erro gráfico Aging:", e); }
+
+  // 2. Gráfico de Composição (Capital x Juros)
+  const totalCapital = soma(DADOS, 'valor');
+  const totalJuros = soma(DADOS, 'juros');
+
+  try {
+    if(chartComposicao) chartComposicao.destroy();
+    chartComposicao = new Chart(document.getElementById('grafico-composicao'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Capital', 'Juros'],
+        datasets: [{
+          data: [totalCapital, totalJuros],
+          backgroundColor: ['#3b82f6', '#10b981'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '70%',
+        plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', usePointStyle: true } } }
+      }
+    });
+  } catch (e) { console.error("Erro gráfico Composição:", e); }
+
+  // 3. Gráfico de Evolução de Recebimentos (Mensal)
+  const recebimentosPorMes = {};
+  
+  DADOS.filter(d => d.status === 'Pago').forEach(d => {
+    // Agrupa pelo mês/ano do vencimento
+    const partes = d.venc.split('/');
+    const mesAno = `${partes[1]}/${partes[2]}`; // MM/YYYY
+    if (!recebimentosPorMes[mesAno]) recebimentosPorMes[mesAno] = 0;
+    recebimentosPorMes[mesAno] += d.pago;
+  });
+
+  // Ordena cronologicamente
+  const labelsEvolucao = Object.keys(recebimentosPorMes).sort((a,b) => {
+    const [mesA, anoA] = a.split('/');
+    const [mesB, anoB] = b.split('/');
+    return new Date(anoA, mesA-1) - new Date(anoB, mesB-1);
+  });
+  const dadosEvolucao = labelsEvolucao.map(label => recebimentosPorMes[label]);
+
+  try {
+    if(chartEvolucao) chartEvolucao.destroy();
+    chartEvolucao = new Chart(document.getElementById('grafico-evolucao'), {
+      type: 'line',
+      data: {
+        labels: labelsEvolucao,
+        datasets: [{
+          label: 'Valor Recebido',
+          data: dadosEvolucao,
+          borderColor: '#10b981',
+          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          borderWidth: 3,
+          pointBackgroundColor: '#10b981',
+          pointBorderColor: '#0f172a',
+          pointBorderWidth: 2,
+          pointRadius: 5,
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
+          x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+        }
+      }
+    });
+  } catch (e) { console.error("Erro gráfico Evolução:", e); }
 }
 
 // =========================================================
@@ -595,7 +765,6 @@ window.fecharTelaClientes = function() {
 function renderizarTelaClientes() {
   const container = document.getElementById('lista-clientes-container');
   
-  // Agrupar clientes por nome + whatsapp
   const mapaClientes = new Map();
   
   DADOS.forEach(c => {
@@ -624,7 +793,6 @@ function renderizarTelaClientes() {
     
     cli.saldoTotal += (c.saldo || 0);
     
-    // Calcula o lucro recebido deste contrato específico (juros * proporção paga)
     const lucroContrato = (c.juros || 0) * ((c.pago || 0) / (c.total || 1));
     cli.lucroTotal += lucroContrato;
 
@@ -634,7 +802,6 @@ function renderizarTelaClientes() {
     else if (c.status === 'Pago') cli.pagos++;
   });
 
-  // Converter para array e ordenar por quem deve mais
   const clientesArray = Array.from(mapaClientes.values()).sort((a,b) => b.saldoTotal - a.saldoTotal);
 
   if(clientesArray.length === 0) {
