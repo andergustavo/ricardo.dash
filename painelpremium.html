@@ -365,7 +365,7 @@ window.salvarContrato = async function(e) {
   }
 }
 
-// REGISTRAR PAGAMENTO DE JUROS (Agora com correção financeira)
+// REGISTRAR PAGAMENTO DE JUROS (Com correção financeira e compatibilidade de status)
 window.registrarJuros = async function(docId) {
   const item = DADOS.find(d => d.docId === docId);
   if (!item) return;
@@ -382,7 +382,7 @@ window.registrarJuros = async function(docId) {
     const novoSaldo = item.total - novoPago;
 
     await updateDoc(docRef, { 
-      status: "Juros",
+      status: "Juros", // Salva como "Juros" no banco agora
       venc: novoVenc,
       mesesJuros: novosMesesJuros,
       pago: novoPago,
@@ -471,7 +471,14 @@ function carregarDados() {
   onSnapshot(q, 
     (snapshot) => {
       DADOS = [];
-      snapshot.forEach((doc) => { DADOS.push({ docId: doc.id, ...doc.data() }); });
+      snapshot.forEach((doc) => { 
+        let data = doc.data();
+        // CORREÇÃO AQUI: Compatibilidade com contratos antigos salvos como "Só Juros"
+        if (data.status === 'Só Juros') {
+          data.status = 'Juros';
+        }
+        DADOS.push({ docId: doc.id, ...data }); 
+      });
       initDashboard();
     },
     (error) => {
