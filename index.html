@@ -20,10 +20,10 @@
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden;
-    background-image: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.18) 0%, transparent 55%), radial-gradient(circle at 90% 100%, rgba(99, 102, 241, 0.10) 0%, transparent 50%);
+    background-image: radial-gradient(circle at 50% -10%, rgba(59, 130, 246, 0.15) 0%, transparent 60%), radial-gradient(circle at 90% 100%, rgba(99, 102, 241, 0.08) 0%, transparent 50%);
     background-attachment: fixed; min-height: 100vh; display: flex; flex-direction: column;
   }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; width: 100%; }
 
   /* NAVEGAÇÃO */
   nav { padding: 24px 0; display: flex; justify-content: space-between; align-items: center; }
@@ -37,50 +37,113 @@
   .brand-mark .n-diagonal { position: absolute; width: 4px; height: 118%; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(30deg); border-radius: 3px; z-index: 1; }
   .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
   .brand-name { font-weight: 900; font-size: 1.35rem; letter-spacing: -0.04em; background: linear-gradient(135deg, #f8fafc, #cbd5e1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .brand-slogan { font-size: 0.65rem; font-weight: 500; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
   
-  .nav-login { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; transition: all 0.2s; }
-  .nav-login:hover { background: var(--card); border-color: var(--blue); }
+  .nav-login { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 8px 18px; border: 1px solid var(--border); border-radius: 8px; transition: all 0.2s; }
+  .nav-login:hover { background: var(--card); border-color: var(--blue-light); box-shadow: 0 0 15px rgba(59, 130, 246, 0.2); }
 
   /* HERO */
-  .hero { padding: 40px 0 80px; }
-  .hero-content { max-width: 680px; margin: 0 auto; text-align: center; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 9px; background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(59, 130, 246, 0.25); color: var(--blue-light); padding: 7px 16px; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.03em; margin-bottom: 30px; }
-  .hero h1 { font-size: clamp(2.1rem, 5.6vw, 3.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; margin-bottom: 22px; }
-  .hero h1 span { background: linear-gradient(135deg, var(--blue-light), var(--indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .hero p { font-size: clamp(1rem, 2.4vw, 1.1rem); color: var(--muted); max-width: 560px; margin: 0 auto 40px; }
+  .hero { padding: 60px 0 40px; text-align: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 9px; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.2); color: var(--blue-light); padding: 8px 18px; border-radius: 100px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 24px; }
+  .hero-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-light); box-shadow: 0 0 10px var(--blue-light); }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.04em; margin-bottom: 24px; }
+  .hero h1 span { background: linear-gradient(135deg, var(--blue-light), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { font-size: clamp(1.05rem, 2.5vw, 1.2rem); color: var(--muted); max-width: 600px; margin: 0 auto 40px; }
 
   /* BOTÕES */
-  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-  .btn-wa { display: inline-flex; align-items: center; gap: 11px; background: var(--whatsapp); color: #fff; text-decoration: none; padding: 16px 32px; border-radius: 14px; font-weight: 700; font-size: 1rem; box-shadow: 0 10px 30px -8px rgba(37, 211, 102, 0.45); border: none; cursor: pointer; transition: transform 0.2s; }
-  .btn-wa:hover { transform: translateY(-2px); }
-  .btn-outline { display: inline-flex; align-items: center; gap: 11px; background: transparent; color: var(--ink); border: 1px solid var(--border); text-decoration: none; padding: 16px 32px; border-radius: 14px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.2s; }
-  .btn-outline:hover { background: var(--card); border-color: var(--blue); }
+  .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+  
+  .btn-primary { 
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; 
+    text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; 
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5), 0 0 15px rgba(99, 102, 241, 0.3); 
+    border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.6), 0 0 20px rgba(99, 102, 241, 0.4); }
 
-  .trust { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; font-size: 0.85rem; color: var(--muted); }
+  .btn-wa-outline { 
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: rgba(37, 211, 102, 0.05); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3);
+    text-decoration: none; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 1.05rem; 
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-wa-outline:hover { background: rgba(37, 211, 102, 0.1); border-color: #25d366; }
+  .btn-wa-outline svg { width: 20px; height: 20px; fill: currentColor; }
+
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; font-size: 0.85rem; color: var(--muted); margin-bottom: 60px; }
   .trust span { display: inline-flex; align-items: center; gap: 7px; }
-  .trust span::before { content: "✓"; color: var(--green); font-weight: 800; font-size: 0.78rem; }
+  .trust span::before { content: "✓"; color: var(--green); font-weight: 800; font-size: 0.8rem; }
 
-  /* PILARES */
-  .pillars { padding: 0 0 100px; }
-  .pillar-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--border-soft); border: 1px solid var(--border-soft); border-radius: 20px; overflow: hidden; }
-  @media (min-width: 720px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
-  .pillar { background: var(--bg-soft); padding: 34px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
-  .pillar .p-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(59, 130, 246, 0.10); border: 1px solid rgba(59, 130, 246, 0.18); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 6px; }
-  .pillar h3 { font-size: 0.98rem; font-weight: 700; color: var(--ink); }
-  .pillar p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  /* DASHBOARD MOCKUP (Visual) */
+  .mockup-wrapper { position: relative; max-width: 900px; margin: 0 auto; perspective: 1000px; }
+  .mockup-window { 
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; 
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7), 0 0 40px rgba(59, 130, 246, 0.1); 
+    overflow: hidden; transform: rotateX(2deg); transition: transform 0.5s;
+  }
+  .mockup-window:hover { transform: rotateX(0deg) translateY(-5px); }
+  .window-header { background: #0f172a; padding: 12px 16px; display: flex; gap: 8px; border-bottom: 1px solid var(--border); }
+  .dot-window { width: 10px; height: 10px; border-radius: 50%; }
+  .mockup-body { padding: 24px; display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media(min-width: 768px) { .mockup-body { grid-template-columns: 1fr 2fr; } }
+  
+  .mockup-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 16px; }
+  .mockup-title { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+  .mockup-value { font-size: 1.4rem; font-weight: 800; color: var(--ink); }
+  .mockup-value.green { color: var(--green); }
+  
+  .fake-chart { display: flex; align-items: flex-end; gap: 8px; height: 100px; margin-top: 16px; }
+  .fake-bar { flex: 1; background: rgba(59, 130, 246, 0.2); border-radius: 4px 4px 0 0; transition: height 1s; }
+  .fake-bar:nth-child(1) { height: 40%; }
+  .fake-bar:nth-child(2) { height: 70%; background: rgba(59, 130, 246, 0.4); }
+  .fake-bar:nth-child(3) { height: 50%; }
+  .fake-bar:nth-child(4) { height: 90%; background: var(--blue); }
+  .fake-bar:nth-child(5) { height: 60%; }
+
+  /* SEÇÃO DE RECURSOS */
+  .section { padding: 80px 0; }
+  .section-title { text-align: center; font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+  .section-subtitle { text-align: center; color: var(--muted); margin-bottom: 48px; font-size: 1.05rem; }
+  
+  .pillar-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 768px) { .pillar-grid { grid-template-columns: repeat(3, 1fr); } }
+  
+  .pillar { 
+    background: rgba(16, 26, 43, 0.6); backdrop-filter: blur(10px); border: 1px solid var(--border-soft); 
+    border-radius: 20px; padding: 32px 24px; transition: all 0.3s; 
+  }
+  .pillar:hover { border-color: var(--border); transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(59, 130, 246, 0.2); }
+  .p-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .p-icon svg { width: 24px; height: 24px; stroke: var(--blue-light); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pillar h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .pillar p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+
+  /* COMO FUNCIONA */
+  .steps-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; margin-bottom: 16px; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); }
+  .step h4 { font-size: 1.1rem; margin-bottom: 8px; }
+  .step p { font-size: 0.9rem; color: var(--muted); }
+
+  /* CTA FINAL */
+  .cta-box { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(99,102,241,0.05)); border: 1px solid rgba(59,130,246,0.2); border-radius: 24px; padding: 48px 24px; text-align: center; margin: 40px 0 80px; }
+  .cta-box h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 16px; }
+  .cta-box p { color: var(--muted); margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
 
   /* MODAL DE CADASTRO */
   .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
-  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px; width: 100%; max-width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); position: relative; }
-  .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
-  .modal-box h2 { font-size: 1.4rem; margin-bottom: 20px; text-align: center; }
+  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); position: relative; }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; }
+  .modal-close:hover { color: var(--ink); }
+  .modal-box h2 { font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
   .form-group { margin-bottom: 16px; }
-  .form-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
-  .form-group input { width: 100%; padding: 12px 14px; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font-size: 1rem; }
+  .form-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input { width: 100%; padding: 14px; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font-size: 1rem; transition: border-color 0.2s; }
   .form-group input:focus { outline: none; border-color: var(--blue); }
-  .btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 10px; }
-  #msg-erro { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 10px; display: none; }
+  .btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 12px; transition: transform 0.2s; }
+  .btn-submit:hover { transform: translateY(-2px); }
+  #msg-erro { color: #ef4444; font-size: 0.85rem; text-align: center; margin-top: 12px; display: none; }
 
   /* FOOTER */
   footer { border-top: 1px solid var(--border-soft); padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: auto; }
@@ -100,22 +163,126 @@
 
   <section class="hero">
     <div class="container">
-      <div class="hero-content">
-        <div class="hero-badge">Serviço de controle de empréstimos</div>
-        <h1>Cuidamos do operacional.<br><span>Você cuida das decisões.</span></h1>
-        <p>A Nosredna organiza sua carteira, monitora cada parcela e entrega relatórios prontos.</p>
+      <div class="hero-badge">Gestão OaaS (Outsourcing as a Service)</div>
+      <h1>Cuidamos do operacional.<br><span>Você cuida das decisões.</span></h1>
+      <p>A Nosredna organiza sua carteira, monitora cada parcela e entrega relatórios prontos. Recupere seu tempo e pare de perder dinheiro com planilhas.</p>
 
-        <div class="btn-group">
-          <button class="btn-outline" onclick="abrirCadastro()">Criar Conta Grátis</button>
-          <a href="https://wa.me/5511975347251" class="btn-wa" target="_blank">Falar no WhatsApp</a>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="abrirCadastro()">Criar Conta Grátis</button>
+        <a href="https://wa.me/5511975347251" class="btn-wa-outline" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+
+      <div class="trust">
+        <span>Atendimento humano</span>
+        <span>Todo o Brasil</span>
+        <span>Sigilo garantido</span>
+      </div>
+
+      <!-- MOCKUP VISUAL DO PAINEL -->
+      <div class="mockup-wrapper">
+        <div class="mockup-window">
+          <div class="window-header">
+            <div class="dot-window" style="background: #ef4444;"></div>
+            <div class="dot-window" style="background: #eab308;"></div>
+            <div class="dot-window" style="background: #10b981;"></div>
+          </div>
+          <div class="mockup-body">
+            <div>
+              <div class="mockup-card" style="margin-bottom: 16px;">
+                <div class="mockup-title">Saldo a Receber</div>
+                <div class="mockup-value">R$ 145.280,00</div>
+              </div>
+              <div class="mockup-card">
+                <div class="mockup-title">Lucro Projetado</div>
+                <div class="mockup-value green">R$ 70.844,00</div>
+              </div>
+            </div>
+            <div class="mockup-card">
+              <div class="mockup-title">Fluxo de Recebimento</div>
+              <div class="fake-chart">
+                <div class="fake-bar"></div>
+                <div class="fake-bar"></div>
+                <div class="fake-bar"></div>
+                <div class="fake-bar"></div>
+                <div class="fake-bar"></div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="trust">
-          <span>Atendimento humano</span><span>Todo o Brasil</span><span>Sigilo garantido</span>
+    </div>
+  </section>
+
+  <!-- SEÇÃO DE RECURSOS -->
+  <section class="section" style="background: rgba(255,255,255,0.01);">
+    <div class="container">
+      <h2 class="section-title">Tudo o que sua financeira precisa</h2>
+      <p class="section-subtitle">Sem sistemas complexos. Nós fazemos o trabalho duro por você.</p>
+      
+      <div class="pillar-grid">
+        <div class="pillar">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 0 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          </div>
+          <h3>Relatórios Prontos</h3>
+          <p>Saiba exatamente quem atrasou, os dias em aberto e os valores. Exporte para o seu e-mail em um clique.</p>
+        </div>
+        <div class="pillar">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          </div>
+          <h3>Painel Inteligente</h3>
+          <p>Acesse de qualquer celular ou computador. Lançar contratos, editar e quitar dívidas de forma simples e visual.</p>
+        </div>
+        <div class="pillar">
+          <div class="p-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Backup e Segurança</h3>
+          <p>Cada ação no painel é registrada. Você tem o backup automático de tudo o que acontece na sua carteira.</p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Como a Nosredna atua</h2>
+      <p class="section-subtitle">Nós não somos apenas um sistema. Somos o seu time de operações.</p>
+      
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Você cria sua conta</h4>
+          <p>Cadastro gratuito e acesso imediato ao painel para começar a lançar seus contratos.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Alimenta os dados</h4>
+          <p>Adicione os clientes, valores e vencimentos. O sistema calcula juros e organiza tudo para você.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Foque no crescimento</h4>
+          <p>Nós cuidamos do acompanhamento de atrasos. Você recebe alertas e toma as decisões estratégicas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="container">
+    <div class="cta-box">
+      <h2>Pronto para profissionalizar sua carteira?</h2>
+      <p>Junte-se aos gestores que já economizam horas de trabalho manual todos os meses.</p>
+      <button class="btn-primary" onclick="abrirCadastro()">Começar Agora Grátis</button>
+    </div>
+  </div>
 
   <footer>
     <div class="container">
