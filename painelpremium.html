@@ -246,6 +246,20 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .grafico-card h3 { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
 .empty-chart-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .empty-chart-state span { font-size: 2rem; margin-bottom: 8px; }
+
+/* NOVO CARD DE CAIXA */
+.card-caixa { 
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.05)); 
+  border: 1px solid rgba(16, 185, 129, 0.3); 
+  border-radius: 16px; padding: 16px 20px; margin-top: 14px;
+  display: flex; justify-content: space-between; align-items: center; 
+}
+.caixa-info { display: flex; flex-direction: column; }
+.caixa-label { font-size: 0.75rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px; }
+.caixa-value { font-size: 1.6rem; font-weight: 900; color: var(--green); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.caixa-value.nao-definido { color: var(--muted); font-size: 1rem; font-weight: 600; }
+.btn-gerenciar-caixa { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); padding: 10px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+.btn-gerenciar-caixa:hover { background: rgba(16, 185, 129, 0.25); }
 </style>
 </head>
 <body>
@@ -304,6 +318,15 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   <div class="action-buttons">
     <button type="button" class="btn-action btn-primary-action" onclick="abrirModalContrato()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo Contrato</button>
     <button type="button" class="btn-action btn-green-action" onclick="abrirCalculadora()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line></svg> Simulador de Proposta</button>
+  </div>
+
+  <!-- CARD DE CAIXA DISPONÍVEL -->
+  <div class="card-caixa">
+    <div class="caixa-info">
+      <span class="caixa-label">💰 Caixa Disponível para Empréstimos</span>
+      <span class="caixa-value nao-definido" id="txt-caixa">Não definido</span>
+    </div>
+    <button type="button" class="btn-gerenciar-caixa" onclick="abrirModalCaixa()">⚙️ Gerenciar</button>
   </div>
 
   <section class="card" style="margin-top:16px">
@@ -418,6 +441,25 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
+<!-- MODAL GERENCIAR CAIXA -->
+<div class="modal-overlay" id="modal-caixa">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="fecharModalCaixa()">×</button>
+    <h2>Gerenciar Caixa</h2>
+    <form onsubmit="salvarCaixa(event)">
+      <div class="form-group">
+        <label>Saldo Disponível (R$)</label>
+        <input type="number" step="0.01" id="input-caixa" placeholder="Ex: 50000">
+      </div>
+      <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 15px; text-align: center;">
+        * Se você não quiser usar este recurso, basta deixar em branco e clicar em Cancelar. O sistema funcionará normalmente.
+      </p>
+      <button type="submit" class="btn-submit">Salvar Caixa</button>
+      <button type="button" class="btn-cancelar" onclick="fecharModalCaixa()">Cancelar</button>
+    </form>
+  </div>
+</div>
+
 <!-- MODAL CALCULADORA -->
 <div class="modal-overlay" id="modal-calculadora">
   <div class="modal-box">
@@ -453,7 +495,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 
 <script type="module">
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, where } from "firebase/firestore";
+import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, where, setDoc } from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCYto4CuSvFWr2KqWUsnqMrPlYsCyJw90M",
@@ -473,17 +515,16 @@ if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.
 currentUser = currentUser.trim(); 
 
 // BUSCA O NOME REAL DO USUÁRIO
-let nomeExibicao = currentUser.charAt(0).toUpperCase() + currentUser.slice(1); // Fallback
+let nomeExibicao = currentUser.charAt(0).toUpperCase() + currentUser.slice(1); 
 const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
 const userObj = users.find(u => u.login === currentUser.toLowerCase());
 if (userObj && userObj.nome) {
-    // Pega apenas o primeiro nome ou o nome completo, se preferir
     nomeExibicao = userObj.nome; 
 }
 document.getElementById('welcome-msg').innerText = `Bem-vindo, ${nomeExibicao}`;
-// A inicial do avatar não é mais definida por JS, pois agora temos o logo em CSS.
 
 let DADOS = []; 
+let caixaDisponivel = null; // Variável global para o caixa
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 let chartV1 = null;
@@ -505,6 +546,47 @@ function calcularDiasAtraso(vencStr) {
   hoje.setHours(0,0,0,0);
   const diff = hoje - dataVenc;
   return Math.floor(diff / (1000 * 60 * 60 * 24));
+}
+
+// =========================================================
+// CONTROLE DE CAIXA
+// =========================================================
+function carregarCaixa() {
+  const caixaRef = doc(db, "caixa", currentUser);
+  onSnapshot(caixaRef, (docSnap) => {
+    if (docSnap.exists()) {
+      caixaDisponivel = docSnap.data().saldo;
+      const el = document.getElementById('txt-caixa');
+      el.innerText = brl(caixaDisponivel);
+      el.className = caixaDisponivel >= 0 ? 'caixa-value' : 'caixa-value red';
+    } else {
+      caixaDisponivel = null;
+      const el = document.getElementById('txt-caixa');
+      el.innerText = 'Não definido';
+      el.className = 'caixa-value nao-definido';
+    }
+  });
+}
+
+window.abrirModalCaixa = function() {
+  document.getElementById('modal-caixa').style.display = 'flex';
+  document.getElementById('input-caixa').value = caixaDisponivel !== null ? caixaDisponivel : '';
+}
+window.fecharModalCaixa = function() {
+  document.getElementById('modal-caixa').style.display = 'none';
+}
+window.salvarCaixa = async function(e) {
+  e.preventDefault();
+  const valor = parseFloat(document.getElementById('input-caixa').value);
+  if (isNaN(valor)) { alert("Por favor, insira um valor numérico."); return; }
+  
+  try {
+    await setDoc(doc(db, "caixa", currentUser), { saldo: valor });
+    fecharModalCaixa();
+  } catch (error) {
+    console.error("Erro ao salvar caixa:", error);
+    alert("Erro ao salvar o caixa.");
+  }
 }
 
 // =========================================================
@@ -555,6 +637,7 @@ window.salvarContrato = async function(e) {
 
   try {
     if (docId) {
+      // EDIÇÃO
       const docRef = doc(db, "contratos", docId);
       const itemAtual = DADOS.find(d => d.docId === docId);
       let pago = itemAtual ? itemAtual.pago : 0;
@@ -562,12 +645,29 @@ window.salvarContrato = async function(e) {
       if(itemAtual && itemAtual.status === 'Pago') { saldo = 0; pago = total; }
       
       await updateDoc(docRef, { nome, whatsapp, valor, taxa, prazo, venc, inicio, juros, total, pago, saldo });
+
+      // Ajuste no caixa se o valor mudou
+      if (caixaDisponivel !== null && itemAtual) {
+        const diff = valor - itemAtual.valor;
+        if (diff !== 0) {
+          const novoSaldoCaixa = caixaDisponivel - diff;
+          await setDoc(doc(db, "caixa", currentUser), { saldo: novoSaldoCaixa }, { merge: true });
+        }
+      }
+
     } else {
+      // NOVO
       await addDoc(collection(db, "contratos"), { 
         usuarioId: currentUser, 
         nome, whatsapp, valor, taxa, prazo, venc, inicio, juros, total, 
         pago: 0, saldo: total, status: "Em Dia", mesesJuros: 0 
       });
+
+      // Dedução no caixa
+      if (caixaDisponivel !== null) {
+        const novoSaldoCaixa = caixaDisponivel - valor;
+        await setDoc(doc(db, "caixa", currentUser), { saldo: novoSaldoCaixa }, { merge: true });
+      }
     }
     fecharModalContrato();
   } catch (error) { 
@@ -625,8 +725,18 @@ window.alterarStatus = async function(docId, novoStatus) {
 
 window.excluirContrato = async function(docId) {
   if(!confirm("Tem certeza que deseja apagar este contrato?")) return;
+  const item = DADOS.find(d => d.docId === docId);
+  if (!item) return;
+
   try { 
     await deleteDoc(doc(db, "contratos", docId)); 
+
+    // Devolve o dinheiro ao caixa se ele foi excluído
+    if (caixaDisponivel !== null) {
+      const novoSaldoCaixa = caixaDisponivel + item.valor;
+      await setDoc(doc(db, "caixa", currentUser), { saldo: novoSaldoCaixa }, { merge: true });
+    }
+
   } catch (error) { 
     console.error("Erro ao excluir: ", error); 
     alert("Erro ao excluir.");
@@ -1032,7 +1142,8 @@ function renderizarTelaClientes() {
   }).join('');
 }
 
-// Inicializa o sistema de dados
+// Inicializa o sistema de dados e o caixa
+carregarCaixa();
 carregarDados();
 </script>
 </body>
