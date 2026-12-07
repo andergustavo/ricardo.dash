@@ -202,8 +202,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .calc-box-desconto h3 { font-size: 0.85rem; color: #6ee7b7; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
 .proposta-card { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
 .proposta-header { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
-.proposta-header h2 { font-size: 1.3rem; font-weight: 900; letter-spacing: 0.1em; color: var(--blue); }
-.proposta-header p { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.proposta-header h2 { font-size: 1.4rem; font-weight: 900; letter-spacing: 0.05em; color: var(--ink); }
 .proposta-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
 .proposta-row span:first-child { color: var(--muted); }
 .proposta-row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums;}
@@ -247,7 +246,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .empty-chart-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 0.9rem; text-align: center; }
 .empty-chart-state span { font-size: 2rem; margin-bottom: 8px; }
 
-/* NOVO CARD DE CAIXA */
+/* CARD DE CAIXA */
 .card-caixa { 
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.05)); 
   border: 1px solid rgba(16, 185, 129, 0.3); 
@@ -402,10 +401,11 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     <div class="filtro-clientes-container">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold); flex-shrink:0;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
       <select class="select-filtro" id="filtro-clientes" onchange="renderizarTelaClientes()">
-        <option value="saldo">Maior Saldo Devedor</option>
-        <option value="contratos">Mais Contratos</option>
-        <option value="juros">Apenas Juros</option>
-        <option value="lucro">Maior Lucro</option>
+        <option value="atraso">Atraso</option>
+        <option value="saldo">Saldo Devedor</option>
+        <option value="juros">Juros</option>
+        <option value="contratos">Contratos</option>
+        <option value="lucro">Lucro</option>
       </select>
     </div>
 
@@ -463,8 +463,10 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 <!-- MODAL CALCULADORA -->
 <div class="modal-overlay" id="modal-calculadora">
   <div class="modal-box">
-    <button type="button" class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:10px; right:15px;">&times;</button>
     <div class="calc-container">
+      <!-- BOTÃO X MOVIDO PARA CÁ -->
+      <button type="button" class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:15px; right:15px; z-index:100;">&times;</button>
+      
       <div class="calc-header"><h1>Simulador de Proposta</h1><p>Preencha os dados e envie para o cliente.</p></div>
       <div class="calc-grid-layout">
         <div class="calc-form-section">
@@ -475,7 +477,9 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
           <div class="calc-box-desconto"><h3>🤝 Negociação</h3><div class="form-group" style="margin-bottom:0"><label>Desconto (R$)</label><input type="number" id="calc-desconto" placeholder="0.00" oninput="calcularSimulacao()"></div></div>
         </div>
         <div class="proposta-card">
-          <div class="proposta-header"><h2>NOSREDNA</h2><p>Proposta Financeira</p></div>
+          <!-- TÍTULO ALTERADO AQUI -->
+          <div class="proposta-header"><h2>Proposta Financeira</h2></div>
+          
           <div class="proposta-row"><span>Cliente:</span><span id="calc-out-cliente">---</span></div>
           <div class="proposta-row"><span>Valor Solicitado:</span><span id="calc-out-valor">R$ 0,00</span></div>
           <div class="proposta-row"><span>Juros Aplicados:</span><span id="calc-out-juros">0%</span></div>
@@ -524,7 +528,7 @@ if (userObj && userObj.nome) {
 document.getElementById('welcome-msg').innerText = `Bem-vindo, ${nomeExibicao}`;
 
 let DADOS = []; 
-let caixaDisponivel = null; // Variável global para o caixa
+let caixaDisponivel = null; 
 const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 let chartV1 = null;
@@ -1049,6 +1053,7 @@ function renderizarTelaClientes() {
         qtdContratos: 0,
         saldoTotal: 0,
         lucroTotal: 0,
+        saldoAtraso: 0, // Nova propriedade para o filtro de atraso
         atrasados: 0,
         juros: 0,
         emDia: 0,
@@ -1066,7 +1071,10 @@ function renderizarTelaClientes() {
     const lucroContrato = (c.juros || 0) * ((c.pago || 0) / (c.total || 1));
     cli.lucroTotal += lucroContrato;
 
-    if (c.status === 'Em Atraso') cli.atrasados++;
+    if (c.status === 'Em Atraso') {
+      cli.atrasados++;
+      cli.saldoAtraso += (c.saldo || 0); // Alimenta o saldo em atraso
+    }
     else if (c.status === 'Juros') cli.juros++;
     else if (c.status === 'Em Dia') cli.emDia++;
     else if (c.status === 'Pago') cli.pagos++;
@@ -1074,17 +1082,23 @@ function renderizarTelaClientes() {
 
   let clientesArray = Array.from(mapaClientes.values());
 
+  // Lógica de filtros atualizada
   switch (filtro) {
-    case 'contratos':
-      clientesArray.sort((a, b) => b.qtdContratos - a.qtdContratos);
+    case 'atraso':
+      clientesArray = clientesArray.filter(c => c.atrasados > 0).sort((a, b) => b.saldoAtraso - a.saldoAtraso);
+      break;
+    case 'saldo':
+      clientesArray.sort((a, b) => b.saldoTotal - a.saldoTotal);
       break;
     case 'juros':
       clientesArray = clientesArray.filter(c => c.juros > 0).sort((a, b) => b.juros - a.juros);
       break;
+    case 'contratos':
+      clientesArray.sort((a, b) => b.qtdContratos - a.qtdContratos);
+      break;
     case 'lucro':
       clientesArray.sort((a, b) => b.lucroTotal - a.lucroTotal);
       break;
-    case 'saldo':
     default:
       clientesArray.sort((a, b) => b.saldoTotal - a.saldoTotal);
       break;
