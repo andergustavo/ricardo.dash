@@ -1,92 +1,43 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1121">
-<meta name="robots" content="noindex, nofollow">
-<title>Acesso Restrito | Nosredna</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1121"><meta name="robots" content="noindex,nofollow"><title>Acesso | Nosredna</title>
 <style>
-:root { --bg: #0b1121; --card: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --blue: #3b82f6; --border: #334155; }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body { background-color: var(--bg); color: var(--ink); height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.15) 0%, transparent 50%); }
-.logo-container { text-align: center; margin-bottom: 40px; }
-h1 { font-size: 2.5rem; font-weight: 900; letter-spacing: -0.05em; background: linear-gradient(to right, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
-.slogan { font-size: 0.9rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; }
-.login-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px 24px; width: 100%; max-width: 380px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5); }
-.login-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
-.input-group { margin-bottom: 16px; }
-.input-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; }
-.input-group input { width: 100%; padding: 14px; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font-size: 1rem; transition: border-color 0.2s; }
-.input-group input:focus { outline: none; border-color: var(--blue); }
-button { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 10px; transition: background 0.2s; }
-button:active { background: #2563eb; }
-#error-msg { color: #ef4444; font-size: 0.8rem; text-align: center; margin-top: 12px; display: none; font-weight: 600; }
-.back-link { color: var(--muted); text-decoration: none; display: inline-block; margin-top: 15px; font-size: 0.8rem; }
-.back-link:hover { color: var(--ink); }
-</style>
-</head>
-<body>
-
-  <div class="logo-container">
-    <h1>NOSREDNA</h1>
-    <p class="slogan">Gestão inteligente de empréstimos</p>
-  </div>
-
-  <div class="login-box">
-    <h2>Acesso ao Painel</h2>
-    <div class="input-group">
-      <label>Usuário</label>
-      <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="username">
-    </div>
-    <div class="input-group">
-      <label>Senha</label>
-      <input type="password" id="password" placeholder="••••" autocomplete="current-password">
-    </div>
-    <button onclick="login()">Entrar no Dashboard</button>
-    <p id="error-msg">Usuário ou senha incorretos.</p>
-    <div style="text-align: center;">
-      <a href="index.html" class="back-link">← Voltar para o site</a>
-    </div>
-  </div>
-
-<script>
-function login() {
-  const user = document.getElementById('username').value.trim().toLowerCase();
-  const pass = document.getElementById('password').value;
-  const errorMsg = document.getElementById('error-msg');
-  let isValid = false;
-  let isPremium = false;
-
-  // 1. Validação do Usuário Master (Admin / Premium)
-  if (user === 'andergustavo' && pass === '3325') {
-    isValid = true;
-    isPremium = true;
-  } else {
-    // 2. Validação dos usuários cadastrados no navegador (Plano Gratuito)
-    const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
-    const foundUser = users.find(u => u.login === user && u.senha === pass);
-    if (foundUser) {
-      isValid = true;
-    }
-  }
-
-  if (isValid) {
-    sessionStorage.setItem('nosredna_user', user);
-    sessionStorage.setItem('nosredna_auth', 'true');
-    
-    // Roteamento Inteligente
-    if(isPremium) {
-      window.location.href = 'painelpremium.html';
-    } else {
-      window.location.href = 'painel.html';
-    }
-  } else {
-    errorMsg.style.display = 'block';
-    document.getElementById('password').value = '';
-  }
-}
-document.getElementById('password').addEventListener('keypress', function(e) { if (e.key === 'Enter') login(); });
-</script>
-</body>
-</html>
+:root{--bg:#080d18;--card:#101a2b;--ink:#f8fafc;--muted:#94a3b8;--blue:#3b82f6;--line:#334155;--gold:#eab308}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 0%,#152958 0%,var(--bg) 65%);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink)}main{width:min(100%,440px)}.brand{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;color:var(--ink);font-size:1.8rem;font-weight:900;letter-spacing:-.04em}.logo{display:grid;place-items:center;background:linear-gradient(135deg,#3b82f6,#6366f1);border-radius:12px;width:44px;height:44px;box-shadow:0 4px 18px #3b82f655}.mark{position:relative;width:22px;height:22px}.mark:before,.mark:after,.mark i{content:'';position:absolute;background:white;width:4px;height:100%;border-radius:2px;top:0}.mark:before{left:0}.mark:after{right:0}.mark i{height:118%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(30deg)}.slogan{text-align:center;color:var(--muted);font-size:.85rem;margin:8px 0 28px}.card{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:24px;box-shadow:0 22px 60px #0006}h1{font-size:1.35rem;margin:0 0 6px}p{margin:0 0 15px;color:var(--muted);font-size:.87rem}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:20px}.tabs button{background:#0b1121;color:var(--muted);border:1px solid var(--line);padding:10px;border-radius:8px;font-weight:700;cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--blue);color:white;background:#18325d}.field{margin:0 0 14px}label{display:block;font-weight:700;font-size:.78rem;margin:0 0 6px;color:#cbd5e1}input,select{width:100%;background:#0b1121;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font:inherit}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}.primary,.secondary{display:block;width:100%;text-align:center;text-decoration:none;border-radius:10px;padding:13px;font:inherit;font-weight:800;cursor:pointer;border:0;background:linear-gradient(135deg,#2563eb,#6366f1);color:white}.secondary{background:transparent;border:1px solid var(--line);margin-top:10px;color:#dbeafe}.primary:disabled,.secondary:disabled{opacity:.55;cursor:wait}.link{background:none;border:0;color:#93c5fd;cursor:pointer;font:inherit;font-size:.85rem;padding:8px 0;text-decoration:underline}#message,#legacy-message{margin-top:12px;white-space:pre-wrap;font-size:.83rem;color:#fca5a5}#message.ok{color:#86efac}.note{color:#fde68a;background:#352a13;border:1px solid #854d0e;border-radius:9px;padding:10px;margin:12px 0;font-size:.78rem}.foot{text-align:center;margin-top:18px}.foot a{color:var(--muted);font-size:.85rem}details{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:#93c5fd;font-size:.86rem}details form{margin-top:16px}
+</style></head><body><main>
+<a class="brand" href="index.html"><span class="logo"><span class="mark"><i></i></span></span>NOSREDNA</a><p class="slogan">Gestão inteligente de empréstimos</p>
+<section class="card"><div class="tabs" aria-label="Tipo de acesso"><button type="button" id="tab-login" aria-selected="true">Entrar</button><button type="button" id="tab-register" aria-selected="false">Criar conta</button></div>
+<h1 id="title">Acesse sua conta</h1><p id="subtitle">Use seu e-mail e senha para entrar.</p>
+<form id="account-form"><div id="name-field" class="field" hidden><label for="name">Nome</label><input id="name" maxlength="100" autocomplete="name" placeholder="Seu nome"></div>
+<div class="field"><label for="email">E-mail</label><input type="email" id="email" maxlength="254" autocomplete="email" required placeholder="seu@email.com"></div>
+<div class="field"><label for="password">Senha</label><input type="password" id="password" autocomplete="current-password" required placeholder="Sua senha"></div>
+<div class="field"><label for="destination">Onde deseja entrar?</label><select id="destination"><option value="premium">Premium / Premium de teste</option><option value="free">Painel gratuito</option></select></div>
+<p class="note" id="plan-note">Novas contas acessam o Premium de teste, isolado da carteira real. Use dados fictícios.</p><button class="primary" type="submit" id="submit">Entrar</button><button class="link" type="button" id="reset">Esqueci minha senha</button><p id="message" role="status" aria-live="polite"></p></form>
+<a class="secondary" href="painelpremium.html?demo=1">Experimentar sem cadastro</a>
+<details id="legacy"><summary>Já tenho uma conta gratuita antiga (login)</summary><p style="margin-top:10px">Somente no navegador em que ela foi criada. Não permite acesso Premium.</p><form id="legacy-form"><div class="field"><label for="legacy-user">Usuário antigo</label><input id="legacy-user" autocomplete="username" required></div><div class="field"><label for="legacy-password">Senha</label><input id="legacy-password" type="password" autocomplete="current-password" required></div><button class="secondary" type="submit">Entrar no gratuito antigo</button><p id="legacy-message" role="status"></p></form></details>
+</section><div class="foot"><a href="index.html">← Voltar ao site</a></div></main>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyCYto4CuSvFWr2KqWUsnqMrPlYsCyJw90M",
+  authDomain: "nosredna-app.firebaseapp.com",
+  projectId: "nosredna-app",
+  storageBucket: "nosredna-app.firebasestorage.app",
+  messagingSenderId: "813898158264",
+  appId: "1:813898158264:web:e2fa3684489bef8d67e44d",
+  measurementId: "G-7GZDMLH9W7"
+};
+const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let mode=params.get('modo')==='cadastro'?'register':'login';let busy=false;let sdkPromise;
+const clearLegacy=()=>{sessionStorage.removeItem('nosredna_user');sessionStorage.removeItem('nosredna_auth');};
+function message(text,ok=false){$('message').textContent=text;$('message').className=ok?'ok':'';}
+function setMode(m){mode=m;$('tab-login').setAttribute('aria-selected',String(m==='login'));$('tab-register').setAttribute('aria-selected',String(m==='register'));$('title').textContent=m==='register'?'Crie sua conta em segundos':'Acesse sua conta';$('subtitle').textContent=m==='register'?'Nome, e-mail e senha. Não é necessário aguardar aprovação para testar.':'Use seu e-mail e senha para entrar.';$('name-field').hidden=m!=='register';$('name').required=m==='register';$('password').minLength=m==='register'?8:1;$('password').autocomplete=m==='register'?'new-password':'current-password';$('password').placeholder=m==='register'?'No mínimo 8 caracteres':'Sua senha';$('submit').textContent=m==='register'?'Criar conta e entrar':'Entrar';$('reset').hidden=m==='register';message('');}
+function plan(){const free=$('destination').value==='free';$('plan-note').textContent=free?'O painel gratuito mantém seus dados neste navegador. A conta por e-mail não recupera carteiras antigas automaticamente.':'Novas contas acessam o Premium de teste, isolado da carteira real. Use dados fictícios.';}
+if(params.get('modo')==='gratuito')$('destination').value='free';setMode(mode);plan();$('destination').onchange=plan;$('tab-login').onclick=()=>{if(!busy)setMode('login');};$('tab-register').onclick=()=>{if(!busy)setMode('register');};
+async function firebase(){if(!sdkPromise)sdkPromise=(async()=>{const app=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');const a=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');const auth=a.getAuth(app.initializeApp(firebaseConfig));await a.setPersistence(auth,a.browserSessionPersistence);return {...a,auth};})().catch(e=>{sdkPromise=null;throw e;});return sdkPromise;}
+function oldUsers(){const a=JSON.parse(localStorage.getItem('nosredna_users')||'[]');if(!Array.isArray(a))throw Error('Cadastro local inválido.');return a;}
+function freeRoute(user){const key='firebase_'+user.uid;const users=oldUsers();const i=users.findIndex(u=>u.login===key);const profile={nome:user.displayName||user.email,email:user.email,login:key};if(i<0)users.push(profile);else users[i]=profile;localStorage.setItem('nosredna_users',JSON.stringify(users));sessionStorage.setItem('nosredna_user',key);sessionStorage.setItem('nosredna_auth','true');location.href='painel.html';}
+function explain(e){switch(e.code){case 'auth/email-already-in-use':return 'E-mail já cadastrado. Entre com sua senha ou solicite redefinição.';case 'auth/invalid-credential':case 'auth/wrong-password':case 'auth/user-not-found':return 'E-mail ou senha inválidos.';case 'auth/weak-password':case 'auth/password-does-not-meet-requirements':return 'A senha não atende aos requisitos do Firebase.';case 'auth/operation-not-allowed':return 'O login por e-mail/senha ainda não está habilitado no Firebase. Use a demonstração ou fale com o administrador.';case 'auth/too-many-requests':return 'Muitas tentativas. Tente novamente mais tarde.';case 'auth/network-request-failed':return 'Falha de conexão. Confira sua internet.';default:return 'Não foi possível concluir. Confira a conexão e a configuração do Firebase. '+(e.code||'');}}
+$('account-form').onsubmit=async e=>{e.preventDefault();if(busy)return;const register=mode==='register',dest=$('destination').value,name=$('name').value.trim(),email=$('email').value.trim(),pass=$('password').value;if(register&&(!name||pass.length<8)){message('Informe seu nome e uma senha de pelo menos 8 caracteres.');return;}busy=true;$('submit').disabled=true;$('destination').disabled=true;message(register?'Criando conta…':'Entrando…',true);try{const a=await firebase();clearLegacy();const result=register?await a.createUserWithEmailAndPassword(a.auth,email,pass):await a.signInWithEmailAndPassword(a.auth,email,pass);if(register){try{await a.updateProfile(result.user,{displayName:name});}catch(err){console.warn('Nome não atualizado',err.code);}}$('password').value='';if(dest==='free')freeRoute(result.user);else location.href='painelpremium.html';}catch(err){message(explain(err));}finally{busy=false;$('submit').disabled=false;$('destination').disabled=false;}};
+$('reset').onclick=async()=>{if(busy)return;if(!$('email').value||!$('email').checkValidity()){message('Informe um e-mail válido.');return;}busy=true;$('reset').disabled=true;try{const a=await firebase();await a.sendPasswordResetEmail(a.auth,$('email').value.trim());message('Se a conta existir, siga as instruções enviadas ao seu e-mail.',true);}catch(e){message(e.code==='auth/user-not-found'?'Se a conta existir, siga as instruções enviadas ao seu e-mail.':explain(e),e.code==='auth/user-not-found');}finally{busy=false;$('reset').disabled=false;}};
+// Compatibilidade provisória com contas gratuitas locais. Nunca concede Premium.
+$('legacy-form').onsubmit=async e=>{e.preventDefault();if(busy)return;const login=$('legacy-user').value.trim().toLowerCase(),senha=$('legacy-password').value;try{if(login==='andergustavo'||login.startsWith('firebase_')||!oldUsers().some(u=>u.login===login&&typeof u.senha==='string'&&u.senha===senha)){throw Error('Usuário ou senha inválidos neste navegador.');}// A conta antiga é local; não mantenha uma sessão Firebase anterior ativa ao trocar de usuário.
+const akey='firebase:authUser:'+firebaseConfig.apiKey+':[DEFAULT]';if(sessionStorage.getItem(akey)||localStorage.getItem(akey)){const a=await firebase();await a.signOut(a.auth);}
+clearLegacy();sessionStorage.setItem('nosredna_user',login);sessionStorage.setItem('nosredna_auth','true');$('legacy-password').value='';location.href='painel.html';}catch(err){$('legacy-message').textContent=err.message;}};
+</script></body></html>
