@@ -10,6 +10,7 @@
   {
     "imports": {
       "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
+      "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
       "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
     }
   }
@@ -259,9 +260,20 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 .caixa-value.nao-definido { color: var(--muted); font-size: 1rem; font-weight: 600; }
 .btn-gerenciar-caixa { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); padding: 10px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
 .btn-gerenciar-caixa:hover { background: rgba(16, 185, 129, 0.25); }
+
+/* Revisão v2: segurança, pagamentos e estados responsivos */
+[hidden]{display:none!important} .form-group select,.form-group textarea{width:100%;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit}
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-screen .modal-box{max-height:none}.notice{font-size:.78rem;color:var(--muted);line-height:1.5;margin:10px 0}.notice.warn{color:#fcd34d}.status-live{background:var(--amber)}.sync-dot.offline{background:var(--red);animation:none;box-shadow:none}.sync-dot.pending{background:var(--amber);animation:none;box-shadow:none}.history-entry{padding:10px 0;border-bottom:1px solid var(--line);font-size:.82rem}.history-entry:last-child{border:0}.btn-icon:disabled,.btn-action:disabled{opacity:.5;cursor:not-allowed}.caixa-value.red{color:var(--red)}.item-meta{overflow-wrap:anywhere}.item-right{max-width:65%}.modal-overlay{overscroll-behavior:contain;z-index:3000}#modal-historico{z-index:3100}.modal-box{max-height:calc(100dvh - 40px)}#modal-calculadora .modal-box{overflow-y:auto}.status-select option,.select-status option{background:var(--card);color:var(--ink)}.client-actions{display:flex;gap:8px;flex-wrap:wrap}.history-list{max-height:320px;overflow:auto}.form-group input:focus,.form-group select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:480px){.item{align-items:flex-start;flex-direction:column}.item-right{max-width:none;width:100%;align-items:flex-start;text-align:left}.item-actions{justify-content:flex-start}.card-caixa{gap:12px;flex-wrap:wrap}.form-row{grid-template-columns:1fr}.modal-overlay{padding:10px}.modal-box{max-height:calc(100dvh - 20px);padding:18px}.calc-container{padding:14px}.calc-form-section,.proposta-card{padding:14px}}
 </style>
 </head>
 <body>
+<section id="auth-screen" class="auth-screen">
+ <div class="modal-box"><h2>Nosredna Premium</h2><p class="notice">Acesso seguro à sua carteira financeira.</p>
+ <form id="auth-form" hidden><div class="form-group"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="username" required></div><div class="form-group"><label for="auth-password">Senha</label><input id="auth-password" type="password" autocomplete="current-password" required></div><button class="btn-submit" type="submit">Entrar</button><button type="button" class="btn-cancelar" id="auth-reset">Redefinir senha</button></form>
+ <p id="auth-message" class="notice" role="status">Verificando sessão segura…</p><button type="button" class="btn-cancelar" id="auth-signout" hidden>Sair da conta</button><a class="btn-header-action btn-outline" href="acesso.html">Voltar ao acesso</a></div>
+</section>
+<div id="app-content" hidden>
 
 <header class="hero">
   <div class="inner hero-top">
@@ -287,7 +299,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
         </div>
       </div>
       <div class="sync-status">
-        <div class="sync-dot"></div> Sincronizado em tempo real
+        <div class="sync-dot pending" id="sync-dot"></div> <span id="sync-text" role="status">Conectando…</span>
       </div>
     </div>
 
@@ -304,7 +316,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo
         </button>
         <button type="button" class="btn-header-action btn-outline" onclick="abrirTelaClientes()">👥 Clientes</button>
-        <a href="acesso.html" class="btn-header-action btn-outline danger" onclick="sessionStorage.clear()">Sair</a>
+        <button type="button" class="btn-header-action btn-outline danger" onclick="sair()">Sair</button>
       </div>
     </div>
 
@@ -312,7 +324,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
 </header>
 
 <main class="inner">
-  <section class="kpis" id="kpis"></section>
+  <p class="notice warn" id="data-warning" hidden role="status"></p><section class="kpis" id="kpis"></section>
 
   <div class="action-buttons">
     <button type="button" class="btn-action btn-primary-action" onclick="abrirModalContrato()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo Contrato</button>
@@ -401,6 +413,7 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     <div class="filtro-clientes-container">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold); flex-shrink:0;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
       <select class="select-filtro" id="filtro-clientes" onchange="renderizarTelaClientes()">
+        <option value="todos">Todos os clientes</option>
         <option value="atraso">Atraso</option>
         <option value="saldo">Saldo Devedor</option>
         <option value="juros">Juros</option>
@@ -425,14 +438,16 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
     <button type="button" class="modal-close" onclick="fecharModalContrato()">×</button>
     <h2 id="titulo-modal">Lançar Novo Contrato</h2>
     <form id="form-contrato" onsubmit="salvarContrato(event)">
-      <input type="hidden" id="ct-doc-id">
+      <input type="hidden" id="ct-doc-id"><input type="hidden" id="ct-revisao">
+      <div class="form-group" id="ct-cliente-group"><label for="ct-cliente">Cliente existente (opcional)</label><select id="ct-cliente" onchange="selecionarCliente()"><option value="">Novo cliente</option></select></div>
+      <p class="notice" id="ct-notice"></p>
       <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required placeholder="Nome completo"></div>
       <div class="form-group"><label>WhatsApp (Opcional)</label><input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888"></div>
-      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" required placeholder="15"></div></div>
-      <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" required placeholder="12"></div></div>
+      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" min="0.01" max="100000000" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" min="0" max="1000" required placeholder="15"></div></div>
+      <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" min="1" max="120" step="1" required placeholder="12"></div></div>
       <div class="form-row">
         <div class="form-group"><label>Data de Início</label><input type="date" id="ct-inicio" required></div>
-        <div class="form-group"><label>Vencimento</label><input type="date" id="ct-venc" required></div>
+        <div class="form-group"><label>Primeiro vencimento</label><input type="date" id="ct-venc" required></div>
       </div>
       
       <button type="submit" class="btn-submit" id="btn-salvar-contrato">Salvar Alterações</button>
@@ -452,9 +467,9 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
         <input type="number" step="0.01" id="input-caixa" placeholder="Ex: 50000">
       </div>
       <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 15px; text-align: center;">
-        * Se você não quiser usar este recurso, basta deixar em branco e clicar em Cancelar. O sistema funcionará normalmente.
+        Defina ou ajuste o saldo real. Lançamentos futuros serão movimentados automaticamente. O histórico registra os ajustes; não há recálculo retroativo.
       </p>
-      <button type="submit" class="btn-submit">Salvar Caixa</button>
+      <button type="submit" class="btn-submit">Salvar Caixa</button><button type="button" class="btn-cancelar" onclick="abrirHistoricoCaixa()">Histórico do caixa</button>
       <button type="button" class="btn-cancelar" onclick="fecharModalCaixa()">Cancelar</button>
     </form>
   </div>
@@ -471,10 +486,10 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
       <div class="calc-grid-layout">
         <div class="calc-form-section">
           <div class="form-group"><label>Nome do Cliente</label><input type="text" id="calc-nome" placeholder="Ex: João Silva" oninput="calcularSimulacao()"></div>
-          <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" id="calc-valor" placeholder="10000" oninput="calcularSimulacao()"></div><div class="form-group"><label>Juros (%)</label><input type="number" id="calc-taxa" placeholder="15" oninput="calcularSimulacao()"></div></div>
-          <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="calc-parcelas" placeholder="12" oninput="calcularSimulacao()"></div><div class="form-group"><label>Vencimento</label><input type="date" id="calc-venc" oninput="calcularSimulacao()"></div></div>
-          <div class="calc-box-atraso"><h3>⚠️ Atraso (Opcional)</h3><div class="form-row"><div class="form-group"><label>Quitação</label><input type="date" id="calc-quit" oninput="calcularSimulacao()"></div><div class="form-group"><label>Multa/Dia (R$)</label><input type="number" id="calc-multa" placeholder="10.00" oninput="calcularSimulacao()"></div></div></div>
-          <div class="calc-box-desconto"><h3>🤝 Negociação</h3><div class="form-group" style="margin-bottom:0"><label>Desconto (R$)</label><input type="number" id="calc-desconto" placeholder="0.00" oninput="calcularSimulacao()"></div></div>
+          <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" id="calc-valor" min="0.01" max="100000000" step="0.01" placeholder="10000" oninput="calcularSimulacao()"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" id="calc-taxa" min="0" max="1000" step="0.01" placeholder="15" oninput="calcularSimulacao()"></div></div>
+          <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="calc-parcelas" min="1" max="120" step="1" placeholder="12" oninput="calcularSimulacao()"></div><div class="form-group"><label>Vencimento</label><input type="date" id="calc-venc" oninput="calcularSimulacao()"></div></div>
+          <div class="calc-box-atraso"><h3>⚠️ Atraso (Opcional)</h3><div class="form-row"><div class="form-group"><label>Quitação</label><input type="date" id="calc-quit" oninput="calcularSimulacao()"></div><div class="form-group"><label>Multa/Dia (R$)</label><input type="number" id="calc-multa" min="0" step="0.01" placeholder="10.00" oninput="calcularSimulacao()"></div></div></div>
+          <div class="calc-box-desconto"><h3>🤝 Negociação</h3><div class="form-group" style="margin-bottom:0"><label>Desconto (R$)</label><input type="number" id="calc-desconto" min="0" step="0.01" placeholder="0.00" oninput="calcularSimulacao()"></div></div>
         </div>
         <div class="proposta-card">
           <!-- TÍTULO ALTERADO AQUI -->
@@ -482,13 +497,13 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
           
           <div class="proposta-row"><span>Cliente:</span><span id="calc-out-cliente">---</span></div>
           <div class="proposta-row"><span>Valor Solicitado:</span><span id="calc-out-valor">R$ 0,00</span></div>
-          <div class="proposta-row"><span>Juros Aplicados:</span><span id="calc-out-juros">0%</span></div>
+          <div class="proposta-row"><span>Taxa mensal:</span><span id="calc-out-juros">0%</span></div>
           <div class="proposta-row"><span>Parcelas:</span><span id="calc-out-parcelas">0x</span></div>
           <div class="proposta-row" style="border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 10px;"><span>Valor da Parcela:</span><span id="calc-out-parcela">R$ 0,00</span></div>
           <div class="proposta-row" id="calc-row-atraso" style="display:none; color: #fca5a5;"><span>Multa por Atraso:</span><span id="calc-out-atraso">+ R$ 0,00</span></div>
           <div class="proposta-row" id="calc-row-desconto" style="display:none; color: #6ee7b7;"><span>Desconto Especial:</span><span id="calc-out-desconto">- R$ 0,00</span></div>
           <div class="proposta-total"><p id="calc-label-total">Total a Pagar</p><h3 id="calc-out-total">R$ 0,00</h3></div>
-          <p class="proposta-obs">Simulação sujeita a aprovação.<br>Válido até <span id="calc-data-hoje"></span>.</p>
+          <p class="notice" id="calc-notice"></p><p class="proposta-obs">Juros simples sobre o capital inicial. Simulação sujeita a aprovação.<br>Válido até <span id="calc-data-hoje"></span>.</p>
           <button type="button" class="btn-copy" onclick="copiarSimulacao()">Copiar Proposta</button>
           <button type="button" class="btn-cancelar" onclick="fecharCalculadora()" style="color: var(--muted); border-color: rgba(255,255,255,0.1); margin-top: 8px;">Fechar Simulador</button>
         </div>
@@ -497,10 +512,14 @@ h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
   </div>
 </div>
 
+<!-- MODAL DE PAGAMENTOS E HISTÓRICO -->
+<div class="modal-overlay" id="modal-pagamento"><div class="modal-box"><button class="modal-close" type="button" onclick="fecharPagamento()">×</button><h2>Registrar recebimento</h2><p class="notice" id="pg-resumo"></p><form onsubmit="salvarPagamento(event)"><input type="hidden" id="pg-id"><input type="hidden" id="pg-revisao"><div class="form-group"><label for="pg-tipo">Tipo</label><select id="pg-tipo" onchange="atualizarPagamento()"><option value="normal">Parcela / pagamento parcial</option><option value="juros">Somente juros e renovar vencimento</option><option value="quitacao">Quitação integral</option></select></div><div class="form-group"><label for="pg-valor">Valor recebido (R$)</label><input id="pg-valor" type="number" step="0.01" min="0.01" required></div><div class="form-group"><label for="pg-data">Data real do recebimento</label><input id="pg-data" type="date" required></div><p class="notice" id="pg-info"></p><button class="btn-submit" type="submit">Confirmar recebimento</button><button class="btn-cancelar" type="button" onclick="fecharPagamento()">Cancelar</button></form></div></div>
+<div class="modal-overlay" id="modal-historico"><div class="modal-box"><button type="button" class="modal-close" onclick="fecharHistorico()">×</button><h2 id="hist-titulo">Histórico</h2><p class="notice" id="hist-notice"></p><div class="history-list" id="hist-list"></div><button type="button" class="btn-cancelar" onclick="fecharHistorico()">Fechar</button></div></div>
+</div><!-- app-content -->
 <script type="module">
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, where, setDoc } from "firebase/firestore";
-
+import { getFirestore, collection, doc, onSnapshot, query, where, getDocFromServer, runTransaction, serverTimestamp } from "firebase/firestore";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, setPersistence, browserSessionPersistence, signOut, sendPasswordResetEmail } from "firebase/auth";
 const firebaseConfig = {
   apiKey: "AIzaSyCYto4CuSvFWr2KqWUsnqMrPlYsCyJw90M",
   authDomain: "nosredna-app.firebaseapp.com",
@@ -511,654 +530,151 @@ const firebaseConfig = {
   measurementId: "G-7GZDMLH9W7"
 };
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
-let currentUser = sessionStorage.getItem('nosredna_user');
-if(!currentUser || sessionStorage.getItem('nosredna_auth') !== 'true') { window.location.href = 'acesso.html'; }
-currentUser = currentUser.trim(); 
-
-// BUSCA O NOME REAL DO USUÁRIO
-let nomeExibicao = currentUser.charAt(0).toUpperCase() + currentUser.slice(1); 
-const users = JSON.parse(localStorage.getItem('nosredna_users') || '[]');
-const userObj = users.find(u => u.login === currentUser.toLowerCase());
-if (userObj && userObj.nome) {
-    nomeExibicao = userObj.nome; 
+// Regras financeiras puras: valores monetários internos em centavos inteiros.
+const cents = n => Math.round(Number(n) * 100);
+const money = n => n / 100;
+const int = n => Number.isSafeInteger(n) && n >= 0;
+const safeCents = (n, fallback=0) => { const x = cents(n); return int(x) ? x : fallback; };
+const sum = (a, f) => a.reduce((s,x)=>s+f(x),0);
+const clone = x => JSON.parse(JSON.stringify(x));
+const iso = s => { if(typeof s !== 'string') return ''; const v = /^\d{2}\/\d{2}\/\d{4}$/.test(s) ? s.split('/').reverse().join('-') : s; if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return ''; const d=new Date(v+'T00:00:00Z'); return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===v?v:''; };
+const pt = s => iso(s) ? iso(s).split('-').reverse().join('/') : '—';
+function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function dayDiff(a,b){return Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000);}
+function addMonths(s,n,anchor=Number(s.slice(8))){const [y,m]=s.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+n,1));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(anchor,last));return d.toISOString().slice(0,10);}
+const legacyClient = (name,phone) => 'legado:'+encodeURIComponent(String(name||'').trim().toLocaleLowerCase('pt-BR').replace(/\s+/g,' ')+'|'+String(phone||'').replace(/\D/g,''));
+function splitCents(n,q,i){return Math.floor(n/q)+(i<n%q?1:0);}
+function makeSchedule(p,j,q,first){return Array.from({length:q},(_,i)=>({venc:addMonths(first,i),diaBase:Number(first.slice(8)),principal:splitCents(p,q,i),juros:splitCents(j,q,i),principalPago:0,jurosPago:0}));}
+const openAmount = x => x.principal-x.principalPago+x.juros-x.jurosPago;
+function totals(c){const p=sum(c.parcelas,x=>x.principal),j=sum(c.parcelas,x=>x.juros),pp=sum(c.parcelas,x=>x.principalPago),jp=sum(c.parcelas,x=>x.jurosPago),extra=c.jurosExtrasCentavos||0;return {p,j,pp,jp,extra,principalAberto:p-pp,jurosAberto:j-jp,saldo:p+j-pp-jp,pago:pp+jp+extra,lucro:jp+extra,total:p+j+extra};}
+function derive(c,now=today()){
+ const t=totals(c), open=c.parcelas.filter(x=>openAmount(x)>0).sort((a,b)=>a.venc.localeCompare(b.venc));
+ const venc=open[0]?.venc||c.parcelas.at(-1)?.venc||c.primeiroVenc;
+ const overdue=open.filter(x=>x.venc<now);
+ const status=t.saldo===0?'Pago':overdue.length?'Em Atraso':c.modoJuros?'Juros':'Em Dia';
+ return {...c,...t,venc:pt(venc),vencISO:venc,status,atrasoCentavos:sum(overdue,openAmount),diasAtraso:overdue.length?dayDiff(now,overdue[0].venc):0};
 }
-document.getElementById('welcome-msg').innerText = `Bem-vindo, ${nomeExibicao}`;
-
-let DADOS = []; 
-let caixaDisponivel = null; 
-const DATA_ATUALIZACAO = new Date().toLocaleDateString('pt-BR');
-const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
-let chartV1 = null;
-let chartAging = null;
-let chartComposicao = null;
-let chartEvolucao = null;
-
-function avancarUmMes(dataStr) {
-  const [dia, mes, ano] = dataStr.split('/').map(Number);
-  let d = new Date(ano, mes - 1, dia);
-  d.setMonth(d.getMonth() + 1);
-  return d.toLocaleDateString('pt-BR');
+function normalize(raw,id=''){
+ if(raw.schemaVersion===2){if(!Array.isArray(raw.parcelas)||!raw.parcelas.length||raw.parcelas.some(x=>!iso(x.venc)||![x.principal,x.juros,x.principalPago,x.jurosPago].every(int)||x.principalPago>x.principal||x.jurosPago>x.juros)||!int(raw.jurosExtrasCentavos||0)||typeof raw.nome!=='string'||typeof raw.whatsapp!=='string'||typeof raw.clienteId!=='string'||!Number.isFinite(raw.taxa)||raw.taxa<0||!Number.isInteger(raw.mesesJuros)||raw.mesesJuros<0)throw Error('Contrato v2 inválido: '+id);return {...raw,docId:id};}
+ if(raw.schemaVersion && raw.schemaVersion!==1)throw Error('Versão de contrato desconhecida: '+id);
+ const p=safeCents(raw.valor),j=Math.max(0,safeCents(raw.total,p+safeCents(raw.juros))-p), paid=safeCents(raw.pago), months=Math.max(0,Math.trunc(Number(raw.mesesJuros)||0));
+ const due=iso(raw.venc),start=iso(raw.inicio), first=due||start||today();
+ const parcelas=makeSchedule(p,j,1,first);const x=parcelas[0];let extra=0;
+ // Não inventar recebimentos antigos: aproveitar apenas o total gravado, separando juros conforme o contador legado.
+ if(raw.status==='Pago'){x.principalPago=Math.min(p,Math.max(0,paid-j));x.jurosPago=Math.min(j,paid);extra=Math.max(0,paid-p-j);}
+ else {const renewal=Math.min(paid,Math.max(0,months* Math.round(p*(Number(raw.taxa)||0)/100)));x.jurosPago=Math.min(j,renewal);extra=renewal-x.jurosPago;let rest=paid-renewal;let interest=Math.min(j-x.jurosPago,rest);x.jurosPago+=interest;rest-=interest;x.principalPago=Math.min(p,rest);extra+=Math.max(0,rest-x.principalPago);}
+ const review=!due||!start||!p||!Number.isFinite(Number(raw.taxa))||months>0||Number(raw.prazo)>1||safeCents(raw.saldo)!==openAmount(x)||(raw.status==='Pago'&&openAmount(x)>0);
+ return {docId:id,schemaVersion:2,usuarioId:raw.usuarioId,clienteId:raw.clienteId||legacyClient(raw.nome,raw.whatsapp),nome:String(raw.nome||''),whatsapp:String(raw.whatsapp||''),valor:money(p),taxa:Number(raw.taxa)||0,prazo:Math.max(1,Math.trunc(Number(raw.prazo)||1)),inicio:pt(start),primeiroVenc:first,modelo:'legado',parcelas,jurosExtrasCentavos:extra,mesesJuros:months,modoJuros:raw.status==='Juros'||raw.status==='Só Juros',historicoAnteriorCentavos:paid,legadoRevisar:review,legadoOriginal:{valor:raw.valor??null,juros:raw.juros??null,total:raw.total??null,pago:raw.pago??null,saldo:raw.saldo??null,status:raw.status??null,venc:raw.venc??null,mesesJuros:raw.mesesJuros??0,prazo:raw.prazo??null},caixaCapitalCentavos:null,ultimoPagamentoId:null,revisao:0};
 }
-
-function calcularDiasAtraso(vencStr) {
-  const partes = vencStr.split('/');
-  const dataVenc = new Date(partes[2], partes[1]-1, partes[0]);
-  const hoje = new Date();
-  hoje.setHours(0,0,0,0);
-  const diff = hoje - dataVenc;
-  return Math.floor(diff / (1000 * 60 * 60 * 24));
+function serialize(c){const d=derive(c), out={...c,valor:money(d.p),juros:money(d.j),total:money(d.total),pago:money(d.pago),saldo:money(d.saldo),venc:d.venc,status:d.status};delete out.docId;return out;}
+function applyPayment(c,kind,amount){
+ const next=clone(c), t=totals(next);if(t.saldo<=0)throw Error('Contrato já quitado.');let paid=0, principal=0, interest=0, extra=0;
+ if(kind==='juros'){
+   amount=Math.round(t.principalAberto*next.taxa/100);if(!int(amount)||!amount)throw Error('Não há juros mensais positivos para renovar.');let left=amount;
+   for(const x of next.parcelas){const take=Math.min(x.juros-x.jurosPago,left);x.jurosPago+=take;left-=take;interest+=take;}
+   extra=left;next.jurosExtrasCentavos+=extra;next.mesesJuros++;next.modoJuros=true;
+   for(const x of next.parcelas)if(openAmount(x)>0)x.venc=addMonths(x.venc,1,x.diaBase||Number(x.venc.slice(8)));
+   paid=amount;
+ } else {
+   if(kind==='quitacao')amount=t.saldo;
+   if(!int(amount)||amount<=0||amount>t.saldo)throw Error('Informe um valor positivo que não ultrapasse o saldo.');let left=amount;
+   for(const x of next.parcelas){let a=Math.min(x.juros-x.jurosPago,left);x.jurosPago+=a;left-=a;interest+=a;a=Math.min(x.principal-x.principalPago,left);x.principalPago+=a;left-=a;principal+=a;}
+   next.modoJuros=false;paid=amount;
+ }
+ return {next,paid,principal,interest:interest+extra};
 }
-
-// =========================================================
-// CONTROLE DE CAIXA
-// =========================================================
-function carregarCaixa() {
-  const caixaRef = doc(db, "caixa", currentUser);
-  onSnapshot(caixaRef, (docSnap) => {
-    if (docSnap.exists()) {
-      caixaDisponivel = docSnap.data().saldo;
-      const el = document.getElementById('txt-caixa');
-      el.innerText = brl(caixaDisponivel);
-      el.className = caixaDisponivel >= 0 ? 'caixa-value' : 'caixa-value red';
-    } else {
-      caixaDisponivel = null;
-      const el = document.getElementById('txt-caixa');
-      el.innerText = 'Não definido';
-      el.className = 'caixa-value nao-definido';
-    }
-  });
+const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
+const $=id=>document.getElementById(id), brl=n=>money(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), pct=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const show=(id,yes=true)=>{$(id).style.display=yes?'flex':'none';};
+let currentUser=null, DADOS=[], MOV=[], caixaDisponivel=null, unsub=[], generation=0, busy=false, ready=false, states={}, charts={}, dataIssues=[], histId=null;
+const colors={'Pago':'#10b981','Em Dia':'#3b82f6','Em Atraso':'#ef4444','Juros':'#f59e0b'};
+const statusClass={'Pago':'green','Em Dia':'blue','Em Atraso':'red','Juros':'amber'};
+const find=id=>DADOS.find(x=>x.docId===id);
+function report(e){console.error(e);alert(e?.message||'Não foi possível concluir a operação.');}
+function guard(){if(!currentUser||!ready||!auth.currentUser)throw Error('Aguarde a autenticação e a sincronização.');}
+async function action(fn,btn){if(busy)return;busy=true;if(btn)btn.disabled=true;try{guard();await fn();}catch(e){report(e);}finally{busy=false;if(btn)btn.disabled=false;}}
+function sync(){ready=!!currentUser&&['contratos','caixa','movimentos'].every(k=>states[k]&&!states[k].error&&states[k].seen&&!states[k].cache&&!states[k].pending);const error=Object.values(states).some(s=>s.error);$('sync-dot').className='sync-dot '+(error?'offline':ready?'':'pending');$('sync-text').textContent=error?'Falha de sincronização':ready?'Sincronizado em tempo real':'Aguardando conexão com servidor…';}
+function stop(){unsub.forEach(fn=>fn());unsub=[];currentUser=null;ready=false;states={};DADOS=[];MOV=[];caixaDisponivel=null;dataIssues=[];histId=null;Object.values(charts).forEach(c=>c.destroy());charts={};$('app-content').hidden=true;$('auth-screen').hidden=false;['modal-contrato','modal-caixa','modal-pagamento','modal-historico','modal-calculadora','tela-clientes'].forEach(id=>show(id,false));['kpis','lista-dia','lista-atraso','lista-juros','lista-pagos','lista-clientes-container','hist-list'].forEach(id=>$(id).replaceChildren());$('form-contrato').reset();$('auth-password').value='';}
+function listen(key,ref,handler){const gen=generation;unsub.push(onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(gen!==generation)return;try{handler(snap);states[key]={seen:true,cache:snap.metadata.fromCache,pending:snap.metadata.hasPendingWrites};}catch(e){console.error(e);states[key]={error:true};$('data-warning').hidden=false;$('data-warning').textContent='Erro ao interpretar dados. Operações bloqueadas até sincronizar corretamente.';}sync();},err=>{if(gen!==generation)return;console.error(err);states[key]={error:true};sync();$('data-warning').hidden=false;$('data-warning').textContent='Não foi possível carregar '+key+'. Confira a conexão e as regras do Firestore.';}));}
+function startData(){
+ listen('contratos',query(collection(db,'contratos'),where('usuarioId','==',currentUser)),snap=>{DADOS=[];dataIssues=[];snap.forEach(d=>{try{DADOS.push(normalize(d.data(),d.id));}catch(e){dataIssues.push(d.id);console.error(e);}});render();});
+ listen('caixa',doc(db,'caixa',currentUser),snap=>{caixaDisponivel=snap.exists()?readCash(snap):null;const el=$('txt-caixa');el.textContent=caixaDisponivel===null?'Não definido':brl(caixaDisponivel);el.className='caixa-value '+(caixaDisponivel===null?'nao-definido':caixaDisponivel<0?'red':'');});
+ listen('movimentos',query(collection(db,'movimentos'),where('usuarioId','==',currentUser)),snap=>{MOV=snap.docs.map(d=>({...d.data(),id:d.id}));render();});
 }
+function readCash(snap){if(!snap.exists())return null;const d=snap.data(),n=d.saldoCentavos??cents(d.saldo);if(!Number.isSafeInteger(n))throw Error('Saldo do caixa inválido.');return n;}
+function setCash(tx,ref,n){if(!Number.isSafeInteger(n))throw Error('Saldo fora do limite.');tx.set(ref,{saldo:money(n),saldoCentavos:n,atualizadoEm:serverTimestamp()},{merge:true});}
+function move(tx,ref,data,owner){tx.set(ref,{usuarioId:owner,criadoEm:serverTimestamp(),...data});}
+function assertRevision(c,expected){if((c.revisao||0)!==expected)throw Error('O contrato mudou em outra sessão. Feche a janela e tente novamente.');}
+function ownerContract(snap,id,owner){if(!snap.exists()||snap.data().usuarioId!==owner)throw Error('Contrato não encontrado.');return normalize(snap.data(),id);}
+async function transact(id,expected,handler){guard();const owner=currentUser,cf=doc(db,'caixa',owner),ref=id?doc(db,'contratos',id):doc(collection(db,'contratos')),mr=doc(collection(db,'movimentos'));
+ return runTransaction(db,async tx=>{const cs=await tx.get(cf),old=id?ownerContract(await tx.get(ref),id,owner):null;if(old)assertRevision(old,expected);const cash=readCash(cs);return handler({tx,owner,cf,ref,mr,old,cash});});}
+function setContract(tx,ref,c){c.revisao=(c.revisao||0)+1;tx.set(ref,{...serialize(c),atualizadoEm:serverTimestamp()},{merge:true});}
+// Autenticação: o vínculo UID -> usuário legado é criado apenas pelo administrador.
+$('auth-form').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('auth-message').textContent='Entrando…';try{await setPersistence(auth,browserSessionPersistence);await signInWithEmailAndPassword(auth,$('auth-email').value.trim(),$('auth-password').value);$('auth-password').value='';}catch(e){console.error(e.code);$('auth-message').textContent='Não foi possível entrar. Confira e-mail, senha e configuração do acesso.';}finally{btn.disabled=false;}});
+$('auth-reset').onclick=async()=>{const email=$('auth-email').value.trim();if(!email||!$('auth-email').checkValidity()){alert('Informe seu e-mail válido.');return;}try{await sendPasswordResetEmail(auth,email);$('auth-message').textContent='Se a conta existir, siga as instruções enviadas ao e-mail.';}catch(e){$('auth-message').textContent='Não foi possível solicitar a redefinição.';}};
+$('auth-signout').onclick=()=>signOut(auth).catch(report);
+window.sair=async()=>{try{await signOut(auth);sessionStorage.removeItem('nosredna_user');sessionStorage.removeItem('nosredna_auth');location.href='acesso.html';}catch(e){report(e);}};
+onAuthStateChanged(auth,async user=>{const gen=++generation;stop();$('auth-form').hidden=!!user;$('auth-signout').hidden=!user;if(!user){$('auth-message').textContent='Entre com a conta Firebase autorizada.';return;}$('auth-message').textContent='Verificando autorização Premium…';try{const ref=doc(db,'usuariosAutorizados',user.uid),snap=await getDocFromServer(ref);if(gen!==generation)return;const v=snap.data();if(!snap.exists()||v.premium!==true||typeof v.usuarioId!=='string'||!v.usuarioId.trim()||v.usuarioId.includes('/'))throw Error('Conta sem vínculo Premium. Solicite a liberação ao administrador.');currentUser=v.usuarioId;$('welcome-msg').textContent='Bem-vindo, '+(v.nome||user.displayName||currentUser);$('auth-screen').hidden=true;$('app-content').hidden=false;startData();unsub.push(onSnapshot(ref,{includeMetadataChanges:true},s=>{if(gen!==generation)return;const a=s.data();if(!s.metadata.fromCache&&(!a||a.premium!==true||a.usuarioId!==currentUser)){++generation;stop();$('auth-form').hidden=true;$('auth-signout').hidden=false;$('auth-message').textContent='Autorização revogada. Contate o administrador.';}},()=>{if(gen!==generation)return;++generation;stop();$('auth-form').hidden=true;$('auth-signout').hidden=false;$('auth-message').textContent='Não foi possível verificar a autorização.';}));}catch(e){if(gen!==generation)return;$('auth-message').textContent=e.message||'Falha na autorização.';}});
+// Caixa
+let cashAtOpen=null;
+window.abrirModalCaixa=()=>{cashAtOpen=caixaDisponivel;show('modal-caixa');$('input-caixa').value=caixaDisponivel===null?'':money(caixaDisponivel);};window.fecharModalCaixa=()=>show('modal-caixa',false);
+window.salvarCaixa=e=>{e.preventDefault();action(async()=>{const v=$('input-caixa').value,n=cents(v);if(v.trim()===''||!Number.isSafeInteger(n)||Math.abs(n)>1e12)throw Error('Informe um saldo válido.');await transact(null,0,({tx,owner,cf,mr,cash})=>{if(cash!==cashAtOpen)throw Error('O caixa mudou desde que a janela foi aberta. Feche e tente novamente.');setCash(tx,cf,n);move(tx,mr,{tipo:'ajuste_caixa',contratoId:null,data:today(),valorCentavos:n-(cash??0),caixaDeltaCentavos:n-(cash??0),saldoAnteriorCentavos:cash,saldoNovoCentavos:n},owner);});fecharModalCaixa();},e.submitter);};
+// Contratos e identificação estável de clientes
+function clients(){const map=new Map();for(const raw of DADOS){const c=derive(raw);if(!map.has(c.clienteId))map.set(c.clienteId,{id:c.clienteId,nome:c.nome,whatsapp:c.whatsapp,contratos:[],saldo:0,atraso:0,lucro:0});const cl=map.get(c.clienteId);cl.contratos.push(c);cl.saldo+=c.saldo;cl.atraso+=c.atrasoCentavos;cl.lucro+=c.lucro;if(c.whatsapp&&!cl.whatsapp)cl.whatsapp=c.whatsapp;}return [...map.values()];}
+function fillClients(){const sel=$('ct-cliente');sel.replaceChildren(new Option('Novo cliente',''));clients().sort((a,b)=>a.nome.localeCompare(b.nome)).forEach(c=>sel.add(new Option(c.nome+(c.whatsapp?' · '+c.whatsapp:''),c.id)));}
+window.selecionarCliente=()=>{const c=clients().find(x=>x.id===$('ct-cliente').value);if(c){$('ct-nome').value=c.nome;$('ct-whatsapp').value=c.whatsapp;}};
+function lockTerms(lock){['ct-valor','ct-taxa','ct-prazo','ct-inicio','ct-venc'].forEach(id=>$(id).disabled=lock);}
+window.abrirModalContrato=()=>{$('form-contrato').reset();$('ct-doc-id').value='';$('ct-revisao').value='0';$('ct-cliente-group').hidden=false;fillClients();lockTerms(false);$('ct-inicio').value=today();$('ct-venc').value=addMonths(today(),1);$('titulo-modal').textContent='Lançar Novo Contrato';$('ct-notice').textContent='Novos contratos: juros simples mensais sobre o capital inicial × número de parcelas. O primeiro vencimento gera as demais datas mensais.';show('modal-contrato');};
+window.fecharModalContrato=()=>show('modal-contrato',false);
+const hasPayments=c=>totals(c).pago>0||!!c.ultimoPagamentoId;
+window.editarContrato=id=>{const c=find(id);if(!c)return;$('form-contrato').reset();$('ct-doc-id').value=id;$('ct-revisao').value=c.revisao||0;$('ct-cliente-group').hidden=true;$('ct-nome').value=c.nome;$('ct-whatsapp').value=c.whatsapp;$('ct-valor').value=c.valor;$('ct-taxa').value=c.taxa;$('ct-prazo').value=c.prazo;$('ct-inicio').value=iso(c.inicio);$('ct-venc').value=c.primeiroVenc;lockTerms(hasPayments(c));$('titulo-modal').textContent='Editar Contrato';$('ct-notice').textContent=hasPayments(c)?'Contrato com recebimentos: somente nome e telefone podem ser editados. Estorne os pagamentos recentes para corrigir condições financeiras.':c.modelo==='legado'?'Contrato legado: os valores originais são preservados se as condições não forem alteradas. Alterar condições mantém a cobrança única, sem inventar parcelas.':'Alterar condições recalcula o cronograma e ajusta o caixa quando definido.';show('modal-contrato');};
+function readTerms(){const p=cents($('ct-valor').value),taxa=Number($('ct-taxa').value),prazo=Number($('ct-prazo').value),inicio=iso($('ct-inicio').value),first=iso($('ct-venc').value);if(!int(p)||p<1||p>1e10||!Number.isFinite(taxa)||taxa<0||taxa>1000||!Number.isInteger(prazo)||prazo<1||prazo>120||!inicio||!first||first<inicio)throw Error('Confira capital, taxa, prazo e datas. O vencimento não pode anteceder o início.');return {p,taxa,prazo,inicio,first};}
+window.salvarContrato=e=>{e.preventDefault();action(async()=>{const id=$('ct-doc-id').value,rev=Number($('ct-revisao').value),nome=$('ct-nome').value.trim(),whatsapp=$('ct-whatsapp').value.trim();if(!nome||nome.length>150||whatsapp.length>40)throw Error('Confira nome e telefone.');const existing=id?find(id):null,terms=existing&&hasPayments(existing)?null:readTerms();const clientId=$('ct-cliente').value||crypto.randomUUID();if(existing&&!hasPayments(existing)&&existing.modelo==='legado'&&terms&&(terms.p!==totals(existing).p||terms.taxa!==existing.taxa||terms.prazo!==existing.prazo)&&!confirm('Recalcular os valores deste contrato legado usando a taxa aplicada uma única vez, como na versão anterior?'))return;
+ await transact(id,rev,({tx,owner,cf,ref,mr,old,cash})=>{let c,delta=0,changed=false;if(old){c={...old,nome,whatsapp};if(!hasPayments(old)&&terms){const {p,taxa,prazo,inicio,first}=terms,t=totals(old);changed=p!==t.p||taxa!==old.taxa||prazo!==old.prazo||inicio!==iso(old.inicio)||first!==old.primeiroVenc;if(changed){const financial=p!==t.p||taxa!==old.taxa||prazo!==old.prazo;const j=financial?Math.round(p*taxa/100*(old.modelo==='legado'?1:prazo)):t.j;const q=old.modelo==='legado'?1:prazo;if(p+j<q)throw Error('Valor insuficiente para a quantidade de parcelas.');c={...c,valor:money(p),taxa,prazo,inicio:pt(inicio),primeiroVenc:first,parcelas:makeSchedule(p,j,q,first)};delta=cash===null?0:t.p-p;if(delta!==0)c.caixaCapitalCentavos=(c.caixaCapitalCentavos??0)-delta;}}}else{const {p,taxa,prazo,inicio,first}=terms,j=Math.round(p*taxa/100*prazo);if(p+j<prazo)throw Error('Valor insuficiente para a quantidade de parcelas.');c={schemaVersion:2,usuarioId:owner,clienteId:clientId,nome,whatsapp,valor:money(p),taxa,prazo,inicio:pt(inicio),primeiroVenc:first,modelo:'parcelado',parcelas:makeSchedule(p,j,prazo,first),jurosExtrasCentavos:0,mesesJuros:0,modoJuros:false,historicoAnteriorCentavos:0,legadoRevisar:false,caixaCapitalCentavos:cash===null?null:p,ultimoPagamentoId:null,revisao:0};delta=cash===null?0:-p;}
+ if(cash!==null&&delta<0&&cash+delta<0)throw Error('Caixa insuficiente para esta operação. Ajuste o saldo real antes de continuar.');setContract(tx,ref,c);if(cash!==null&&delta!==0)setCash(tx,cf,cash+delta);if(!old||changed)move(tx,mr,{tipo:old?'edicao_contrato':'novo_contrato',contratoId:ref.id,data:today(),valorCentavos:totals(c).p,caixaDeltaCentavos:delta},owner);});fecharModalContrato();},e.submitter);};
+window.excluirContrato=id=>{const c=find(id);if(!c)return;if(hasPayments(c)){alert('Para preservar o histórico, contratos com recebimentos não podem ser apagados. Estorne os recebimentos recentes primeiro; registros antigos devem ser conciliados.');return;}if(!confirm('Excluir este contrato sem recebimentos? '+(c.caixaCapitalCentavos===null?'A dedução antiga de caixa não é comprovável; nenhum valor será devolvido automaticamente.':'Somente o efeito comprovadamente lançado nesta versão será estornado; valores antigos não são presumidos.')))return;action(()=>transact(id,c.revisao||0,({tx,owner,cf,ref,mr,old,cash})=>{if(hasPayments(old))throw Error('O contrato possui recebimentos.');const delta=cash===null?0:old.caixaCapitalCentavos??0;tx.delete(ref);if(delta)setCash(tx,cf,cash+delta);move(tx,mr,{tipo:'exclusao_contrato',contratoId:ref.id,data:today(),valorCentavos:totals(old).p,caixaDeltaCentavos:delta},owner);}));};
+// Recebimentos, renovação e estorno auditável
+window.abrirPagamento=(id,kind='normal')=>{const raw=find(id);if(!raw)return;const c=derive(raw);if(!c.saldo){alert('Contrato já quitado. Consulte o histórico para estornar.');return;}$('pg-id').value=id;$('pg-revisao').value=c.revisao||0;$('pg-tipo').value=kind;$('pg-data').max=today();$('pg-data').value=today();$('pg-resumo').textContent=c.nome+' · Principal aberto '+brl(c.principalAberto)+' · Saldo '+brl(c.saldo);atualizarPagamento();show('modal-pagamento');};
+window.fecharPagamento=()=>show('modal-pagamento',false);
+window.atualizarPagamento=()=>{const raw=find($('pg-id').value);if(!raw)return;const c=derive(raw),kind=$('pg-tipo').value,el=$('pg-valor');const next=c.parcelas.find(x=>openAmount(x)>0);el.readOnly=kind!=='normal';el.value=money(kind==='juros'?Math.round(c.principalAberto*c.taxa/100):kind==='quitacao'?c.saldo:next?openAmount(next):0);$('pg-info').textContent=kind==='juros'?'Paga os juros mensais sobre o principal aberto; não amortiza capital. Os vencimentos em aberto avançam um mês. O excedente sobre juros contratados é registrado como juros adicionais.':kind==='quitacao'?'Liquida todo o saldo contratado ainda em aberto.':'Distribui o pagamento pelas parcelas mais antigas, primeiro juros e depois principal.';};
+window.registrarJuros=id=>abrirPagamento(id,'juros');
+window.alterarStatus=(id,status)=>{if(status==='Pago')abrirPagamento(id,'quitacao');else if(status==='Juros')abrirPagamento(id,'juros');else alert('Em dia e em atraso são calculados pelas datas e pelos pagamentos. Edite o vencimento quando permitido ou registre um recebimento.');};
+window.salvarPagamento=e=>{e.preventDefault();action(async()=>{const id=$('pg-id').value,rev=Number($('pg-revisao').value),kind=$('pg-tipo').value,amount=cents($('pg-valor').value),data=iso($('pg-data').value);if(!data||data>today()||!['normal','juros','quitacao'].includes(kind))throw Error('Confira tipo e data real do recebimento.');await transact(id,rev,({tx,owner,cf,ref,mr,old,cash})=>{if(iso(old.inicio)&&data<iso(old.inicio))throw Error('O recebimento não pode anteceder o contrato.');const r=applyPayment(old,kind,amount);const previous={parcelas:old.parcelas,jurosExtrasCentavos:old.jurosExtrasCentavos||0,mesesJuros:old.mesesJuros||0,modoJuros:!!old.modoJuros,ultimoPagamentoId:old.ultimoPagamentoId||null};const delta=cash===null?0:r.paid;r.next.ultimoPagamentoId=mr.id;setContract(tx,ref,r.next);if(delta)setCash(tx,cf,cash+delta);move(tx,mr,{tipo:kind==='juros'?'recebimento_juros':kind==='quitacao'?'quitacao':'recebimento',contratoId:id,data,valorCentavos:r.paid,principalCentavos:r.principal,jurosCentavos:r.interest,caixaDeltaCentavos:delta,anterior:previous},owner);});fecharPagamento();},e.submitter);};
+const payTypes=['recebimento','recebimento_juros','quitacao'];
+window.estornarPagamento=(id,mid)=>{const c=find(id);if(!c||c.ultimoPagamentoId!==mid)return;if(!confirm('Estornar o último recebimento? O histórico será preservado e o saldo e vencimentos anteriores serão restaurados.'))return;action(()=>transact(id,c.revisao||0,async({tx,owner,cf,ref,mr,old,cash})=>{if(old.ultimoPagamentoId!==mid)throw Error('Somente o último recebimento pode ser estornado.');const p=await tx.get(doc(db,'movimentos',mid));const m=p.data();if(!m||m.usuarioId!==owner||m.contratoId!==id||!payTypes.includes(m.tipo)||!m.anterior)throw Error('Movimento não encontrado.');const delta=-(m.caixaDeltaCentavos||0);if(delta&&cash===null)throw Error('Defina o caixa antes de estornar.');const next={...old,...m.anterior};setContract(tx,ref,next);if(delta)setCash(tx,cf,cash+delta);move(tx,mr,{tipo:'estorno',contratoId:id,data:today(),dataOriginal:m.data,movimentoOriginal:mid,valorCentavos:-m.valorCentavos,principalCentavos:-(m.principalCentavos||0),jurosCentavos:-(m.jurosCentavos||0),caixaDeltaCentavos:delta},owner);}));};
+const moveLabel={novo_contrato:'Novo contrato',edicao_contrato:'Edição de contrato',exclusao_contrato:'Exclusão de contrato',ajuste_caixa:'Ajuste de caixa',recebimento:'Pagamento',recebimento_juros:'Juros e renovação',quitacao:'Quitação',estorno:'Estorno'};
+function renderHistory(){if(histId===null)return;const c=histId==='caixa'?null:find(histId);$('hist-titulo').textContent=c?'Histórico · '+c.nome:'Histórico do caixa';$('hist-notice').textContent=c?(c.modelo==='legado'?'Recebimento anterior à atualização, sem data comprovada: '+brl(c.historicoAnteriorCentavos||0)+'. ':'')+(c.legadoRevisar?'Confira no cadastro original os valores e datas antes de utilizar o saldo. ':'')+'Principal em aberto: '+brl(totals(c).principalAberto)+' · Juros recebidos: '+brl(totals(c).lucro):'Movimentos registrados a partir da nova versão. Ajustes manuais representam o saldo informado.';const list=MOV.filter(m=>histId==='caixa'?m.caixaDeltaCentavos!==0||m.tipo==='ajuste_caixa':m.contratoId===histId).sort((a,b)=>String(b.data).localeCompare(String(a.data))||(b.criadoEm?.seconds||0)-(a.criadoEm?.seconds||0));$('hist-list').innerHTML=(c?'<div class="notice">Cronograma: '+c.parcelas.map(x=>`${esc(pt(x.venc))}: ${brl(openAmount(x))} em aberto`).join(' · ')+'</div>':'')+(list.length?list.map(m=>`<div class="history-entry"><strong>${esc(moveLabel[m.tipo]||m.tipo)} · ${esc(pt(m.data))}</strong><div>${brl(histId==='caixa'?m.caixaDeltaCentavos||0:m.valorCentavos||0)}${payTypes.includes(m.tipo)?' · Principal '+brl(m.principalCentavos||0)+' · Juros '+brl(m.jurosCentavos||0):''}</div>${c&&c.ultimoPagamentoId===m.id?`<button type="button" class="btn-icon" data-action="estorno" data-id="${esc(c.docId)}" data-mov="${esc(m.id)}">Estornar último pagamento</button>`:''}</div>`).join(''):'<p class="notice">Nenhum movimento registrado.</p>');}
+window.abrirHistorico=id=>{histId=id;renderHistory();show('modal-historico');};window.abrirHistoricoCaixa=()=>{fecharModalCaixa();abrirHistorico('caixa');};window.fecharHistorico=()=>{histId=null;show('modal-historico',false);};
+// Simulador: mesma fórmula dos novos contratos, acréscimos e descontos explícitos.
+let simulation=null;
+window.abrirCalculadora=()=>{show('modal-calculadora');calcularSimulacao();};window.fecharCalculadora=()=>show('modal-calculadora',false);
+window.calcularSimulacao=()=>{const nome=$('calc-nome').value.trim()||'---',p=cents($('calc-valor').value||0),taxa=Number($('calc-taxa').value||0),q=Number($('calc-parcelas').value||1),v=iso($('calc-venc').value),quit=iso($('calc-quit').value),m=cents($('calc-multa').value||0),desc=cents($('calc-desconto').value||0);const valid=int(p)&&p>0&&p<=1e10&&Number.isFinite(taxa)&&taxa>=0&&taxa<=1000&&Number.isInteger(q)&&q>=1&&q<=120&&int(m)&&int(desc)&&[...$('modal-calculadora').querySelectorAll('input')].every(el=>el.checkValidity());const j=valid?Math.round(p*taxa/100*q):0,base=valid?p+j:0,days=v&&quit?Math.max(0,dayDiff(quit,v)):0,fee=days*m,total=base+fee-desc;simulation=valid&&int(total)&&int(fee)&&int(base)&&base>=q&&total>=q?{nome,p,taxa,q,v,quit,days,fee,desc,total,j}:null;$('calc-out-cliente').textContent=nome;$('calc-out-valor').textContent=brl(valid?p:0);$('calc-out-juros').textContent=valid?taxa+'% a.m.':'—';$('calc-out-parcelas').textContent=valid?q+'x':'—';const first=simulation?splitCents(p,q,0)+splitCents(j,q,0):0,last=simulation?splitCents(p,q,q-1)+splitCents(j,q,q-1):0;const adjusted=fee||desc;const f=adjusted&&simulation?splitCents(total,q,0):first,l=adjusted&&simulation?splitCents(total,q,q-1):last;$('calc-out-parcela').textContent=simulation?(f===l?brl(f):brl(l)+' a '+brl(f)):'—';$('calc-out-total').textContent=simulation?brl(total):'—';$('calc-row-atraso').style.display=days>0&&simulation?'flex':'none';$('calc-row-desconto').style.display=desc>0&&simulation?'flex':'none';$('calc-out-atraso').textContent='+ '+brl(fee)+' ('+days+' dias)';$('calc-out-desconto').textContent='- '+brl(desc);$('calc-label-total').textContent=days?'Total negociado':'Total a Pagar';$('calc-data-hoje').textContent=pt(today());$('calc-notice').textContent=simulation?'Juros totais: '+brl(j)+'. '+(adjusted?'Ajustes redistribuídos na simulação. Não alteram contratos existentes.':'Diferenças de centavos são distribuídas nas primeiras parcelas.'):'Informe valores válidos; descontos não podem exceder o total.';};
+window.copiarSimulacao=async()=>{calcularSimulacao();if(!simulation){alert('Preencha uma simulação válida.');return;}const s=simulation;try{await navigator.clipboard.writeText(`*NOSREDNA - PROPOSTA FINANCEIRA*\n\nOlá, ${s.nome}!\nValor solicitado: ${brl(s.p)}\nTaxa mensal: ${s.taxa}% (juros simples sobre capital inicial)\nJuros totais: ${brl(s.j)}\nParcelas: ${s.q}x de ${$('calc-out-parcela').textContent}\n${s.v?'Primeiro vencimento: '+pt(s.v)+'\n':''}${s.fee?'Acréscimo: '+brl(s.fee)+'\n':''}${s.desc?'Desconto: '+brl(s.desc)+'\n':''}Total: *${brl(s.total)}*\nSimulação sujeita a aprovação.`);alert('Proposta copiada!');}catch(e){report(e);}};
+// WhatsApp: valor efetivamente vencido, nunca cobrança automática.
+window.enviarCobrancaWhatsApp=id=>{const r=find(id);if(!r)return;const c=derive(r);let n=c.whatsapp.replace(/\D/g,'');if(n.length===10||n.length===11)n='55'+n;if(!/^55\d{10,11}$/.test(n)){alert('Cadastre um telefone brasileiro válido com DDD.');return;}if(!c.atrasoCentavos){alert('Não há parcelas vencidas.');return;}const hora=new Date().getHours(),saudacao=hora<12?'Bom dia':hora<18?'Boa tarde':'Boa noite';const text=`${saudacao}, ${c.nome}! Tudo bem?\n\nEstou passando para conversar sobre o seu contrato. Vencimento em aberto: ${c.venc}. Valor vencido: ${brl(c.atrasoCentavos)}.\n\nPodemos conversar sobre a melhor forma de regularizar? Fico à disposição.`;window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');};
+// Dashboard: status e atrasos calculados a partir das parcelas em aberto.
+function chart(key,id,config){if(charts[key]){charts[key].destroy();delete charts[key];}if(!window.Chart)return;try{charts[key]=new Chart($(id),config);}catch(e){console.error(e);}}
+const chartOptions={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:'#94a3b8'},grid:{color:'rgba(255,255,255,.05)'}},x:{ticks:{color:'#94a3b8'},grid:{display:false}}}};
+const button=(label,act,id,cls='btn-icon')=>`<button type="button" class="${cls}" data-action="${act}" data-id="${esc(id)}">${label}</button>`;
+function render(){if(!currentUser)return;const ds=DADOS.map(d=>derive(d)),t={p:sum(ds,d=>d.p),total:sum(ds,d=>d.total),paid:sum(ds,d=>d.pago),saldo:sum(ds,d=>d.saldo),profit:sum(ds,d=>d.lucro),interest:sum(ds,d=>d.jurosAberto),overdue:sum(ds,d=>d.atrasoCentavos)},progress=t.total?t.paid/t.total*100:0;
+ const groups=Object.keys(colors).map(status=>({status,items:ds.filter(d=>d.status===status)}));const group=s=>groups.find(g=>g.status===s).items;const kpi=(label,value,sub,cls='')=>`<div class="kpi"><span class="kpi-label">${label}</span><strong class="kpi-value ${cls}">${value}</strong><span class="kpi-sub">${sub}</span></div>`;
+ $('header-total-debt').textContent=brl(t.saldo);$('kpis').innerHTML=[kpi('Contratos',ds.length,`${group('Pago').length} pagos · ${group('Em Dia').length} em dia`),kpi('Emprestado',brl(t.p),'Capital original','blue'),kpi('Juros recebidos',brl(t.profit),brl(t.interest)+' a receber (juros brutos)','green'),kpi('Em atraso',brl(t.overdue),group('Em Atraso').length+' contratos · parcelas vencidas',t.overdue?'red':'muted-risk'),kpi('Juros',group('Juros').length+' ct','Saldo '+brl(sum(group('Juros'),d=>d.saldo)),'amber'),kpi('Recebido',brl(t.paid),pct(progress),'green')].join('');$('badge-progresso').textContent=pct(progress)+' recebido';$('bar-fill').style.width=Math.max(0,Math.min(100,progress))+'%';$('txt-recebido').textContent=brl(t.paid);$('txt-areceber').textContent=brl(t.saldo);
+ const review=ds.filter(d=>d.legadoRevisar).length;$('data-warning').hidden=!review&&!dataIssues.length;$('data-warning').textContent=(review?`${review} contrato(s) legado(s) requerem conferência dos valores e vencimentos. Dados originais preservados. `:'')+(dataIssues.length?`${dataIssues.length} registro(s) inválido(s) omitido(s) dos indicadores: ${dataIssues.join(', ')}. Confira no Firebase.`:'');
+ chart('status','grafico-v1',{type:'doughnut',data:{labels:groups.map(g=>g.status),datasets:[{data:groups.map(g=>g.items.length),backgroundColor:groups.map(g=>colors[g.status]),borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false}}}});$('legenda-v1').innerHTML=groups.map(g=>`<li><span class="leg-name" style="color:${colors[g.status]}">${g.status}</span><span>${g.items.length} ct</span><span>${brl(sum(g.items,d=>d.p))}</span></li>`).join('');
+ for(const [s,key] of [['Juros','juros'],['Em Atraso','atraso'],['Em Dia','dia'],['Pago','pagos']]){const rows=group(s).sort((a,b)=>s==='Em Atraso'?b.atrasoCentavos-a.atrasoCentavos:String(a.vencISO).localeCompare(String(b.vencISO)));$('badge-'+key).textContent=brl(sum(rows,d=>s==='Pago'?d.pago:s==='Em Atraso'?d.atrasoCentavos:d.saldo));$('lista-'+key).innerHTML=rows.length?rows.map(d=>`<li class="item"><div class="item-main"><p class="item-name" title="${esc(d.nome)}">${esc(d.nome)}</p><p class="item-meta">Venc: ${esc(d.venc)} · Principal: ${brl(d.principalAberto)}${d.mesesJuros?' · '+esc(d.mesesJuros)+'x juros':''}${d.legadoRevisar?' · ⚠ Conferir legado':''}</p>${s==='Em Atraso'?`<p class="item-meta">Vencido: ${brl(d.atrasoCentavos)} · ${d.diasAtraso} dias</p>`:''}</div><div class="item-right"><p class="item-value ${statusClass[s]}">${brl(s==='Pago'?d.pago:d.saldo)}</p><div class="item-actions">${s==='Em Atraso'?button('WhatsApp','wa',d.docId,'btn-wa-cobranca'):''}${s!=='Pago'?button('Receber','pay',d.docId)+button('+ Juros','interest',d.docId,'btn-juros')+button('Quitar','settle',d.docId):''}${button('Histórico','history',d.docId)}${button('✏️ Editar','edit',d.docId)}${button('🗑️ Excluir','delete',d.docId)}</div></div></li>`).join(''):'<li class="notice">Nenhum contrato nesta categoria.</li>';}
+ const buckets=[0,0,0,0];for(const d of ds)for(const x of d.parcelas){const days=dayDiff(today(),x.venc);if(days>0&&openAmount(x)>0)buckets[days<=30?0:days<=60?1:days<=90?2:3]+=openAmount(x);}const age=$('container-grafico-aging');if(!buckets.some(Boolean)){if(charts.aging){charts.aging.destroy();delete charts.aging;}age.innerHTML='<div class="empty-chart-state"><span>🎉</span>Nenhuma parcela vencida.</div>';}else{if(!$('grafico-aging'))age.innerHTML='<canvas id="grafico-aging"></canvas>';chart('aging','grafico-aging',{type:'bar',data:{labels:['1-30 dias','31-60 dias','61-90 dias','+90 dias'],datasets:[{data:buckets.map(money),backgroundColor:['#fbbf24','#f97316','#ef4444','#b91c1c'],borderRadius:6}]},options:chartOptions});}
+ chart('composition','grafico-composicao',{type:'doughnut',data:{labels:['Capital','Juros contratados + adicionais'],datasets:[{data:[money(t.p),money(t.total-t.p)],backgroundColor:['#3b82f6','#10b981'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{position:'bottom',labels:{color:'#94a3b8'}}}}});
+ const monthly={};for(const m of MOV){if(!payTypes.includes(m.tipo)&&m.tipo!=='estorno')continue;const date=iso(m.tipo==='estorno'?m.dataOriginal:m.data);if(!date)continue;const key=date.slice(0,7);monthly[key]=(monthly[key]||0)+(m.valorCentavos||0);}const months=Object.keys(monthly).sort();chart('evolution','grafico-evolucao',{type:'line',data:{labels:months.map(m=>m.slice(5)+'/'+m.slice(0,4)),datasets:[{label:'Recebimentos líquidos',data:months.map(m=>money(monthly[m])),borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.1)',fill:true,tension:.3}]},options:chartOptions});
+ if($('tela-clientes').style.display==='flex')renderizarTelaClientes();renderHistory();}
+window.abrirTelaClientes=()=>{show('tela-clientes');renderizarTelaClientes();};window.fecharTelaClientes=()=>show('tela-clientes',false);
+window.renderizarTelaClientes=()=>{let a=clients(),f=$('filtro-clientes').value;switch(f){case 'atraso':a=a.filter(c=>c.atraso>0).sort((a,b)=>b.atraso-a.atraso);break;case 'saldo':a.sort((a,b)=>b.saldo-a.saldo);break;case 'juros':a=a.filter(c=>c.contratos.some(d=>d.status==='Juros')).sort((a,b)=>b.contratos.filter(d=>d.status==='Juros').length-a.contratos.filter(d=>d.status==='Juros').length);break;case 'contratos':a.sort((a,b)=>b.contratos.length-a.contratos.length);break;case 'lucro':a.sort((a,b)=>b.lucro-a.lucro);break;default:a.sort((a,b)=>a.nome.localeCompare(b.nome));} $('lista-clientes-container').innerHTML=a.length?a.map(c=>`<div class="cliente-card"><div class="cliente-card-header"><div><h3 class="cliente-nome">${esc(c.nome)}</h3><p class="cliente-zap">${esc(c.whatsapp||'Não informado')}</p></div><span class="badge badge-blue">${c.contratos.length} contrato(s)</span></div><div class="cliente-resumo"><div class="resumo-box"><span>Débito total</span><strong style="color:var(--red)">${brl(c.saldo)}</strong></div><div class="resumo-box"><span>Juros recebidos</span><strong style="color:var(--green)">${brl(c.lucro)}</strong></div></div><div class="cliente-status-badges">${Object.keys(colors).map(s=>{const n=c.contratos.filter(d=>d.status===s).length;return n?`<span style="color:${colors[s]}">${n} ${s}</span>`:'';}).join('')}</div><div class="cliente-contratos-lista">${c.contratos.map(d=>`<div class="history-entry"><div class="cliente-contrato-item"><span>${esc(d.venc)} · ${brl(d.p)}</span><strong style="color:${colors[d.status]}">${d.status}</strong></div><div class="client-actions">${button('Histórico','history',d.docId)}${d.saldo?button('Receber','pay',d.docId):''}${button('Editar','edit',d.docId)}</div></div>`).join('')}</div></div>`).join(''):'<div class="notice">Nenhum cliente encontrado com este filtro.</div>';};
+// Eventos dinâmicos sem interpolação de JavaScript com conteúdo do banco.
+const handlers={wa:enviarCobrancaWhatsApp,pay:abrirPagamento,interest:registrarJuros,settle:id=>abrirPagamento(id,'quitacao'),history:abrirHistorico,edit:editarContrato,delete:excluirContrato,estorno:estornarPagamento};
+$('app-content').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b&&Object.hasOwn(handlers,b.dataset.action))handlers[b.dataset.action](b.dataset.id,b.dataset.mov);});
+// Recalcular vencimentos ao virar o dia, inclusive sem alterações no Firestore.
+let renderedDay=today();setInterval(()=>{const d=today();if(d!==renderedDay){renderedDay=d;render();}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUser)render();});
 
-window.abrirModalCaixa = function() {
-  document.getElementById('modal-caixa').style.display = 'flex';
-  document.getElementById('input-caixa').value = caixaDisponivel !== null ? caixaDisponivel : '';
-}
-window.fecharModalCaixa = function() {
-  document.getElementById('modal-caixa').style.display = 'none';
-}
-window.salvarCaixa = async function(e) {
-  e.preventDefault();
-  const valor = parseFloat(document.getElementById('input-caixa').value);
-  if (isNaN(valor)) { alert("Por favor, insira um valor numérico."); return; }
-  
-  try {
-    await setDoc(doc(db, "caixa", currentUser), { saldo: valor });
-    fecharModalCaixa();
-  } catch (error) {
-    console.error("Erro ao salvar caixa:", error);
-    alert("Erro ao salvar o caixa.");
-  }
-}
-
-// =========================================================
-// FUNÇÕES GLOBAIS
-// =========================================================
-window.abrirModalContrato = function() { 
-  document.getElementById('form-contrato').reset(); 
-  document.getElementById('ct-doc-id').value = ''; 
-  document.getElementById('titulo-modal').innerText = 'Lançar Novo Contrato'; 
-  document.getElementById('modal-contrato').style.display = 'flex'; 
-}
-window.fecharModalContrato = function() { document.getElementById('modal-contrato').style.display = 'none'; }
-
-window.abrirCalculadora = function() { 
-  document.getElementById('modal-calculadora').style.display = 'flex'; 
-  calcularSimulacao(); 
-}
-window.fecharCalculadora = function() { document.getElementById('modal-calculadora').style.display = 'none'; }
-
-window.salvarContrato = async function(e) {
-  e.preventDefault();
-  
-  const btnSubmit = document.getElementById('btn-salvar-contrato');
-  const textoOriginal = btnSubmit.innerText;
-  btnSubmit.innerText = 'Salvando...';
-  btnSubmit.disabled = true;
-
-  const docId = document.getElementById('ct-doc-id').value;
-  const nome = document.getElementById('ct-nome').value.trim();
-  const whatsapp = document.getElementById('ct-whatsapp').value.trim();
-  const valor = parseFloat(document.getElementById('ct-valor').value);
-  const taxa = parseFloat(document.getElementById('ct-taxa').value);
-  const prazo = parseInt(document.getElementById('ct-prazo').value);
-  const vencRaw = document.getElementById('ct-venc').value;
-  const inicioRaw = document.getElementById('ct-inicio').value;
-  
-  if (isNaN(valor) || isNaN(taxa) || isNaN(prazo)) {
-    alert("Erro: Verifique se os campos de Valor, Juros e Parcelas estão preenchidos com números válidos.");
-    btnSubmit.innerText = textoOriginal;
-    btnSubmit.disabled = false;
-    return;
-  }
-
-  const venc = vencRaw.split('-').reverse().join('/');
-  const inicio = inicioRaw.split('-').reverse().join('/');
-  const juros = valor * (taxa / 100);
-  const total = valor + juros;
-
-  try {
-    if (docId) {
-      // EDIÇÃO
-      const docRef = doc(db, "contratos", docId);
-      const itemAtual = DADOS.find(d => d.docId === docId);
-      let pago = itemAtual ? itemAtual.pago : 0;
-      let saldo = total - pago;
-      if(itemAtual && itemAtual.status === 'Pago') { saldo = 0; pago = total; }
-      
-      await updateDoc(docRef, { nome, whatsapp, valor, taxa, prazo, venc, inicio, juros, total, pago, saldo });
-
-      // Ajuste no caixa se o valor mudou
-      if (caixaDisponivel !== null && itemAtual) {
-        const diff = valor - itemAtual.valor;
-        if (diff !== 0) {
-          const novoSaldoCaixa = caixaDisponivel - diff;
-          await setDoc(doc(db, "caixa", currentUser), { saldo: novoSaldoCaixa }, { merge: true });
-        }
-      }
-
-    } else {
-      // NOVO
-      await addDoc(collection(db, "contratos"), { 
-        usuarioId: currentUser, 
-        nome, whatsapp, valor, taxa, prazo, venc, inicio, juros, total, 
-        pago: 0, saldo: total, status: "Em Dia", mesesJuros: 0 
-      });
-
-      // Dedução no caixa
-      if (caixaDisponivel !== null) {
-        const novoSaldoCaixa = caixaDisponivel - valor;
-        await setDoc(doc(db, "caixa", currentUser), { saldo: novoSaldoCaixa }, { merge: true });
-      }
-    }
-    fecharModalContrato();
-  } catch (error) { 
-    console.error("Erro detalhado do Firebase:", error); 
-    alert("Erro ao salvar no banco.\n\nMotivo: " + error.message); 
-  } finally {
-    btnSubmit.innerText = textoOriginal;
-    btnSubmit.disabled = false;
-  }
-}
-
-window.registrarJuros = async function(docId) {
-  const item = DADOS.find(d => d.docId === docId);
-  if (!item) return;
-  
-  const valorJuros = item.valor * (item.taxa / 100);
-  if(!confirm(`Confirmar recebimento do juros mensal de ${brl(valorJuros)}?\n\nO vencimento passará para o próximo mês e o saldo principal continuará em aberto.`)) return;
-
-  try {
-    const docRef = doc(db, "contratos", docId);
-    
-    const novoVenc = avancarUmMes(item.venc);
-    const novosMesesJuros = (item.mesesJuros || 0) + 1;
-    const novoPago = (item.pago || 0) + valorJuros;
-    const novoSaldo = item.total - novoPago;
-
-    await updateDoc(docRef, { 
-      status: "Juros", 
-      venc: novoVenc,
-      mesesJuros: novosMesesJuros,
-      pago: novoPago,
-      saldo: novoSaldo
-    });
-  } catch (error) { 
-    console.error("Erro ao registrar juros: ", error); 
-    alert("Erro ao registrar juros.");
-  }
-}
-
-window.alterarStatus = async function(docId, novoStatus) {
-  try {
-    const docRef = doc(db, "contratos", docId);
-    const item = DADOS.find(d => d.docId === docId);
-    let pago = item.pago;
-    let saldo = item.total - pago;
-    if(novoStatus === 'Pago') { pago = item.total; saldo = 0; } 
-    else if (item.status === 'Pago' && novoStatus !== 'Pago') { pago = 0; saldo = item.total; }
-    
-    await updateDoc(docRef, { status: novoStatus, pago: pago, saldo: saldo });
-  } catch (error) { 
-    console.error("Erro ao alterar status: ", error); 
-    alert("Erro ao alterar status.");
-  }
-}
-
-window.excluirContrato = async function(docId) {
-  if(!confirm("Tem certeza que deseja apagar este contrato?")) return;
-  const item = DADOS.find(d => d.docId === docId);
-  if (!item) return;
-
-  try { 
-    await deleteDoc(doc(db, "contratos", docId)); 
-
-    // Devolve o dinheiro ao caixa se ele foi excluído
-    if (caixaDisponivel !== null) {
-      const novoSaldoCaixa = caixaDisponivel + item.valor;
-      await setDoc(doc(db, "caixa", currentUser), { saldo: novoSaldoCaixa }, { merge: true });
-    }
-
-  } catch (error) { 
-    console.error("Erro ao excluir: ", error); 
-    alert("Erro ao excluir.");
-  }
-}
-
-window.editarContrato = function(docId) {
-  const item = DADOS.find(d => d.docId === docId); if(!item) return;
-  document.getElementById('ct-doc-id').value = item.docId; 
-  document.getElementById('ct-nome').value = item.nome; 
-  document.getElementById('ct-whatsapp').value = item.whatsapp || '';
-  document.getElementById('ct-valor').value = item.valor; 
-  document.getElementById('ct-taxa').value = item.taxa; 
-  document.getElementById('ct-prazo').value = item.prazo;
-  
-  if(item.venc) { const parts = item.venc.split('/'); if(parts.length === 3) document.getElementById('ct-venc').value = `${parts[2]}-${parts[1]}-${parts[0]}`; }
-  if(item.inicio) { const parts = item.inicio.split('/'); if(parts.length === 3) document.getElementById('ct-inicio').value = `${parts[2]}-${parts[1]}-${parts[0]}`; }
-  else { document.getElementById('ct-inicio').value = ''; }
-
-  document.getElementById('titulo-modal').innerText = 'Editar Contrato'; 
-  document.getElementById('modal-contrato').style.display = 'flex';
-}
-
-window.enviarCobrancaWhatsApp = function(docId) {
-  const item = DADOS.find(d => d.docId === docId);
-  if(!item || !item.whatsapp || item.whatsapp.trim() === '') { alert("Este cliente não tem WhatsApp cadastrado."); return; }
-  let numero = item.whatsapp.replace(/\D/g, '');
-  if(numero.length <= 11 && !numero.startsWith('55')) { numero = '55' + numero; }
-  const valorParcela = item.total / (item.prazo || 1);
-  const parcelaFormatada = brl(valorParcela);
-  const hora = new Date().getHours();
-  let saudacao = "Bom dia"; if (hora >= 12 && hora < 18) saudacao = "Boa tarde"; else if (hora >= 18) saudacao = "Boa noite";
-  const mensagem = `${saudacao}, ${item.nome}! Tudo bem?\n\nEstou passando para conversar sobre o seu contrato de empréstimo (Vencimento: ${item.venc}), pois notamos que o pagamento da parcela no valor de ${parcelaFormatada} está em aberto.\n\nSabemos que imprevistos acontecem e queremos saber se está tudo bem com você e se podemos ajudar a resolver isso da melhor forma possível.\n\nFico à disposição para conversarmos!`;
-  window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, '_blank');
-}
-
-window.calcularSimulacao = function() {
-  const nome = document.getElementById('calc-nome').value || "---"; const valorEmp = parseFloat(document.getElementById('calc-valor').value) || 0; const taxaJuros = parseFloat(document.getElementById('calc-taxa').value) || 0; const parcelas = parseInt(document.getElementById('calc-parcelas').value) || 1; const dataVenc = document.getElementById('calc-venc').value; const dataQuit = document.getElementById('calc-quit').value; const multaDia = parseFloat(document.getElementById('calc-multa').value) || 0; const desconto = parseFloat(document.getElementById('calc-desconto').value) || 0;
-  const valorJuros = valorEmp * (taxaJuros / 100); const totalBase = valorEmp + valorJuros; const valorParcela = totalBase / parcelas; let diasAtraso = 0; let valorMultaTotal = 0;
-  if (dataVenc && dataQuit) { const dVenc = new Date(dataVenc + 'T00:00:00'); const dQuit = new Date(dataQuit + 'T00:00:00'); if (dQuit > dVenc) { const diffTime = Math.abs(dQuit - dVenc); diasAtraso = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); valorMultaTotal = diasAtraso * multaDia; } }
-  const totalFinal = totalBase + valorMultaTotal - desconto;
-  document.getElementById('calc-out-cliente').innerText = nome; document.getElementById('calc-out-valor').innerText = brl(valorEmp); document.getElementById('calc-out-juros').innerText = taxaJuros + "%"; document.getElementById('calc-out-parcelas').innerText = parcelas + "x"; document.getElementById('calc-out-parcela').innerText = brl(valorParcela); document.getElementById('calc-out-total').innerText = brl(totalFinal);
-  const rowAtraso = document.getElementById('calc-row-atraso'); if (diasAtraso > 0) { rowAtraso.style.display = 'flex'; document.getElementById('calc-out-atraso').innerText = `+ ${brl(valorMultaTotal)} (${diasAtraso} dias)`; } else { rowAtraso.style.display = 'none'; }
-  const rowDesconto = document.getElementById('calc-row-desconto'); if (desconto > 0) { rowDesconto.style.display = 'flex'; document.getElementById('calc-out-desconto').innerText = `- ${brl(desconto)}`; } else { rowDesconto.style.display = 'none'; }
-  const labelTotal = document.getElementById('calc-label-total'); if (diasAtraso > 0) { labelTotal.innerText = "Total para Quitação"; labelTotal.style.color = "#fca5a5"; } else { labelTotal.innerText = "Total a Pagar"; labelTotal.style.color = "#93c5fd"; }
-}
-
-window.copiarSimulacao = function() {
-  const nome = document.getElementById('calc-out-cliente').innerText; const valor = document.getElementById('calc-out-valor').innerText; const parcelas = document.getElementById('calc-out-parcelas').innerText; const valorParcela = document.getElementById('calc-out-parcela').innerText; const total = document.getElementById('calc-out-total').innerText;
-  const texto = `*NOSREDNA - PROPOSTA FINANCEIRA*\n\n` + `Olá, *${nome}*!\n` + `Temos uma proposta especial para você:\n\n` + `💰 Valor Solicitado: ${valor}\n` + `💳 Parcelas: ${parcelas} de ${valorParcela}\n` + `✅ Total a Pagar: *${total}*\n\n` + `_Esta é uma simulação sujeita a aprovação._\n` + `Fale conosco para fechar negócio!`;
-  navigator.clipboard.writeText(texto).then(() => { alert("✅ Proposta copiada!"); }).catch(err => { alert("Erro ao copiar."); });
-}
-
-// =========================================================
-// LÓGICA DE DADOS E RENDERIZAÇÃO DO DASHBOARD
-// =========================================================
-function carregarDados() {
-  const q = query(collection(db, "contratos"), where("usuarioId", "==", currentUser));
-  onSnapshot(q, 
-    (snapshot) => {
-      DADOS = [];
-      snapshot.forEach((doc) => { 
-        let data = doc.data();
-        if (data.status === 'Só Juros') { data.status = 'Juros'; }
-        DADOS.push({ docId: doc.id, ...data }); 
-      });
-      initDashboard();
-    },
-    (error) => {
-      console.error("Erro ao ler dados (onSnapshot):", error);
-      alert("Erro ao carregar os dados. Verifique as regras de leitura no Firebase Console.");
-    }
-  );
-}
-
-const pctf = n => n.toLocaleString('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1}) + '%';
-const soma = (arr,k) => arr.reduce((a,c) => a + (c[k] || 0), 0);
-
-function initDashboard() {
-  DADOS.forEach(d => { d.jurosRecebidos = d.juros * (d.pago / (d.total || 1)); });
-  const T = { contratos: DADOS.length, emprestado: soma(DADOS,'valor'), totalReceber: soma(DADOS,'total'), recebido: soma(DADOS,'pago'), saldo: soma(DADOS,'saldo'), lucro: soma(DADOS,'jurosRecebidos'), jurosTotal: soma(DADOS,'juros') };
-  T.jurosAReceber = T.jurosTotal - T.lucro; T.percRecebido = T.totalReceber > 0 ? (T.recebido / T.totalReceber * 100) : 0;
-  
-  const GRUPOS = ['Pago','Em Dia','Em Atraso', 'Juros'].map(status => { 
-    const itens = DADOS.filter(d => d.status === status); 
-    return { status, qtd: itens.length, valor: soma(itens,'valor'), saldo: soma(itens,'saldo'), pago: soma(itens,'pago') }; 
-  });
-  const G = s => GRUPOS.find(x => x.status === s);
-
-  document.getElementById('header-total-debt').innerText = brl(T.saldo);
-
-  const atrasoValor = G('Em Atraso').saldo;
-  const atrasoClass = atrasoValor > 0 ? 'red' : 'muted-risk';
-
-  document.getElementById('kpis').innerHTML = `
-    <div class="kpi"><span class="kpi-label">Contratos</span><strong class="kpi-value">${T.contratos}</strong><span class="kpi-sub">${G('Pago').qtd} pagos · ${G('Em Dia').qtd} em dia</span></div>
-    <div class="kpi"><span class="kpi-label">Emprestado</span><strong class="kpi-value blue">${brl(T.emprestado)}</strong><span class="kpi-sub">capital</span></div>
-    <div class="kpi"><span class="kpi-label">Lucro</span><strong class="kpi-value green">${brl(T.lucro)}</strong><span class="kpi-sub">${brl(T.jurosAReceber)} a receber</span></div>
-    <div class="kpi"><span class="kpi-label">Em atraso</span><strong class="kpi-value ${atrasoClass}">${brl(atrasoValor)}</strong><span class="kpi-sub">${G('Em Atraso').qtd} contratos</span></div>
-    <div class="kpi"><span class="kpi-label">Juros</span><strong class="kpi-value amber">${G('Juros').qtd} ct</strong><span class="kpi-sub">Saldo de ${brl(G('Juros').saldo)}</span></div>
-    <div class="kpi"><span class="kpi-label">Recebido</span><strong class="kpi-value green">${brl(T.recebido)}</strong><span class="kpi-sub">${pctf(T.percRecebido)}</span></div>`;
-  
-  document.getElementById('badge-progresso').textContent = pctf(T.percRecebido) + ' recebido'; 
-  document.getElementById('bar-fill').style.width = Math.min(T.percRecebido, 100).toFixed(2) + '%'; 
-  document.getElementById('txt-recebido').textContent = brl(T.recebido); 
-  document.getElementById('txt-areceber').textContent = brl(T.saldo);
-
-  const CORES = { 'Pago':'#10b981', 'Em Dia':'#3b82f6', 'Em Atraso':'#ef4444', 'Juros':'#f59e0b' };
-  try {
-    if(chartV1) chartV1.destroy();
-    chartV1 = new Chart(document.getElementById('grafico-v1'), { 
-      type:'doughnut', 
-      data:{ labels: GRUPOS.map(g => g.status), datasets:[{ data: GRUPOS.map(g => g.qtd), backgroundColor: GRUPOS.map(g => CORES[g.status]), borderWidth: 0 }] }, 
-      options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{ legend:{ display:false } } } 
-    });
-    document.getElementById('legenda-v1').innerHTML = GRUPOS.map(g => `<li><span class="leg-name" style="color:${CORES[g.status]}">${g.status}</span><span>${g.qtd} ct</span><span>${brl(g.valor)}</span></li>`).join('');
-  } catch (error) { console.error("Erro ao renderizar gráfico de status:", error); }
-
-  document.getElementById('badge-juros').textContent = brl(G('Juros').saldo);
-  document.getElementById('badge-atraso').textContent = brl(G('Em Atraso').saldo); 
-  document.getElementById('badge-dia').textContent = brl(G('Em Dia').saldo); 
-  document.getElementById('badge-pagos').textContent = brl(G('Pago').pago);
-
-  function renderLista(elId, status, campo, label, cor){
-    const itens = DADOS.filter(d => d.status === status); 
-    if(itens.length === 0) { document.getElementById(elId).innerHTML = `<li style="padding:15px 0;text-align:center;color:var(--muted);font-size:0.85rem">Nenhum contrato nesta categoria.</li>`; return; }
-    
-    document.getElementById(elId).innerHTML = itens.map(d => {
-      const btnWhatsApp = status === 'Em Atraso' ? `<button type="button" class="btn-wa-cobranca" onclick="enviarCobrancaWhatsApp('${d.docId}')"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>` : '';
-      
-      const selectStatus = `<select class="select-status" onchange="alterarStatus('${d.docId}', this.value)">
-        <option value="Em Dia" ${d.status === 'Em Dia' ? 'selected' : ''}>Em Dia</option>
-        <option value="Em Atraso" ${d.status === 'Em Atraso' ? 'selected' : ''}>Em Atraso</option>
-        <option value="Juros" ${d.status === 'Juros' ? 'selected' : ''}>Juros</option>
-        <option value="Pago" ${d.status === 'Pago' ? 'selected' : ''}>Pago</option>
-      </select>`;
-
-      const tagJuros = d.mesesJuros > 0 ? `<span style="color:var(--amber); font-weight:700;"> · ${d.mesesJuros}x juros</span>` : '';
-
-      return `
-      <li class="item">
-        <div class="item-main">
-          <p class="item-name" title="${d.nome}">${d.nome}</p>
-          <p class="item-meta">Venc: ${d.venc}${tagJuros}</p>
-        </div>
-        <div class="item-right">
-          <p class="item-value ${cor}">${brl(d[campo])}</p>
-          <div class="item-actions">
-            ${btnWhatsApp}
-            ${selectStatus}
-            ${status !== 'Pago' ? `<button type="button" class="btn-juros" onclick="registrarJuros('${d.docId}')" title="Registrar pagamento de juros">+ Juros</button>` : ''}
-            <button type="button" class="btn-icon" onclick="editarContrato('${d.docId}')">✏️</button>
-            <button type="button" class="btn-icon" onclick="excluirContrato('${d.docId}')">🗑️</button>
-          </div>
-        </div>
-      </li>`;
-    }).join('');
-  }
-  
-  renderLista('lista-juros','Juros','saldo','em aberto','amber'); 
-  renderLista('lista-atraso','Em Atraso','saldo','em atraso','red'); 
-  renderLista('lista-dia','Em Dia','saldo','saldo','blue'); 
-  renderLista('lista-pagos','Pago','pago','pago','green');
-
-  // =========================================================
-  // RENDERIZAÇÃO DOS GRÁFICOS AVANÇADOS
-  // =========================================================
-  const atrasados = DADOS.filter(d => d.status === 'Em Atraso');
-  const faixas = { '1-30 dias': 0, '31-60 dias': 0, '61-90 dias': 0, '+90 dias': 0 };
-  
-  atrasados.forEach(d => {
-    const dias = calcularDiasAtraso(d.venc);
-    if (dias <= 30) faixas['1-30 dias'] += d.saldo;
-    else if (dias <= 60) faixas['31-60 dias'] += d.saldo;
-    else if (dias <= 90) faixas['61-90 dias'] += d.saldo;
-    else faixas['+90 dias'] += d.saldo;
-  });
-
-  const containerAging = document.getElementById('container-grafico-aging');
-  const totalAtrasoGeral = Object.values(faixas).reduce((a,b) => a+b, 0);
-
-  if (totalAtrasoGeral === 0) {
-    if(chartAging) { chartAging.destroy(); chartAging = null; }
-    containerAging.innerHTML = `<div class="empty-chart-state"><span>🎉</span> Nenhum atraso registrado na carteira.</div>`;
-  } else {
-    if (!containerAging.querySelector('canvas')) {
-      containerAging.innerHTML = '<canvas id="grafico-aging"></canvas>';
-    }
-    try {
-      if(chartAging) chartAging.destroy();
-      chartAging = new Chart(document.getElementById('grafico-aging'), {
-        type: 'bar',
-        data: {
-          labels: Object.keys(faixas),
-          datasets: [{
-            label: 'Saldo em Atraso (R$)',
-            data: Object.values(faixas),
-            backgroundColor: ['#fbbf24', '#f97316', '#ef4444', '#b91c1c'],
-            borderRadius: 6
-          }]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
-            x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
-          }
-        }
-      });
-    } catch (e) { console.error("Erro gráfico Aging:", e); }
-  }
-
-  const totalCapital = soma(DADOS, 'valor');
-  const totalJuros = soma(DADOS, 'juros');
-
-  try {
-    if(chartComposicao) chartComposicao.destroy();
-    chartComposicao = new Chart(document.getElementById('grafico-composicao'), {
-      type: 'doughnut',
-      data: {
-        labels: ['Capital', 'Juros'],
-        datasets: [{
-          data: [totalCapital, totalJuros],
-          backgroundColor: ['#3b82f6', '#10b981'],
-          borderWidth: 0
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false, cutout: '70%',
-        plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8', usePointStyle: true } } }
-      }
-    });
-  } catch (e) { console.error("Erro gráfico Composição:", e); }
-
-  const recebimentosPorMes = {};
-  DADOS.filter(d => d.status === 'Pago').forEach(d => {
-    const partes = d.venc.split('/');
-    const mesAno = `${partes[1]}/${partes[2]}`; 
-    if (!recebimentosPorMes[mesAno]) recebimentosPorMes[mesAno] = 0;
-    recebimentosPorMes[mesAno] += d.pago;
-  });
-
-  const labelsEvolucao = Object.keys(recebimentosPorMes).sort((a,b) => {
-    const [mesA, anoA] = a.split('/');
-    const [mesB, anoB] = b.split('/');
-    return new Date(anoA, mesA-1) - new Date(anoB, mesB-1);
-  });
-  const dadosEvolucao = labelsEvolucao.map(label => recebimentosPorMes[label]);
-
-  try {
-    if(chartEvolucao) chartEvolucao.destroy();
-    chartEvolucao = new Chart(document.getElementById('grafico-evolucao'), {
-      type: 'line',
-      data: {
-        labels: labelsEvolucao,
-        datasets: [{
-          label: 'Valor Recebido',
-          data: dadosEvolucao,
-          borderColor: '#10b981',
-          backgroundColor: 'rgba(16, 185, 129, 0.1)',
-          borderWidth: 3,
-          pointBackgroundColor: '#10b981',
-          pointBorderColor: '#0f172a',
-          pointBorderWidth: 2,
-          pointRadius: 5,
-          tension: 0.3,
-          fill: true
-        }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
-          x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
-        }
-      }
-    });
-  } catch (e) { console.error("Erro gráfico Evolução:", e); }
-}
-
-// =========================================================
-// LÓGICA DA TELA DE CONTROLE DE CLIENTES
-// =========================================================
-window.abrirTelaClientes = function() {
-  document.getElementById('tela-clientes').style.display = 'flex';
-  renderizarTelaClientes();
-}
-
-window.fecharTelaClientes = function() {
-  document.getElementById('tela-clientes').style.display = 'none';
-}
-
-function renderizarTelaClientes() {
-  const container = document.getElementById('lista-clientes-container');
-  const filtro = document.getElementById('filtro-clientes').value;
-  
-  const mapaClientes = new Map();
-  
-  DADOS.forEach(c => {
-    const nomeNorm = (c.nome || '').trim().toLowerCase();
-    const whatsappNorm = (c.whatsapp || '').replace(/\D/g, '');
-    const chave = `${nomeNorm}_${whatsappNorm}`;
-
-    if(!mapaClientes.has(chave)) {
-      mapaClientes.set(chave, {
-        nome: c.nome,
-        whatsapp: c.whatsapp,
-        qtdContratos: 0,
-        saldoTotal: 0,
-        lucroTotal: 0,
-        saldoAtraso: 0, // Nova propriedade para o filtro de atraso
-        atrasados: 0,
-        juros: 0,
-        emDia: 0,
-        pagos: 0,
-        contratos: []
-      });
-    }
-
-    const cli = mapaClientes.get(chave);
-    cli.qtdContratos++;
-    cli.contratos.push(c);
-    
-    cli.saldoTotal += (c.saldo || 0);
-    
-    const lucroContrato = (c.juros || 0) * ((c.pago || 0) / (c.total || 1));
-    cli.lucroTotal += lucroContrato;
-
-    if (c.status === 'Em Atraso') {
-      cli.atrasados++;
-      cli.saldoAtraso += (c.saldo || 0); // Alimenta o saldo em atraso
-    }
-    else if (c.status === 'Juros') cli.juros++;
-    else if (c.status === 'Em Dia') cli.emDia++;
-    else if (c.status === 'Pago') cli.pagos++;
-  });
-
-  let clientesArray = Array.from(mapaClientes.values());
-
-  // Lógica de filtros atualizada
-  switch (filtro) {
-    case 'atraso':
-      clientesArray = clientesArray.filter(c => c.atrasados > 0).sort((a, b) => b.saldoAtraso - a.saldoAtraso);
-      break;
-    case 'saldo':
-      clientesArray.sort((a, b) => b.saldoTotal - a.saldoTotal);
-      break;
-    case 'juros':
-      clientesArray = clientesArray.filter(c => c.juros > 0).sort((a, b) => b.juros - a.juros);
-      break;
-    case 'contratos':
-      clientesArray.sort((a, b) => b.qtdContratos - a.qtdContratos);
-      break;
-    case 'lucro':
-      clientesArray.sort((a, b) => b.lucroTotal - a.lucroTotal);
-      break;
-    default:
-      clientesArray.sort((a, b) => b.saldoTotal - a.saldoTotal);
-      break;
-  }
-
-  if(clientesArray.length === 0) {
-    container.innerHTML = `<div style="text-align:center; padding: 40px; color: var(--muted);">Nenhum cliente encontrado com este filtro.</div>`;
-    return;
-  }
-
-  container.innerHTML = clientesArray.map(cli => {
-    const zapFormatado = cli.whatsapp ? cli.whatsapp : 'Não informado';
-    
-    return `
-      <div class="cliente-card">
-        <div class="cliente-card-header">
-          <div>
-            <h3 class="cliente-nome">${cli.nome}</h3>
-            <p class="cliente-zap">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-              ${zapFormatado}
-            </p>
-          </div>
-          <div style="background:var(--card); padding:4px 10px; border-radius:99px; font-size:0.75rem; font-weight:800; border:1px solid var(--line);">${cli.qtdContratos} Contrato(s)</div>
-        </div>
-
-        <div class="cliente-resumo">
-          <div class="resumo-box">
-            <span>Débito Total</span>
-            <strong style="color:var(--red);">${brl(cli.saldoTotal)}</strong>
-          </div>
-          <div class="resumo-box">
-            <span>Lucro Gerado</span>
-            <strong style="color:var(--green);">${brl(cli.lucroTotal)}</strong>
-          </div>
-        </div>
-
-        <div class="cliente-status-badges">
-          ${cli.atrasados > 0 ? `<span style="background:rgba(239,68,68,0.15); color:#fca5a5;">${cli.atrasados} Em Atraso</span>` : ''}
-          ${cli.juros > 0 ? `<span style="background:rgba(245,158,11,0.15); color:#fcd34d;">${cli.juros} Juros</span>` : ''}
-          ${cli.emDia > 0 ? `<span style="background:rgba(59,130,246,0.15); color:#93c5fd;">${cli.emDia} Em Dia</span>` : ''}
-          ${cli.pagos > 0 ? `<span style="background:rgba(16,185,129,0.15); color:#6ee7b7;">${cli.pagos} Pagos</span>` : ''}
-        </div>
-
-        <div class="cliente-contratos-lista">
-          ${cli.contratos.map(c => `
-            <div class="cliente-contrato-item">
-              <span style="color:var(--muted);">Venc: ${c.venc} | R$ ${c.valor.toFixed(2)}</span>
-              <strong style="color:${c.status === 'Em Atraso' ? 'var(--red)' : c.status === 'Juros' ? 'var(--amber)' : c.status === 'Em Dia' ? 'var(--blue)' : 'var(--green)'};">${c.status}</strong>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-// Inicializa o sistema de dados e o caixa
-carregarCaixa();
-carregarDados();
 </script>
 </body>
 </html>
