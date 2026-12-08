@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NOSREDNA V5 | Diagnóstico Firebase</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d19;color:#f1f5f9;font:16px/1.5 system-ui,sans-serif}header{padding:24px;border-bottom:1px solid #b89b36}header div,main{max-width:820px;margin:auto}h1{font-size:24px;margin:0}small,.muted{color:#a6b2c7}header b{color:#eab308;font-size:13px}main{padding:24px 16px}section{background:#111827;border:1px solid #283548;border-radius:14px;padding:20px;margin-bottom:16px}h2{font-size:19px;margin:0 0 12px}.notice{border-color:#786126;color:#fde68a}label{display:block;margin-top:12px}input,button{font:inherit;border-radius:8px;padding:12px;border:1px solid #39485c}input{width:100%;background:#080d19;color:white;margin:5px 0}button{background:#eab308;color:#111827;font-weight:700;cursor:pointer;margin-top:12px}button.secondary{background:#1e293b;color:#f1f5f9}button:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.metric{background:#1e293b;padding:14px;border-radius:10px;overflow-wrap:anywhere}.metric strong{display:block;font-size:21px}.ok{color:#6ee7b7}.bad{color:#fca5a5}.warn{color:#fde68a}#status{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}@media(max-width:480px){.grid{grid-template-columns:1fr}section{padding:16px}header{padding:16px}button{width:100%}}
+</style></head><body><header><div><h1>NOSREDNA <b>✓ PREMIUM V5 · DIAGNÓSTICO</b></h1><small>Etapa 03 — Conexão e leitura do Firebase</small></div></header><main>
+<section class="notice">Teste somente de leitura. Não cadastra, altera, exclui ou migra documentos financeiros. Use seu acesso habitual apenas no domínio oficial HTTPS do NOSREDNA. Não envie sua senha a ninguém.</section>
+<section id="login"><h2>Conectar ao Firebase</h2><p class="muted">Projeto nosredna-app. A sessão deste teste é mantida somente na memória desta página.</p><form id="form"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required disabled><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required disabled><button id="enter" disabled>Entrar e consultar carteira</button></form></section>
+<section aria-live="polite"><h2>Resultado da conexão</h2><p id="status" class="muted">Inicializando diagnóstico…</p><div id="results" hidden><div class="grid"><div class="metric"><small>Autenticação</small><strong id="authResult">—</strong></div><div class="metric"><small>Tipo de carteira</small><strong id="mode">—</strong></div><div class="metric"><small>Contratos encontrados</small><strong id="contracts">—</strong></div><div class="metric"><small>Movimentações encontradas</small><strong id="moves">—</strong></div><div class="metric"><small>Saldo do caixa registrado</small><strong id="cash">—</strong></div><div class="metric"><small>Escritas financeiras realizadas</small><strong class="ok">0</strong></div></div><p class="muted">A consulta exibe até 100 contratos e 100 movimentações, sem mostrar dados pessoais dos clientes. O caixa é o saldo registrado, não uma conciliação.</p></div><button class="secondary" id="exit" hidden>Sair do teste</button><button class="secondary" id="retry" hidden>Consultar novamente</button></section>
+<p class="muted">Este arquivo é independente do painel oficial. Nenhuma operação financeira da V5 está habilitada.</p></main>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyCYto4CuSvFWr2KqWUsnqMrPlYsCyJw90M",
+  authDomain: "nosredna-app.firebaseapp.com",
+  projectId: "nosredna-app",
+  storageBucket: "nosredna-app.firebasestorage.app",
+  messagingSenderId: "813898158264",
+  appId: "1:813898158264:web:e2fa3684489bef8d67e44d",
+  measurementId: "G-7GZDMLH9W7"
+};
+const $=id=>document.getElementById(id);
+const allowed=location.protocol==='https:'&&location.hostname==='www.nosredna.com.br';
+let auth,db,A,F,active=false;
+function status(text,kind='muted'){$('status').textContent=text;$('status').className=kind;}
+function reset(){for(const id of ['authResult','mode','contracts','moves','cash'])$(id).textContent='—';$('results').hidden=true;}
+function setBusy(v){active=v;$('enter').disabled=v;$('retry').disabled=v;$('exit').disabled=v;}
+const fmt=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const errors={'auth/invalid-credential':'E-mail ou senha inválidos.','auth/wrong-password':'E-mail ou senha inválidos.','auth/user-not-found':'E-mail ou senha inválidos.','auth/too-many-requests':'Muitas tentativas. Tente novamente mais tarde.','permission-denied':'As regras atuais não permitiram esta consulta. Não altere as regras; envie o resultado do teste.','unavailable':'O servidor não está disponível. Verifique sua conexão.'};
+function explain(e){return (errors[e.code]||'Não foi possível concluir esta etapa.')+' ('+(e.code||'falha de conexão ou configuração')+')';}
+async function inspect(user){reset();$('results').hidden=false;$('authResult').textContent='Conectado';$('authResult').className='ok';status('Consultando autorização e carteira no servidor…');
+const access=await F.getDocFromServer(F.doc(db,'usuariosAutorizados',user.uid));const d=access.data();const legacy=access.exists()&&d.premium===true;
+if(legacy&&(typeof d.usuarioId!=='string'||!d.usuarioId.trim()||d.usuarioId.includes('/')))throw Object.assign(new Error('Vínculo inválido'),{code:'vinculo-invalido'});
+const owner=legacy?d.usuarioId:user.uid; $('mode').textContent=legacy?'Legada / Premium':'Individual';
+const col=name=>legacy?F.collection(db,name):F.collection(db,'testesPremium',owner,name);
+const cashRef=legacy?F.doc(db,'caixa',owner):F.doc(db,'testesPremium',owner,'caixa',owner);
+const get=name=>F.getDocsFromServer(F.query(col(name),F.where('usuarioId','==',owner),F.limit(101)));
+const checks=await Promise.allSettled([get('contratos'),get('movimentos'),F.getDocFromServer(cashRef)]);
+let failures=0;checks.forEach((r,i)=>{const el=$(['contracts','moves','cash'][i]);if(r.status==='rejected'){el.textContent='Falha: '+(r.reason.code||'consulta');el.className='bad';failures++;return;}el.className='ok';if(i<2){el.textContent=r.value.size>100?'Mais de 100':String(r.value.size);return;}if(!r.value.exists()){el.textContent='Não definido';el.className='warn';return;}const c=r.value.data();const value=c.saldoCentavos??(typeof c.saldo==='number'?Math.round(c.saldo*100):NaN);if(!Number.isSafeInteger(value)){el.textContent='Saldo inválido';el.className='bad';failures++;}else el.textContent=fmt(value);});
+status(failures?'Conexão autenticada, mas há consultas com falha. Envie um print sem dados pessoais.':'Conexão e leitura concluídas. Nenhum documento financeiro foi alterado.',failures?'warn':'ok');}
+async function run(){if(active||!auth?.currentUser)return;setBusy(true);try{await inspect(auth.currentUser);}catch(e){status(explain(e),'bad');}finally{setBusy(false);}}
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(active||!allowed||!auth)return;setBusy(true);reset();let password=$('password').value;$('password').value='';try{status('Autenticando…');const result=await A.signInWithEmailAndPassword(auth,$('email').value.trim(),password);password='';$('login').hidden=true;$('exit').hidden=false;$('retry').hidden=false;$('email').value='';await inspect(result.user);}catch(e){status(explain(e),'bad');}finally{password='';setBusy(false);}});
+$('retry').onclick=run;$('exit').onclick=async()=>{if(active||!auth)return;setBusy(true);try{await A.signOut(auth);reset();$('login').hidden=false;$('exit').hidden=true;$('retry').hidden=true;status('Sessão encerrada. Nenhum documento financeiro foi alterado.');}catch(e){status(explain(e),'bad');}finally{setBusy(false);}};
+if(!allowed){status('Abra esta página no endereço https://www.nosredna.com.br/diagnostico-v5.html após publicar o arquivo separado no GitHub. O login permanece bloqueado fora do domínio oficial.','warn');}
+else{try{const appModule=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const app=appModule.initializeApp(firebaseConfig,'nosredna-v5-diagnostico');auth=A.initializeAuth(app,{persistence:A.inMemoryPersistence});db=F.getFirestore(app);$('email').disabled=false;$('password').disabled=false;$('enter').disabled=false;status('Pronto para entrar. A autenticação e as consultas ainda não foram testadas.');}catch(e){status(explain(e),'bad');}}
+</script></body></html>
