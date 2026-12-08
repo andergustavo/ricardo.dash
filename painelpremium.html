@@ -1,710 +1,116 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
-<meta name="robots" content="noindex,nofollow">
-<script>
-// Nunca solicitar credenciais ou dados financeiros por HTTP no domínio oficial.
-if (location.protocol === 'http:' && /^(www\.)?nosredna\.com\.br$/i.test(location.hostname)) {
-  location.replace('https://www.nosredna.com.br' + location.pathname + location.search + location.hash);
-}
-</script>
-<title>Dashboard Premium | Nosredna</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script type="importmap">
-  {
-    "imports": {
-      "firebase/app": "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js",
-      "firebase/auth": "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js",
-      "firebase/firestore": "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"
-    }
-  }
-</script>
-<style>
-:root{ 
-  --bg:#0f172a; --card:#1e293b; --ink:#f8fafc; --muted:#94a3b8; --line:#334155; 
-  --green:#10b981; --blue:#3b82f6; --red:#ef4444; --gold:#eab308; 
-  --amber:#f59e0b;
-  --shadow:0 4px 6px -1px rgba(0,0,0,.3); 
-}
-*,*::before,*::after{box-sizing:border-box}
-body{ margin:0;background:var(--bg);color:var(--ink);line-height:1.45; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding-bottom:36px; }
-h1,h2,p{margin:0} ul{margin:0;padding:0;list-style:none}
-.inner{width:100%;max-width:1080px;margin:0 auto;padding:0 14px}
-
-/* CABEÇALHO (HEADER) EXECUTIVO */
-.hero{ background:linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); color:#fff;padding:20px 0 25px;border-radius:0 0 26px 26px; border-bottom: 2px solid var(--gold); }
-.hero-top{display:flex; flex-direction:column; gap:20px;}
-
-@media(min-width: 760px) {
-  .hero-top { flex-direction: row; align-items: center; justify-content: space-between; }
-}
-
-.header-left { display: flex; flex-direction: column; gap: 10px; }
-.user-profile { display: flex; align-items: center; gap: 12px; }
-
-/* AVATAR COM LOGO NOSREDNA */
-.user-avatar { 
-  width: 44px; height: 44px; border-radius: 50%; background: var(--gold); 
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 15px rgba(234, 179, 8, 0.4); flex-shrink: 0;
-}
-.logo-n-avatar { width: 20px; height: 20px; position: relative; }
-.logo-n-avatar::before, .logo-n-avatar::after { 
-  content: ''; position: absolute; background: var(--bg); border-radius: 2px; 
-}
-.logo-n-avatar::before { width: 4px; height: 100%; left: 0; top: 0; }
-.logo-n-avatar::after { width: 4px; height: 100%; right: 0; top: 0; }
-.logo-n-diagonal { 
-  position: absolute; width: 4px; height: 118%; background: var(--bg); 
-  left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(30deg); 
-  border-radius: 2px; z-index: 1; 
-}
-
-.user-info-text { display: flex; flex-direction: column; line-height: 1.2; }
-.welcome { font-size: 0.95rem; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;}
-
-/* SELO PREMIUM ESTILO TWITTER/X */
-.premium-badge { 
-  display: inline-flex; align-items: center; gap: 4px;
-  background: rgba(234, 179, 8, 0.15); color: var(--gold); 
-  font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; 
-  letter-spacing: 0.05em; margin-top: 4px; border: 1px solid rgba(234, 179, 8, 0.3);
-  width: fit-content;
-}
-.premium-badge svg { width: 12px; height: 12px; fill: currentColor; }
-
-.sync-status { 
-  display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--muted); font-weight: 600; 
-}
-.sync-dot { 
-  width: 8px; height: 8px; border-radius: 50%; background: var(--green); 
-  box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite; 
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-
-.header-center {
-  background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
-  padding: 10px 20px; border-radius: 16px; display: flex; flex-direction: column; align-items: center;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-}
-.total-debt-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-.total-debt-value { font-size: 1.6rem; font-weight: 900; color: var(--red); font-variant-numeric: tabular-nums; text-shadow: 0 2px 10px rgba(239, 68, 68, 0.3); }
-
-.header-right { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-@media(min-width: 760px) { .header-right { align-items: flex-end; } }
-
-.header-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn-header-action { 
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; 
-  padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; 
-  cursor: pointer; transition: all 0.2s; text-decoration: none; border: 1px solid transparent;
-}
-.btn-header-action.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 10px rgba(59,130,246,0.3); }
-.btn-header-action.btn-primary:hover { background: #2563eb; }
-.btn-header-action.btn-outline { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); color: var(--ink); }
-.btn-header-action.btn-outline:hover { background: rgba(255,255,255,0.1); }
-.btn-header-action.btn-outline.danger { border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
-.btn-header-action.btn-outline.danger:hover { background: rgba(239, 68, 68, 0.1); }
-
-/* LAYOUT GERAL */
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;}
-@media(min-width:760px){.kpis{grid-template-columns:repeat(3,1fr);gap:14px}}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px; padding:13px;box-shadow:var(--shadow);}
-.kpi-label{display:flex;align-items:center;gap:6px;font-size:.6rem;font-weight:800; text-transform:uppercase;color:var(--muted)}
-.kpi-value{display:block;margin-top:6px;font-size:clamp(1rem,4.3vw,1.42rem);font-weight:800; font-variant-numeric: tabular-nums;}
-.kpi-sub{display:block;margin-top:3px;font-size:.65rem;color:var(--muted); font-variant-numeric: tabular-nums;}
-.kpi-value.red{color:var(--red)} .kpi-value.green{color:var(--green)} .kpi-value.blue{color:var(--blue)} .kpi-value.amber{color:var(--amber)}
-.kpi-value.muted-risk { color: var(--muted); }
-
-.action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-@media(max-width:480px) { .action-buttons { grid-template-columns: 1fr; } }
-.btn-action { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; border-radius: 12px; font-size: 1rem; font-weight: 800; border: none; cursor: pointer; color: #fff; transition: all 0.2s; }
-.btn-primary-action { background: var(--blue); box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
-.btn-green-action { background: var(--green); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px; padding:16px;margin-top:14px;}
-.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.card-head h2{font-size:.84rem;font-weight:800;display:flex;align-items:center;gap:8px}
-.badge{font-size:.66rem;font-weight:800;padding:5px 10px;border-radius:999px; font-variant-numeric: tabular-nums;}
-.badge-red{background:rgba(239, 68, 68, 0.15);color:#fca5a5;}
-.badge-blue{background:rgba(59, 130, 246, 0.15);color:#93c5fd;}
-.badge-green{background:rgba(16, 185, 129, 0.15);color:#6ee7b7;}
-.badge-amber{background:rgba(245, 158, 11, 0.15);color:#fcd34d;}
-
-.bar{height:12px;border-radius:999px;background:#334155;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#059669,#10b981); transition:width .9s;}
-.bar-legend{display:flex;justify-content:space-between;margin-top:10px; font-size:.7rem;color:var(--muted); font-variant-numeric: tabular-nums;}
-
-.chart-row{display:grid;gap:12px}
-@media(min-width:760px){.chart-row{grid-template-columns:230px 1fr;align-items:center}}
-.chart-box{position:relative;height:190px}
-.legend li{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px; padding:9px 0;border-bottom:1px dashed var(--line);font-size:.8rem; font-variant-numeric: tabular-nums;}
-.leg-name{font-weight:700}
-
-.btn-banner-clientes {
-  display: flex; align-items: center; justify-content: space-between;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(168, 85, 247, 0.1));
-  border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 16px;
-  padding: 16px 20px; margin-top: 14px; cursor: pointer; transition: all 0.2s;
-  width: 100%; text-align: left;
-}
-.btn-banner-clientes:hover {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(168, 85, 247, 0.2));
-  border-color: rgba(59, 130, 246, 0.5); transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
-}
-.btn-banner-clientes .icon-text {
-  display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--ink); font-size: 1rem;
-}
-.btn-banner-clientes .arrow {
-  color: var(--blue); font-size: 1.2rem; font-weight: bold;
-}
-
-.item{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:14px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.item-main{flex:1; min-width: 0;}
-.item-name{font-size:.9rem;font-weight:700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-.item-meta{font-size:.7rem;color:var(--muted);margin-top:2px;}
-.item-right{text-align:right;flex:none; display:flex; flex-direction:column; align-items:flex-end;}
-.item-value{font-size:.95rem;font-weight:800; white-space:nowrap; font-variant-numeric: tabular-nums;}
-.item-value.red{color:var(--red)} .item-value.blue{color:var(--blue)} .item-value.green{color:var(--green)} .item-value.amber{color:var(--amber)}
-.item-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center;}
-.btn-icon { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 10px; border-radius: 8px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 4px;}
-.select-status { background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--ink); padding: 6px 8px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; cursor: pointer; outline: none; text-align: center;}
-.btn-wa-cobranca { background: rgba(37, 211, 102, 0.15); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 4px;}
-.btn-wa-cobranca svg { width: 14px; height: 14px; fill: currentColor; }
-.btn-juros { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer;}
-
-/* MODAIS */
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; overflow-y: auto;}
-.modal-box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: 100%; max-width: 450px; position: relative; max-height: 90vh; overflow-y: auto; }
-.modal-close { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer;}
-.modal-box h2 { font-size: 1.2rem; margin-bottom: 20px; text-align: center; }
-.form-group { margin-bottom: 12px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form-group label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; text-transform: uppercase; }
-.form-group input { width: 100%; padding: 12px; background: #0f172a; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: 0.95rem;}
-.btn-submit { width: 100%; padding: 14px; background: var(--blue); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 15px;}
-.btn-submit:disabled { opacity: 0.7; cursor: not-allowed; }
-.btn-cancelar { width: 100%; padding: 12px; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-top: 8px; }
-
-/* CALCULADORA */
-#modal-calculadora .modal-box { max-width: 950px; padding: 0; background: transparent; border: none; box-shadow: none; overflow: visible; }
-.calc-container { background: var(--bg); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative;}
-.calc-header { text-align: center; margin-bottom: 20px; padding-right: 20px;}
-.calc-header h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 4px; }
-.calc-header p { color: var(--muted); font-size: 0.9rem; }
-.calc-grid-layout { display: grid; grid-template-columns: 1fr; gap: 20px; }
-@media(min-width: 800px) { .calc-grid-layout { grid-template-columns: 1fr 1fr; align-items: start; } }
-.calc-form-section { background: rgba(255,255,255,0.02); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-.calc-box-atraso { background: rgba(239, 68, 68, 0.05); border: 1px dashed rgba(239, 68, 68, 0.3); padding: 16px; border-radius: 12px; margin-bottom: 16px; }
-.calc-box-atraso h3 { font-size: 0.85rem; color: #fca5a5; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-.calc-box-desconto { background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3); padding: 16px; border-radius: 12px; }
-.calc-box-desconto h3 { font-size: 0.85rem; color: #6ee7b7; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-.proposta-card { background: linear-gradient(145deg, #1e293b, #0f172a); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-.proposta-header { text-align: center; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
-.proposta-header h2 { font-size: 1.4rem; font-weight: 900; letter-spacing: 0.05em; color: var(--ink); }
-.proposta-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
-.proposta-row span:first-child { color: var(--muted); }
-.proposta-row span:last-child { font-weight: 700; font-variant-numeric: tabular-nums;}
-.proposta-total { background: rgba(59, 130, 246, 0.1); border: 1px solid var(--blue); border-radius: 12px; padding: 14px; margin-top: 16px; text-align: center; }
-.proposta-total p { font-size: 0.75rem; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
-.proposta-total h3 { font-size: 1.8rem; font-weight: 900; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums;}
-.proposta-obs { font-size: 0.65rem; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.4; }
-.btn-copy { width: 100%; padding: 14px; background: var(--green); color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 800; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-
-/* TELA DE CLIENTES (CONTROLE) */
-.tela-cheia { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 2000; overflow-y: auto; display: none; flex-direction: column; padding-bottom: 40px;}
-.tela-header { background: linear-gradient(140deg,#020617 0%,#1e293b 60%,#1d4ed8 150%); padding: 20px; border-radius: 0 0 26px 26px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; border-bottom: 2px solid var(--gold);}
-@media(min-width: 760px) { .tela-header { flex-direction: row; justify-content: space-between; align-items: center; } }
-.tela-header h2 { font-size: 1.2rem; font-weight: 800; color: #fff; }
-.btn-voltar { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-
-/* FILTRO DE CLIENTES */
-.filtro-clientes-container { display: flex; align-items: center; gap: 10px; background: rgba(0,0,0,0.2); padding: 8px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); width: 100%; max-width: 300px;}
-.select-filtro { width: 100%; background: transparent; border: none; color: var(--ink); font-size: 0.85rem; font-weight: 700; outline: none; cursor: pointer; }
-.select-filtro option { background: var(--card); color: var(--ink); }
-
-.cliente-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
-.cliente-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-.cliente-nome { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
-.cliente-zap { font-size: 0.8rem; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
-.cliente-resumo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
-.resumo-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; padding: 10px; text-align: center; }
-.resumo-box span { display: block; font-size: 0.65rem; color: var(--muted); text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
-.resumo-box strong { font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums;}
-.cliente-status-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-.cliente-status-badges span { font-size: 0.65rem; font-weight: 800; padding: 4px 8px; border-radius: 99px; }
-.cliente-contratos-lista { background: rgba(0,0,0,0.2); border-radius: 12px; padding: 12px; max-height: 200px; overflow-y: auto; }
-.cliente-contrato-item { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); font-variant-numeric: tabular-nums;}
-.cliente-contrato-item:last-child { border-bottom: none; }
-
-/* GRÁFICOS AVANÇADOS */
-.grid-graficos-avancados { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
-@media(min-width: 800px) { .grid-graficos-avancados { grid-template-columns: 1fr 1fr; } }
-.grafico-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column;}
-.grafico-card h3 { font-size: 0.85rem; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
-.empty-chart-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 0.9rem; text-align: center; }
-.empty-chart-state span { font-size: 2rem; margin-bottom: 8px; }
-
-/* CARD DE CAIXA */
-.card-caixa { 
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.05)); 
-  border: 1px solid rgba(16, 185, 129, 0.3); 
-  border-radius: 16px; padding: 16px 20px; margin-top: 14px;
-  display: flex; justify-content: space-between; align-items: center; 
-}
-.caixa-info { display: flex; flex-direction: column; }
-.caixa-label { font-size: 0.75rem; font-weight: 800; color: var(--green); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px; }
-.caixa-value { font-size: 1.6rem; font-weight: 900; color: var(--green); font-variant-numeric: tabular-nums; margin-top: 4px; }
-.caixa-value.nao-definido { color: var(--muted); font-size: 1rem; font-weight: 600; }
-.btn-gerenciar-caixa { background: rgba(16, 185, 129, 0.15); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); padding: 10px 16px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
-.btn-gerenciar-caixa:hover { background: rgba(16, 185, 129, 0.25); }
-
-/* Revisão v2: segurança, pagamentos e estados responsivos */
-[hidden]{display:none!important} .form-group select,.form-group textarea{width:100%;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit}
-.auth-screen{min-height:100vh;display:grid;place-items:center;padding:20px}.auth-screen .modal-box{max-height:none}.notice{font-size:.78rem;color:var(--muted);line-height:1.5;margin:10px 0}.notice.warn{color:#fcd34d}.status-live{background:var(--amber)}.sync-dot.offline{background:var(--red);animation:none;box-shadow:none}.sync-dot.pending{background:var(--amber);animation:none;box-shadow:none}.history-entry{padding:10px 0;border-bottom:1px solid var(--line);font-size:.82rem}.history-entry:last-child{border:0}.btn-icon:disabled,.btn-action:disabled{opacity:.5;cursor:not-allowed}.caixa-value.red{color:var(--red)}.item-meta{overflow-wrap:anywhere}.item-right{max-width:65%}.modal-overlay{overscroll-behavior:contain;z-index:3000}#modal-historico{z-index:3100}.modal-box{max-height:calc(100dvh - 40px)}#modal-calculadora .modal-box{overflow-y:auto}.cliente-card-header{gap:12px;flex-wrap:wrap}.cliente-nome,.cliente-zap{overflow-wrap:anywhere}.kpi-value{overflow-wrap:anywhere}.auth-screen .modal-box a{margin-top:8px}.status-select option,.select-status option{background:var(--card);color:var(--ink)}.client-actions{display:flex;gap:8px;flex-wrap:wrap}.history-list{max-height:320px;overflow:auto}.form-group input:focus,.form-group select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-@media(max-width:480px){.item{align-items:flex-start;flex-direction:column}.item-right{max-width:none;width:100%;align-items:flex-start;text-align:left}.item-actions{justify-content:flex-start}.card-caixa{gap:12px;flex-wrap:wrap}.form-row{grid-template-columns:1fr}.modal-overlay{padding:10px}.modal-box{max-height:calc(100dvh - 20px);padding:18px}.calc-container{padding:14px}.calc-form-section,.proposta-card{padding:14px}}
-</style>
-</head>
-<body>
-<section id="auth-screen" class="auth-screen">
- <div class="modal-box"><h2>Nosredna Premium</h2><p class="notice">Entre com seu e-mail para acessar sua carteira Premium.</p>
- <form id="auth-form" hidden><div class="form-group"><label for="auth-email">E-mail</label><input id="auth-email" type="email" autocomplete="username" required></div><div class="form-group"><label for="auth-password">Senha</label><input id="auth-password" type="password" autocomplete="current-password" required></div><button class="btn-submit" type="submit">Entrar</button><button type="button" class="btn-cancelar" id="auth-reset">Redefinir senha</button></form>
- <p id="auth-message" class="notice" role="status">Verificando sessão segura…</p><button type="button" class="btn-cancelar" id="auth-signout" hidden>Sair da conta</button><a class="btn-header-action btn-outline" href="acesso.html">Voltar ao acesso</a> <a class="btn-header-action btn-outline" href="acesso.html?modo=cadastro">Criar conta gratuita</a></div>
-</section>
-<div id="app-content" hidden>
-
-<header class="hero">
-  <div class="inner hero-top">
-    
-    <!-- Lado Esquerdo: Perfil -->
-    <div class="header-left">
-      <div class="user-profile">
-        <!-- LOGO NOSREDNA NO AVATAR -->
-        <div class="user-avatar" id="user-avatar">
-          <div class="logo-n-avatar">
-            <div class="logo-n-diagonal"></div>
-          </div>
-        </div>
-        <div class="user-info-text">
-          <span class="welcome" id="welcome-msg">Bem-vindo(a),</span>
-          <!-- SELO ESTILO TWITTER/X -->
-          <span class="premium-badge">
-            <svg viewBox="0 0 24 24">
-              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.918-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.337 2.25c-.416-.165-.866-.25-1.336-.25-2.21 0-3.918 1.79-3.918 4 0 .495.084.965.238 1.4-1.273.65-2.148 2.02-2.148 3.6 0 1.5.79 2.825 2.01 3.5-.12.4-.188.83-.188 1.25 0 2.21 1.71 3.998 3.918 3.998.47 0 .92-.084 1.336-.25.52 1.33 1.818 2.25 3.337 2.25s2.816-.917 3.337-2.25c.416.165.866.25 1.336.25 2.21 0 3.918-1.79 3.918-4 0-.42-.068-.85-.188-1.25 1.22-.675 2.01-2 2.01-3.5zM10.75 16.25l-3.5-3.5 1.414-1.414 2.086 2.086 6.086-6.086 1.414 1.414-7.5 7.5z"></path>
-            </svg>
-            PREMIUM
-          </span>
-        </div>
-      </div>
-      <div class="sync-status">
-        <div class="sync-dot pending" id="sync-dot"></div> <span id="sync-text" role="status">Conectando…</span>
-      </div>
-    </div>
-
-    <!-- Centro: Saldo Devedor (Herói Visual) -->
-    <div class="header-center">
-      <span class="total-debt-label">Saldo Devedor Total</span>
-      <span class="total-debt-value" id="header-total-debt">R$ 0,00</span>
-    </div>
-
-    <!-- Lado Direito: Ações -->
-    <div class="header-right">
-      <div class="header-actions">
-        <button type="button" class="btn-header-action btn-primary" onclick="abrirModalContrato()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo
-        </button>
-        <button type="button" class="btn-header-action btn-outline" onclick="abrirTelaClientes()">👥 Clientes</button>
-        <button type="button" class="btn-header-action btn-outline danger" onclick="sair()">Sair</button>
-      </div>
-    </div>
-
-  </div>
-</header>
-
-<main class="inner">
-  <p class="notice warn" id="data-warning" hidden role="status"></p><section class="kpis" id="kpis"></section>
-
-  <div class="action-buttons">
-    <button type="button" class="btn-action btn-primary-action" onclick="abrirModalContrato()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg> Novo Contrato</button>
-    <button type="button" class="btn-action btn-green-action" onclick="abrirCalculadora()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line></svg> Simulador de Proposta</button>
-  </div>
-
-  <!-- CARD DE CAIXA DISPONÍVEL -->
-  <div class="card-caixa">
-    <div class="caixa-info">
-      <span class="caixa-label">💰 Caixa Disponível para Empréstimos</span>
-      <span class="caixa-value nao-definido" id="txt-caixa">Não definido</span>
-    </div>
-    <button type="button" class="btn-gerenciar-caixa" onclick="abrirModalCaixa()">⚙️ Gerenciar</button>
-  </div>
-
-  <section class="card" style="margin-top:16px">
-    <div class="card-head"><h2>Recebimento da carteira</h2><span class="badge badge-green" id="badge-progresso">—</span></div>
-    <div class="bar"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
-    <div class="bar-legend"><span>Recebido <strong id="txt-recebido">—</strong></span><span>A receber <strong id="txt-areceber">—</strong></span></div>
-  </section>
-
-  <section class="card">
-    <div class="card-head"><h2>Visão Geral (Status)</h2></div>
-    <div class="chart-row">
-      <div class="chart-box"><canvas id="grafico-v1"></canvas></div>
-      <ul class="legend" id="legenda-v1"></ul>
-    </div>
-  </section>
-
-  <!-- BOTÃO DE CONTROLE DE CLIENTES -->
-  <button type="button" class="btn-banner-clientes" onclick="abrirTelaClientes()">
-    <div class="icon-text">
-      <span style="font-size: 1.4rem;">👥</span>
-      Acessar Controle de Clientes
-    </div>
-    <div class="arrow">→</div>
-  </button>
-
-  <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block"></i> Juros</h2><span class="badge badge-amber" id="badge-juros">—</span></div><ul id="lista-juros"></ul></section>
-
-  <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block"></i> Em atraso</h2><span class="badge badge-red" id="badge-atraso">—</span></div><ul id="lista-atraso"></ul></section>
-  
-  <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block"></i> Em dia</h2><span class="badge badge-blue" id="badge-dia">—</span></div><ul id="lista-dia"></ul></section>
-  
-  <section class="card"><div class="card-head"><h2><i style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></i> Pagos / quitados</h2><span class="badge badge-green" id="badge-pagos">—</span></div><ul id="lista-pagos"></ul></section>
-
-  <!-- NOVA SEÇÃO DE ANÁLISE AVANÇADA -->
-  <div style="margin-top: 30px; margin-bottom: 10px;">
-    <h2 style="font-size: 1rem; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 8px;">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-      Análise Avançada da Carteira
-    </h2>
-  </div>
-
-  <div class="grid-graficos-avancados">
-    <div class="grafico-card">
-      <h3>⚠️ Atrasos por Período</h3>
-      <div style="position: relative; height: 200px; width: 100%;" id="container-grafico-aging">
-        <canvas id="grafico-aging"></canvas>
-      </div>
-    </div>
-
-    <div class="grafico-card">
-      <h3>💰 Composição Capital x Juros</h3>
-      <div style="position: relative; height: 200px; width: 100%;">
-        <canvas id="grafico-composicao"></canvas>
-      </div>
-    </div>
-
-    <div class="grafico-card" style="grid-column: 1 / -1;">
-      <h3>📈 Evolução de Recebimentos (Mensal)</h3>
-      <div style="position: relative; height: 220px; width: 100%;">
-        <canvas id="grafico-evolucao"></canvas>
-      </div>
-    </div>
-  </div>
-
-</main>
-
-<!-- TELA DE CONTROLE DE CLIENTES -->
-<div class="tela-cheia" id="tela-clientes">
-  <div class="tela-header">
-    <h2>Controle de Clientes</h2>
-    
-    <!-- FILTRO DE CLIENTES -->
-    <div class="filtro-clientes-container">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--gold); flex-shrink:0;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-      <select class="select-filtro" id="filtro-clientes" onchange="renderizarTelaClientes()">
-        <option value="todos">Todos os clientes</option>
-        <option value="atraso">Atraso</option>
-        <option value="saldo">Saldo Devedor</option>
-        <option value="juros">Juros</option>
-        <option value="contratos">Contratos</option>
-        <option value="lucro">Lucro</option>
-      </select>
-    </div>
-
-    <button class="btn-voltar" onclick="fecharTelaClientes()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-      Voltar ao Painel
-    </button>
-  </div>
-  <div class="inner" id="lista-clientes-container">
-    <!-- Conteúdo gerado via JS -->
-  </div>
-</div>
-
-<!-- MODAL NOVO CONTRATO / EDITAR -->
-<div class="modal-overlay" id="modal-contrato">
-  <div class="modal-box">
-    <button type="button" class="modal-close" onclick="fecharModalContrato()">×</button>
-    <h2 id="titulo-modal">Lançar Novo Contrato</h2>
-    <form id="form-contrato" onsubmit="salvarContrato(event)">
-      <input type="hidden" id="ct-doc-id"><input type="hidden" id="ct-revisao">
-      <div class="form-group" id="ct-cliente-group"><label for="ct-cliente">Cliente existente (opcional)</label><select id="ct-cliente" onchange="selecionarCliente()"><option value="">Novo cliente</option></select></div>
-      <p class="notice" id="ct-notice"></p>
-      <div class="form-group"><label>Nome do Cliente</label><input type="text" id="ct-nome" required placeholder="Nome completo"></div>
-      <div class="form-group"><label>WhatsApp (Opcional)</label><input type="tel" id="ct-whatsapp" placeholder="Ex: 11999998888"></div>
-      <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" step="0.01" id="ct-valor" min="0.01" max="100000000" required placeholder="10000"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" step="0.01" id="ct-taxa" min="0" max="1000" required placeholder="15"></div></div>
-      <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="ct-prazo" min="1" max="120" step="1" required placeholder="12"></div></div>
-      <div class="form-row">
-        <div class="form-group"><label>Data de Início</label><input type="date" id="ct-inicio" required></div>
-        <div class="form-group"><label>Primeiro vencimento</label><input type="date" id="ct-venc" required></div>
-      </div>
-      
-      <button type="submit" class="btn-submit" id="btn-salvar-contrato">Salvar Alterações</button>
-      <button type="button" class="btn-cancelar" onclick="fecharModalContrato()">Cancelar</button>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL GERENCIAR CAIXA -->
-<div class="modal-overlay" id="modal-caixa">
-  <div class="modal-box">
-    <button type="button" class="modal-close" onclick="fecharModalCaixa()">×</button>
-    <h2>Gerenciar Caixa</h2>
-    <form onsubmit="salvarCaixa(event)">
-      <div class="form-group">
-        <label>Saldo Disponível (R$)</label>
-        <input type="number" step="0.01" id="input-caixa" placeholder="Ex: 50000">
-      </div>
-      <p style="font-size: 0.75rem; color: var(--muted); margin-bottom: 15px; text-align: center;">
-        Defina ou ajuste o saldo real. Lançamentos futuros serão movimentados automaticamente. O histórico registra os ajustes; não há recálculo retroativo.
-      </p>
-      <button type="submit" class="btn-submit">Salvar Caixa</button><button type="button" class="btn-cancelar" onclick="abrirHistoricoCaixa()">Histórico do caixa</button>
-      <button type="button" class="btn-cancelar" onclick="fecharModalCaixa()">Cancelar</button>
-    </form>
-  </div>
-</div>
-
-<!-- MODAL CALCULADORA -->
-<div class="modal-overlay" id="modal-calculadora">
-  <div class="modal-box">
-    <div class="calc-container">
-      <!-- BOTÃO X MOVIDO PARA CÁ -->
-      <button type="button" class="modal-close" onclick="fecharCalculadora()" style="color:#fff; font-size:2rem; top:15px; right:15px; z-index:100;">&times;</button>
-      
-      <div class="calc-header"><h1>Simulador de Proposta</h1><p>Preencha os dados e envie para o cliente.</p></div>
-      <div class="calc-grid-layout">
-        <div class="calc-form-section">
-          <div class="form-group"><label>Nome do Cliente</label><input type="text" id="calc-nome" placeholder="Ex: João Silva" oninput="calcularSimulacao()"></div>
-          <div class="form-row"><div class="form-group"><label>Valor (R$)</label><input type="number" id="calc-valor" min="0.01" max="100000000" step="0.01" placeholder="10000" oninput="calcularSimulacao()"></div><div class="form-group"><label>Juros (% a.m.)</label><input type="number" id="calc-taxa" min="0" max="1000" step="0.01" placeholder="15" oninput="calcularSimulacao()"></div></div>
-          <div class="form-row"><div class="form-group"><label>Parcelas</label><input type="number" id="calc-parcelas" min="1" max="120" step="1" placeholder="12" oninput="calcularSimulacao()"></div><div class="form-group"><label>Vencimento</label><input type="date" id="calc-venc" oninput="calcularSimulacao()"></div></div>
-          <div class="calc-box-atraso"><h3>⚠️ Atraso (Opcional)</h3><div class="form-row"><div class="form-group"><label>Quitação</label><input type="date" id="calc-quit" oninput="calcularSimulacao()"></div><div class="form-group"><label>Multa/Dia (R$)</label><input type="number" id="calc-multa" min="0" step="0.01" placeholder="10.00" oninput="calcularSimulacao()"></div></div></div>
-          <div class="calc-box-desconto"><h3>🤝 Negociação</h3><div class="form-group" style="margin-bottom:0"><label>Desconto (R$)</label><input type="number" id="calc-desconto" min="0" step="0.01" placeholder="0.00" oninput="calcularSimulacao()"></div></div>
-        </div>
-        <div class="proposta-card">
-          <!-- TÍTULO ALTERADO AQUI -->
-          <div class="proposta-header"><h2>Proposta Financeira</h2></div>
-          
-          <div class="proposta-row"><span>Cliente:</span><span id="calc-out-cliente">---</span></div>
-          <div class="proposta-row"><span>Valor Solicitado:</span><span id="calc-out-valor">R$ 0,00</span></div>
-          <div class="proposta-row"><span>Taxa mensal:</span><span id="calc-out-juros">0%</span></div>
-          <div class="proposta-row"><span>Parcelas:</span><span id="calc-out-parcelas">0x</span></div>
-          <div class="proposta-row" style="border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 10px;"><span>Valor da Parcela:</span><span id="calc-out-parcela">R$ 0,00</span></div>
-          <div class="proposta-row" id="calc-row-atraso" style="display:none; color: #fca5a5;"><span>Multa por Atraso:</span><span id="calc-out-atraso">+ R$ 0,00</span></div>
-          <div class="proposta-row" id="calc-row-desconto" style="display:none; color: #6ee7b7;"><span>Desconto Especial:</span><span id="calc-out-desconto">- R$ 0,00</span></div>
-          <div class="proposta-total"><p id="calc-label-total">Total a Pagar</p><h3 id="calc-out-total">R$ 0,00</h3></div>
-          <p class="notice" id="calc-notice"></p><p class="proposta-obs">Juros simples sobre o capital inicial. Simulação sujeita a aprovação.<br>Válido até <span id="calc-data-hoje"></span>.</p>
-          <button type="button" class="btn-copy" onclick="copiarSimulacao()">Copiar Proposta</button>
-          <button type="button" class="btn-cancelar" onclick="fecharCalculadora()" style="color: var(--muted); border-color: rgba(255,255,255,0.1); margin-top: 8px;">Fechar Simulador</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL DE PAGAMENTOS E HISTÓRICO -->
-<div class="modal-overlay" id="modal-pagamento"><div class="modal-box"><button class="modal-close" type="button" onclick="fecharPagamento()">×</button><h2>Registrar recebimento</h2><p class="notice" id="pg-resumo"></p><form onsubmit="salvarPagamento(event)"><input type="hidden" id="pg-id"><input type="hidden" id="pg-revisao"><div class="form-group"><label for="pg-tipo">Tipo</label><select id="pg-tipo" onchange="atualizarPagamento()"><option value="normal">Parcela / pagamento parcial</option><option value="juros">Somente juros e renovar vencimento</option><option value="quitacao">Quitação integral</option></select></div><div class="form-group"><label for="pg-valor">Valor recebido (R$)</label><input id="pg-valor" type="number" step="0.01" min="0.01" required></div><div class="form-group"><label for="pg-data">Data real do recebimento</label><input id="pg-data" type="date" required></div><p class="notice" id="pg-info"></p><button class="btn-submit" type="submit">Confirmar recebimento</button><button class="btn-cancelar" type="button" onclick="fecharPagamento()">Cancelar</button></form></div></div>
-<div class="modal-overlay" id="modal-historico"><div class="modal-box"><button type="button" class="modal-close" onclick="fecharHistorico()">×</button><h2 id="hist-titulo">Histórico</h2><p class="notice" id="hist-notice"></p><div class="history-list" id="hist-list"></div><button type="button" class="btn-cancelar" onclick="fecharHistorico()">Fechar</button></div></div>
-</div><!-- app-content -->
-<script type="module">
-if(!window.isSecureContext){document.getElementById('auth-message').textContent='Conexão não segura. Acesse o NOSREDNA por HTTPS antes de informar credenciais ou dados financeiros.';throw new Error('HTTPS necessário');}
-let initializeApp,getFirestore,collection,doc,onSnapshot,query,where,getDocFromServer,runTransaction,serverTimestamp;
-let getAuth,onAuthStateChanged,signInWithEmailAndPassword,setPersistence,browserSessionPersistence,signOut,sendPasswordResetEmail;
-try {
- ({initializeApp}=await import('firebase/app'));
- ({getFirestore,collection,doc,onSnapshot,query,where,getDocFromServer,runTransaction,serverTimestamp}=await import('firebase/firestore'));
- ({getAuth,onAuthStateChanged,signInWithEmailAndPassword,setPersistence,browserSessionPersistence,signOut,sendPasswordResetEmail}=await import('firebase/auth'));
-} catch(e){document.getElementById('auth-message').textContent='Não foi possível carregar o Firebase. Confira sua conexão e recarregue a página.';throw e;}
-const firebaseConfig = {
-  apiKey: "AIzaSyCYto4CuSvFWr2KqWUsnqMrPlYsCyJw90M",
-  authDomain: "nosredna-app.firebaseapp.com",
-  projectId: "nosredna-app",
-  storageBucket: "nosredna-app.firebasestorage.app",
-  messagingSenderId: "813898158264",
-  appId: "1:813898158264:web:e2fa3684489bef8d67e44d",
-  measurementId: "G-7GZDMLH9W7"
-};
-
-// Regras financeiras puras: valores monetários internos em centavos inteiros.
-const cents = n => {const v=Number(n);return Number.isFinite(v)?Math.sign(v)*Math.round((Math.abs(v)+Number.EPSILON)*100):NaN;};
-const money = n => n / 100;
-const int = n => Number.isSafeInteger(n) && n >= 0;
-const safeCents = (n, fallback=0) => { const x = cents(n); return int(x) ? x : fallback; };
-const sum = (a, f) => a.reduce((s,x)=>s+f(x),0);
-const clone = x => JSON.parse(JSON.stringify(x));
-
-// UUID v4: usa a API nativa quando disponível e bytes aleatórios seguros como alternativa.
-function gerarUUID() {
-  const c = globalThis.crypto;
-  if (typeof c?.randomUUID === 'function') return c.randomUUID();
-  if (typeof c?.getRandomValues !== 'function') throw Error('Navegador sem suporte à geração segura de identificadores. Utilize um navegador atualizado e HTTPS.');
-  const bytes = c.getRandomValues(new Uint8Array(16));
-  bytes[6] = (bytes[6] & 0x0f) | 0x40;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  const h = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
-  return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
-}
-
-const iso = s => { if(typeof s !== 'string') return ''; const v = /^\d{2}\/\d{2}\/\d{4}$/.test(s) ? s.split('/').reverse().join('-') : s; if(!/^\d{4}-\d{2}-\d{2}$/.test(v)) return ''; const d=new Date(v+'T00:00:00Z'); return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===v?v:''; };
-const pt = s => iso(s) ? iso(s).split('-').reverse().join('/') : '—';
-function today(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-function dayDiff(a,b){return Math.round((Date.parse(a+'T00:00:00Z')-Date.parse(b+'T00:00:00Z'))/86400000);}
-function addMonths(s,n,anchor=Number(s.slice(8))){const [y,m]=s.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+n,1));const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(anchor,last));return d.toISOString().slice(0,10);}
-const legacyClient = (name,phone) => 'legado:'+encodeURIComponent(String(name||'').trim().toLocaleLowerCase('pt-BR').replace(/\s+/g,' ')+'|'+String(phone||'').replace(/\D/g,''));
-function splitCents(n,q,i){return Math.floor(n/q)+(i<n%q?1:0);}
-function makeSchedule(p,j,q,first){return Array.from({length:q},(_,i)=>({venc:addMonths(first,i),diaBase:Number(first.slice(8)),principal:splitCents(p,q,i),juros:splitCents(j,q,i),principalPago:0,jurosPago:0}));}
-const openAmount = x => x.principal-x.principalPago+x.juros-x.jurosPago;
-function totals(c){const p=sum(c.parcelas,x=>x.principal),j=sum(c.parcelas,x=>x.juros),pp=sum(c.parcelas,x=>x.principalPago),jp=sum(c.parcelas,x=>x.jurosPago),extra=c.jurosExtrasCentavos||0;return {p,j,pp,jp,extra,principalAberto:p-pp,jurosAberto:j-jp,saldo:p+j-pp-jp,pago:pp+jp+extra,lucro:jp+extra,total:p+j+extra};}
-function derive(c,now=today()){
- const t=totals(c), open=c.parcelas.filter(x=>openAmount(x)>0).sort((a,b)=>a.venc.localeCompare(b.venc));
- const venc=open[0]?.venc||c.parcelas.at(-1)?.venc||c.primeiroVenc;
- const overdue=open.filter(x=>x.venc<now);
- const status=t.saldo===0?'Pago':overdue.length?'Em Atraso':c.modoJuros?'Juros':'Em Dia';
- return {...c,...t,venc:pt(venc),vencISO:venc,status,atrasoCentavos:sum(overdue,openAmount),diasAtraso:overdue.length?dayDiff(now,overdue[0].venc):0};
-}
-function normalize(raw,id=''){
- if(raw.schemaVersion===2){if(!Array.isArray(raw.parcelas)||!raw.parcelas.length||raw.parcelas.length>120||raw.parcelas.some(x=>!x||!iso(x.venc)||iso(x.venc)!==x.venc||![x.principal,x.juros,x.principalPago,x.jurosPago].every(int)||x.principalPago>x.principal||x.jurosPago>x.juros)||!int(raw.jurosExtrasCentavos??0)||typeof raw.nome!=='string'||typeof raw.whatsapp!=='string'||typeof raw.clienteId!=='string'||!Number.isFinite(raw.taxa)||raw.taxa<0||!Number.isInteger(raw.mesesJuros)||raw.mesesJuros<0)throw Error('Contrato v2 inválido: '+id);const c={...raw,jurosExtrasCentavos:raw.jurosExtrasCentavos??0,docId:id};if(!Object.values(totals(c)).every(int)||!int(c.revisao??0)||(c.caixaCapitalCentavos!=null&&!int(c.caixaCapitalCentavos)))throw Error('Totais ou revisão inválidos: '+id);return c;}
- if(raw.schemaVersion && raw.schemaVersion!==1)throw Error('Versão de contrato desconhecida: '+id);
- const p=safeCents(raw.valor),j=Math.max(0,safeCents(raw.total,p+safeCents(raw.juros))-p), paid=safeCents(raw.pago), months=Math.max(0,Math.trunc(Number(raw.mesesJuros)||0));
- const due=iso(raw.venc),start=iso(raw.inicio), first=due||start||today();
- const parcelas=makeSchedule(p,j,1,first);const x=parcelas[0];let extra=0;
- // Não inventar recebimentos antigos: aproveitar apenas o total gravado, separando juros conforme o contador legado.
- if(raw.status==='Pago'){x.principalPago=Math.min(p,Math.max(0,paid-j));x.jurosPago=Math.min(j,paid);extra=Math.max(0,paid-p-j);}
- else {const renewal=Math.min(paid,Math.max(0,months* Math.round(p*(Number(raw.taxa)||0)/100)));x.jurosPago=Math.min(j,renewal);extra=renewal-x.jurosPago;let rest=paid-renewal;let interest=Math.min(j-x.jurosPago,rest);x.jurosPago+=interest;rest-=interest;x.principalPago=Math.min(p,rest);extra+=Math.max(0,rest-x.principalPago);}
- const review=!due||!start||!p||!Number.isFinite(Number(raw.taxa))||months>0||Number(raw.prazo)>1||safeCents(raw.saldo)!==openAmount(x)||(raw.status==='Pago'&&openAmount(x)>0);
- return {docId:id,schemaVersion:2,usuarioId:raw.usuarioId,clienteId:raw.clienteId||legacyClient(raw.nome,raw.whatsapp),nome:String(raw.nome||''),whatsapp:String(raw.whatsapp||''),valor:money(p),taxa:Number(raw.taxa)||0,prazo:Math.max(1,Math.trunc(Number(raw.prazo)||1)),inicio:pt(start),primeiroVenc:first,modelo:'legado',parcelas,jurosExtrasCentavos:extra,mesesJuros:months,modoJuros:raw.status==='Juros'||raw.status==='Só Juros',historicoAnteriorCentavos:paid,legadoRevisar:review,legadoOriginal:{valor:raw.valor??null,juros:raw.juros??null,total:raw.total??null,pago:raw.pago??null,saldo:raw.saldo??null,status:raw.status??null,venc:raw.venc??null,mesesJuros:raw.mesesJuros??0,prazo:raw.prazo??null},caixaCapitalCentavos:null,ultimoPagamentoId:null,revisao:0};
-}
-function serialize(c){const d=derive(c), out={...c,valor:money(d.p),juros:money(d.j),total:money(d.total),pago:money(d.pago),saldo:money(d.saldo),venc:d.venc,status:d.status};delete out.docId;return out;}
-function applyPayment(c,kind,amount){
- if(!['normal','juros','quitacao'].includes(kind))throw Error('Tipo de recebimento inválido.');const next=clone(c), t=totals(next);if(t.saldo<=0)throw Error('Contrato já quitado.');let paid=0, principal=0, interest=0, extra=0;
- if(kind==='juros'){
-   amount=Math.round(t.principalAberto*next.taxa/100);if(!int(amount)||!amount)throw Error('Não há juros mensais positivos para renovar.');let left=amount;
-   for(const x of next.parcelas){const take=Math.min(x.juros-x.jurosPago,left);x.jurosPago+=take;left-=take;interest+=take;}
-   extra=left;next.jurosExtrasCentavos=(next.jurosExtrasCentavos??0)+extra;next.mesesJuros++;next.modoJuros=true;
-   for(const x of next.parcelas)if(openAmount(x)>0)x.venc=addMonths(x.venc,1,x.diaBase||Number(x.venc.slice(8)));
-   paid=amount;
- } else {
-   if(kind==='quitacao')amount=t.saldo;
-   if(!int(amount)||amount<=0||amount>t.saldo)throw Error('Informe um valor positivo que não ultrapasse o saldo.');let left=amount;
-   for(const x of next.parcelas){let a=Math.min(x.juros-x.jurosPago,left);x.jurosPago+=a;left-=a;interest+=a;a=Math.min(x.principal-x.principalPago,left);x.principalPago+=a;left-=a;principal+=a;}
-   next.modoJuros=false;paid=amount;
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta name="robots" content="noindex,nofollow"><title>NOSREDNA Premium V5.0</title><script>if(location.protocol==='http:'&&/^(www\.)?nosredna\.com\.br$/i.test(location.hostname))location.replace('https://www.nosredna.com.br'+location.pathname+location.search+location.hash);</script><style>
+:root{color-scheme:dark;--bg:#0b1120;--panel:#131d30;--line:#26334a;--ink:#f8fafc;--muted:#94a3b8;--gold:#eab308;--green:#34d399;--red:#f87171;--blue:#60a5fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px}h2{font-size:17px}h3{font-size:15px}.muted,small{color:var(--muted)}.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;background:#080d19;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;flex:none;background:var(--gold);border-radius:11px;display:grid;place-items:center}.logo svg{width:27px;height:27px}.brand b{font-size:19px;letter-spacing:.3px}.premium{font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:750}.navlabel{font-size:10px;color:var(--muted);letter-spacing:1.2px;padding:0 11px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid transparent;background:none;color:var(--muted);padding:11px;border-radius:8px;font-weight:550}.nav button[aria-current=true]{background:#262515;border-color:#49401a;color:#facc15}.nav button:hover{background:#192235}.nav svg,.action svg{width:18px;height:18px;flex:none}.sidefoot{margin-top:auto;border-top:1px solid var(--line);padding-top:15px;font-size:12px}.main{min-width:0}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;gap:12px;background:#0d1525}.topright{display:flex;gap:10px;align-items:center}.tag{padding:5px 10px;border:1px solid #51441a;color:#facc15;border-radius:20px;font-size:11px;font-weight:650;white-space:nowrap}.avatar{height:34px;width:34px;border-radius:50%;background:#24334b;display:grid;place-items:center;font-weight:700}.content{max-width:1420px;margin:auto;padding:24px 30px 40px}.notice{color:#f2d78a;background:#242216;border:1px solid #4b401e;padding:9px 13px;border-radius:8px;font-size:12px;margin-bottom:22px}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.heading p{color:var(--muted);margin-top:5px}.actions,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.action,button.primary,button.secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:#182337;padding:10px 13px;border-radius:8px;font-weight:650}.action.gold,button.primary{background:var(--gold);color:#101522;border-color:var(--gold)}.action:hover,button.primary:hover{filter:brightness(1.13)}.section{display:none}.section.active{display:block}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.kpi strong{display:block;font-size:21px;margin:5px 0;overflow-wrap:anywhere}.kpi small{display:block}.mainkpi{min-height:119px;position:relative}.mainkpi strong{display:block;font-size:clamp(21px,2.2vw,29px);letter-spacing:-.7px;font-weight:730;margin:7px 0 4px}.mainkpi .mark{position:absolute;right:15px;top:15px;color:var(--muted)}.mainkpi .mark svg{width:19px;height:19px}.green{color:var(--green)}.blue{color:var(--blue)}.goldtext{color:var(--gold)}.danger{color:var(--red)}.dashboard-panels{display:grid;grid-template-columns:1.05fr 1fr;gap:15px;margin:15px 0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel-head>svg{width:20px;height:20px;color:var(--muted);flex:none}.panel-head p{font-size:12px;color:var(--muted)}.chart{display:flex;align-items:center;gap:24px;min-height:165px}.ring{width:145px;height:145px;flex:none;border-radius:50%;background:#26334a;display:grid;place-items:center}.ringcenter{width:110px;height:110px;background:var(--panel);border-radius:50%;display:grid;align-content:center;text-align:center}.ringcenter b{font-size:15px}.ringcenter small{font-size:11px}.legend{flex:1;min-width:0;display:grid;gap:14px}.legendline{display:flex;align-items:center;gap:8px;font-size:12px}.legendline span:last-child{margin-left:auto;font-weight:700;white-space:nowrap}.dot{width:9px;height:9px;border-radius:3px;flex:none}.upcoming{display:grid;gap:0}.due{padding:11px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.due:last-child{border-bottom:0}.due .date{background:#202d42;border-radius:8px;padding:7px;text-align:center;min-width:47px;font-size:11px;color:var(--muted)}.due .date b{font-size:19px;color:var(--ink);display:block;line-height:1.1}.due .who{flex:1;min-width:0}.due .who b{display:block;overflow-wrap:anywhere}.due .who small{font-size:11px}.due strong{white-space:nowrap}.tablewrap,.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}th,td{padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:top}td{overflow-wrap:anywhere}table tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;color:var(--green);background:#12372e;white-space:nowrap}.pill.late{color:var(--red);background:#40232c}.pill.closed{color:var(--muted);background:#253145}label{display:block;color:var(--muted);font-size:12px;margin:8px 0}input,select,textarea{background:#0b1322;border:1px solid var(--line);border-radius:8px;padding:10px;max-width:100%;color:var(--ink)}label input,label select,label textarea{display:block;width:100%;margin-top:5px}form .grid{grid-template-columns:repeat(3,minmax(0,1fr))}form button{margin-top:12px}details.card{margin-top:10px}summary{cursor:pointer;font-weight:650}details p{margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#msg{font-size:12px;color:var(--muted);margin:0 0 10px;white-space:pre-wrap}#msg:empty{display:none}.subtle{color:var(--muted);font-size:12px}.space{margin-top:15px}.empty{color:var(--muted);padding:12px 0}.foot{color:var(--muted);font-size:11px;text-align:center;margin-top:24px}.mini{display:none}.section[hidden]{display:none!important}.nav button:focus-visible{outline:2px solid var(--gold)}
+@media(max-width:1100px){.shell{grid-template-columns:190px minmax(0,1fr)}.content{padding:20px}.top{padding:0 20px}.chart{gap:13px}.ring{width:115px;height:115px}.ringcenter{width:85px;height:85px}.ringcenter b{font-size:12px}.dashboard-panels{grid-template-columns:1fr}.grid{gap:10px}}@media(max-width:740px){.shell{display:block}.side{position:static;height:auto;padding:13px 14px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.navlabel,.sidefoot{display:none}.nav{display:flex;overflow:auto;padding-bottom:3px;gap:4px}.nav button{white-space:nowrap;padding:8px;font-size:12px}.nav svg{display:none}.top{height:49px;padding:0 14px}.top .avatar,.top .username{display:none}.content{padding:15px 12px 25px}.heading{display:block}.heading .actions{margin-top:12px}h1{font-size:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mainkpi{min-height:110px;padding:12px}.mainkpi strong{font-size:21px}.mainkpi .mark{display:none}.panel{padding:14px}.chart{gap:18px}.card{padding:12px}form .grid{grid-template-columns:1fr}.dashboard-panels{gap:10px}.tag{font-size:10px}.notice{margin-bottom:15px}.kpi strong{font-size:17px}}@media(max-width:370px){.mainkpi strong{font-size:18px}.chart{gap:9px}.ring{width:95px;height:95px}.ringcenter{width:72px;height:72px}.legendline{font-size:11px}}
+#firebase-panel [hidden]{display:none!important}#firebase-panel .ok{color:#6ee7b7}#firebase-panel .bad{color:#fca5a5}#firebase-panel .warn{color:#fde68a}#firebase-panel p{margin:10px 0;overflow-wrap:anywhere}#firebase-panel button:disabled{opacity:.45;cursor:not-allowed}
+[hidden]{display:none!important}.review-card{margin-top:14px}.review-card label{min-width:0}button:disabled{opacity:.45;cursor:not-allowed}.topright{flex-wrap:wrap}.topright .action{padding:6px 10px}.notice{overflow-wrap:anywhere} @media(max-width:740px){.top{height:auto;min-height:49px;flex-wrap:wrap;padding:8px 14px}.review-card .grid{grid-template-columns:1fr}.tag{white-space:normal}}</style></head><body><section id="gate" style="max-width:480px;margin:15vh auto;padding:24px"><h1>NOSREDNA Premium</h1><p id="gate-msg" style="margin:12px 0">Conectando com segurança…</p><a href="acesso.html" style="color:#eab308">Voltar ao acesso</a></section><div class="shell" hidden=""><aside class="side"><div class="brand"><span class="logo"><svg viewbox="0 0 32 32"><path d="M7 25V7M25 25V7M7 25L25 7" fill="none" stroke="#101522" stroke-linecap="round" stroke-width="4.5"></path></svg></span><div><b>NOSREDNA</b><div class="premium">✓ PREMIUM · V5.0</div></div></div><div><p class="navlabel">GESTÃO DA CARTEIRA</p><nav aria-label="Navegação" class="nav"><button aria-current="true" data-view="dashboard"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg>Visão geral</button><button aria-current="false" data-view="clientes"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"></path></svg>Clientes</button><button aria-current="false" data-view="contratos"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7m-7 4h7"></path></svg>Contratos</button><button aria-current="false" data-view="financeiro"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="15" rx="3" width="18" x="3" y="5"></rect><path d="M3 9h18m-6 5h6m-5 0h.1"></path></svg>Financeiro</button><button aria-current="false" data-view="relatorios"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 3v18h18M7 16l5-5 4 3 5-7"></path></svg>Indicadores</button><button aria-current="false" data-view="auditoria"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 2l8 4v6c0 5-8 10-8 10S4 17 4 12V6z M8 12l3 3 5-6"></path></svg>Auditoria</button><button aria-current="false" data-view="migracao"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"></path></svg>Migração</button></nav></div><div class="sidefoot">NOSREDNA Premium V5.0 · Gestão financeira</div></aside><div class="main"><header class="top"><span class="muted" id="crumb">Painel / Visão geral</span><div class="topright"><span class="tag" id="connection-tag">CONECTANDO</span><div class="avatar">V5</div><span class="username" id="account-name"></span><button class="action" id="logout" type="button">Sair</button></div></header><main class="content"><p class="notice" id="connection-notice">Conectando ao Firebase. Aguarde antes de registrar operações.</p><p id="msg" role="status"></p>
+<section class="section active" id="view-dashboard"><div class="heading"><div><h1>Visão geral da carteira</h1><p>Acompanhe capital, recebimentos e vencimentos.</p></div><div class="actions"><button class="action" data-view="simulador">Simulador</button><button class="action gold" data-operation="contrato"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg> Novo empréstimo</button></div></div><div class="grid" id="hero-kpis"></div><div class="dashboard-panels"><article class="panel"><div class="panel-head"><div><h2>Composição do patrimônio</h2><p>Caixa + capital em aberto · valor nominal</p></div><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="15" rx="3" width="18" x="3" y="5"></rect><path d="M3 9h18m-6 5h6m-5 0h.1"></path></svg></div><div class="chart"><div class="ring" id="ring"><div class="ringcenter"><small>Total nominal</small><b id="ring-total">—</b></div></div><div class="legend" id="legend"></div></div></article><article class="panel"><div class="panel-head"><div><h2>Próximos vencimentos</h2><p>Obrigações em aberto com data definida</p></div><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v5m10-5v5M3 10h18"></path></svg></div><div class="upcoming" id="upcoming"></div></article></div><article class="panel"><div class="panel-head"><div><h2>Carteira de contratos</h2><p>Resumo dos contratos atuais</p></div><button class="action" data-view="contratos">Ver contratos</button></div><div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Modalidade</th><th>Capital em aberto</th><th>Saldo a receber</th><th>Situação</th></tr></thead><tbody id="summary-contracts"></tbody></table></div></article></section>
+<section class="section" id="view-clientes"><div class="heading"><div><h1>Clientes</h1><p>Cadastro e exposição financeira por cliente.</p></div><button class="action gold" data-operation="cliente">+ Cadastrar cliente</button></div><article class="panel"><div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Contratos ativos</th><th>Capital em aberto</th><th>Saldo a receber</th></tr></thead><tbody id="client-list"></tbody></table></div></article></section>
+<section class="section" id="view-contratos"><div class="heading"><div><h1>Contratos</h1><p>Condições financeiras e obrigações de cada empréstimo.</p></div><div class="actions"><button class="action gold" data-operation="contrato">+ Novo empréstimo</button><button class="action" data-operation="recebimento">Registrar recebimento</button></div></div><article class="panel"><div class="actions"><button class="action" data-operation="renovar">Renovar</button><button class="action" data-operation="prorrogar">Prorrogar</button><button class="action" data-operation="quitar">Quitar</button><button class="action" data-operation="renegociar">Renegociar</button><button class="action" data-operation="ajuste">Ajustes</button></div><div class="space" id="contracts"></div></article></section>
+<section class="section" id="view-financeiro"><div class="heading"><div><h1>Central financeira</h1><p>Gerencie aportes, retiradas, despesas e conciliação.</p></div></div><article class="panel"><div class="actions"><button class="action" data-operation="saldo_inicial">Saldo inicial</button><button class="action" data-operation="aporte">Aporte</button><button class="action" data-operation="retirada">Retirada</button><button class="action" data-operation="despesa">Despesa</button><button class="action" data-operation="conciliar">Conciliar</button><button class="action" data-operation="estorno">Estornar</button></div><div class="space" id="cash-summary"></div></article><article class="panel space"><h2>Conciliações registradas</h2><div id="recon-list"></div></article></section>
+<section class="section" id="view-operacao"><div class="heading"><div><h1>Registrar operação</h1><p>Confira os dados antes de confirmar. A operação será registrada no Firebase.</p></div><button class="action" data-view="dashboard">Voltar à visão geral</button></div><article class="panel"><label>Tipo de operação<select id="op"></select></label><form id="form"><div class="grid formgrid" id="fields"></div><p class="muted" id="hint"></p><button class="primary" type="submit">Validar e registrar</button></form></article></section>
+<section class="section" id="view-simulador"><div class="heading"><div><h1>Simulador financeiro</h1><p>Compare as quatro modalidades, sem registrar um contrato.</p></div><button class="action" data-view="dashboard">Voltar</button></div><article class="panel"><form id="sim-form"><div class="grid formgrid"><label>Capital (R$)<input min="0.01" name="capital" required="" step="0.01" type="number" value="250"/></label><label>Taxa (%)<input max="1000" min="0" name="taxa" required="" step="0.01" type="number" value="30"/></label><label>Modalidade<select id="sim-mode" name="modalidade"></select></label><label>Parcelas (apenas modalidades parceladas)<input max="120" min="1" name="parcelas" required="" type="number" value="7"/></label><label>Primeiro vencimento<input name="primeiroVenc" required="" type="date"/></label></div><p class="muted">Taxa total para pagamento único ou fixo; taxa mensal para as outras modalidades. Valores ilustrativos, sujeitos às condições aplicáveis.</p><button class="action gold" type="submit">Calcular</button></form><div aria-live="polite" class="space" id="sim-result"></div></article></section><section class="section" id="view-relatorios"><div class="heading"><div><h1>Indicadores financeiros</h1><p>Indicadores da carteira na posição atual. </p></div></div><div class="grid" id="kpis"></div><article class="panel space"><h2>Vencimentos e projeções</h2><label>Mês de referência<input id="calendar-month" type="month"/></label><div id="calendar-data"></div><div class="space" id="risk-data"></div></article></section>
+<section class="section" id="view-auditoria"><div class="heading"><div><h1>Histórico e auditoria</h1><p>Histórico de operações da carteira V5.</p></div><button class="action" id="export">Exportar extrato CSV</button></div><article class="panel"><label>Filtrar por tipo, cliente ou ID<input id="filter" placeholder="Ex.: recebimento"/></label><div class="scroll"><table><thead><tr><th>Data / operação</th><th>Capital / juros / multa recebidos</th><th>Impacto no caixa</th><th>Saldo caixa</th><th>Detalhes</th></tr></thead><tbody id="events"></tbody></table></div></article><article class="panel space"><h2>Arquivo anterior à V5</h2><p class="muted">Os registros históricos originais estão disponíveis na central de migração.</p><button class="action" data-view="migracao">Consultar arquivo V4</button><button class="action" onclick="window.print()">Imprimir relatório</button></article></section>
+<section class="section" id="view-migracao"><div class="heading"><div><h1>Migração e arquivo V4</h1><p>Preserve seus registros originais e revise os saldos antes da conversão.</p></div></div><article class="panel"><p id="legacy-summary">Consultando registros anteriores…</p><div class="actions space"><button class="action" id="backup">Baixar cópia de segurança V4</button><button class="action" id="review-refresh">Atualizar carteira</button></div><p class="muted space">A migração não movimenta dinheiro. Confirme os recebimentos históricos e os vencimentos acordados. O arquivo V4 continua preservado no Firebase. Não utilize versões antigas após a conversão.</p><div id="review-rows"></div><div id="legacy-extra"></div><button class="primary space" hidden="" id="import-legacy">Confirmar migração da carteira</button><p class="space" id="migration-msg" role="status"></p></article></section><p class="foot">NOSREDNA PREMIUM V5.0 · Homologação integrada 02 · Operações financeiras de demonstração</p></main></div></div><script type="module">
+// NOSREDNA V5 — motor financeiro independente de interface e Firebase.
+// Todas as quantias em centavos; taxa em pontos-base (1500 = 15%).
+const MODES={unico:'Pagamento único',fixo:'Parcelado — juros fixos',mensal:'Parcelado — juros simples mensais',renovavel:'Juros mensais renováveis'};
+const clone=structuredClone, fail=m=>{throw new Error(m)}, check=(x,m)=>{if(!x)fail(m)}, MAX=1e12;
+const amount=(x)=>{check(Number.isSafeInteger(x)&&x>=0&&x<=MAX,'Valor monetário inválido');return x};
+const rate=x=>{check(Number.isSafeInteger(x)&&x>=0&&x<=100000,'Taxa inválida');return x};
+const text=(x,max=300)=>{check(typeof x==='string'&&x.trim()&&x.length<=max,'Texto obrigatório ou inválido');return x.trim()};
+function date(x){check(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!isNaN(Date.parse(x))&&new Date(x+'T00:00:00Z').toISOString().slice(0,10)===x,'Data inválida');return x}
+function month(x,n=1,anchor=Number(x.slice(8))){date(x);const [y,m]=x.split('-').map(Number),d=new Date(Date.UTC(y,m-1+n,1));d.setUTCDate(Math.min(anchor,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return d.toISOString().slice(0,10)}
+const days=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/86400000);
+const brl=n=>(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function cents(v){const s=String(v).trim().replace(',','.');check(/^\d+(\.\d{1,2})?$/.test(s),'Informe valor com até duas casas decimais');const [a,b='']=s.split('.');return amount(Number(a)*100+Number(b.padEnd(2,'0')))}
+const interest=(p,r,q=1)=>{amount(p);rate(r);check(Number.isInteger(q)&&q>=1&&q<=120,'Prazo inválido');const x=(BigInt(p)*BigInt(r)*BigInt(q)+5000n)/10000n;return amount(Number(x))};
+const split=(n,q,i)=>Math.floor(n/q)+(i<n%q?1:0);
+const keys=['capital','juros','multa'];
+const zero=()=>({capital:0,juros:0,multa:0});
+const sum=o=>keys.reduce((s,k)=>s+o[k],0);
+const item=(tipo,valor,venc,origem)=>({tipo,valor,venc,origem});
+function schedule(p,j,q,first){amount(p);amount(j);date(first);check(Number.isInteger(q)&&q>=1&&q<=120&&p+j>=q,'Parcelamento inválido');return Array.from({length:q},(_,i)=>[item('capital',split(p,q,i),month(first,i),'contratado'),item('juros',split(j,q,i),month(first,i),'contratado')]).flat().filter(x=>x.valor>0)}
+function balances(c){const b=zero();for(const x of c.items)b[x.tipo]+=x.valor;return b}
+function status(c,asOf){date(asOf);if(c.cancelado)return 'Cancelado';if(!sum(balances(c)))return 'Quitado';return c.items.some(x=>x.valor>0&&x.venc&&x.venc<asOf)?'Em atraso':'Em dia'}
+function nextInterest(c){const p=balances(c).capital;if(c.modalidade!=='renovavel'||!p)return 0;return c.base==='manual'?c.jurosManual:interest(c.base==='original'?c.capitalOriginal:p,c.taxa)}
+function quote({capital,taxa,parcelas=1,modalidade,primeiroVenc}){check(Object.hasOwn(MODES,modalidade),'Modalidade inválida');amount(capital);check(capital>0,'Capital deve ser positivo');rate(taxa);date(primeiroVenc);const q=['unico','renovavel'].includes(modalidade)?1:parcelas,j=interest(capital,taxa,modalidade==='mensal'?q:1);return {capital,juros:j,parcelas:q,total:capital+j,items:modalidade==='renovavel'?[item('capital',capital,null,'contratado'),...(j?[item('juros',j,primeiroVenc,'periodo')]:[])]:schedule(capital,j,q,primeiroVenc)}}
+const newWallet=()=>({version:5,rev:0,cash:null,contracts:{},clients:{},events:[],reconciliations:[],migration:null});
+function take(c,k,n){amount(n);let left=n;for(const x of c.items.filter(x=>x.tipo===k).sort((a,b)=>(a.venc||'9999').localeCompare(b.venc||'9999'))){const v=Math.min(left,x.valor);x.valor-=v;left-=v}check(left===0,'Distribuição supera saldo de '+k);c.items=c.items.filter(x=>x.valor>0)}
+function distribute(c,n,mode,manual){amount(n);const b=balances(c),t=sum(b);check(n>0&&n<=t,'Pagamento deve ser positivo e não superar saldo');const a=zero();if(mode==='manual'){for(const k of keys)a[k]=amount(manual?.[k]??0);check(sum(a)===n,'Distribuição manual deve fechar com recebido')}else if(mode==='proporcional'){let rem=n;const fractions=keys.map(k=>{const x=BigInt(n)*BigInt(b[k]);a[k]=Number(x/BigInt(t));rem-=a[k];return [k,x%BigInt(t)]}).sort((x,y)=>x[1]===y[1]?0:x[1]>y[1]?-1:1);for(const [k] of fractions)if(rem&&a[k]<b[k]){a[k]++;rem--}check(rem===0,'Falha de rateio')}else{check(['juros','capital'].includes(mode),'Distribuição inválida');let rem=n;for(const k of mode==='juros'?['juros','multa','capital']:['capital','juros','multa']){a[k]=Math.min(rem,b[k]);rem-=a[k]}}for(const k of keys)check(a[k]<=b[k],'Distribuição supera saldo');return a}
+const adjustment=(c,a)=>{for(const k of keys)take(c,k,a[k]||0)};
+const counters=()=>({capital:0,juros:0,multa:0});
+const signed=n=>{check(Number.isSafeInteger(n)&&Math.abs(n)<=MAX,'Saldo fora do limite');return n};
+const key=x=>{check(typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x)&&!['__proto__','prototype','constructor'].includes(x),'Identificador inválido');return x};
+// Operação atômica pura: devolve cópia; estado de entrada nunca é alterado.
+function execute(state,cmd,ctx){
+ const s=clone(state),d=date(cmd.data),today=date(ctx.today),id=key(cmd.id);check(d<=today,'Data efetiva futura');check(typeof ctx.actor==='string'&&ctx.actor,'Conta inválida');check(!s.events.some(e=>e.id===id),'Operação duplicada');check(cmd.rev===s.rev,'Carteira mudou: atualize antes de confirmar');
+ let c=cmd.contratoId?Object.hasOwn(s.contracts,key(cmd.contratoId))?s.contracts[cmd.contratoId]:null:null, before=c?clone(c):null,delta=0,received=zero(),discount=zero(),issued=0,expense=0,contribution=0,withdrawal=0,reversal=null,reason=cmd.motivo?.trim()||'',cashBefore=s.cash,oldReconciliation=null;
+ const need=()=>{check(c&&!c.cancelado,'Contrato não disponível');check(d>=c.inicio,'Data anterior ao contrato');return c};const why=()=>text(reason);const cash=()=>check(s.cash!==null,'Inicialize o caixa primeiro');const pay=a=>{adjustment(c,a);for(const k of keys){c.received[k]+=a[k];received[k]+=a[k]}delta+=sum(a)};const waive=a=>{adjustment(c,a);for(const k of keys){c.discount[k]+=a[k]||0;discount[k]+=a[k]||0}};
+ switch(cmd.tipo){
+ case 'saldo_inicial':check(s.cash===null,'Caixa já inicializado');s.cash=0;delta=signed(cmd.valor);why();break;
+ case 'aporte':case 'retirada':case 'despesa':cash();why();amount(cmd.valor);check(cmd.valor>0,'Valor deve ser positivo');delta=cmd.tipo==='aporte'?cmd.valor:-cmd.valor;if(cmd.tipo==='aporte')contribution=cmd.valor;else if(cmd.tipo==='retirada')withdrawal=cmd.valor;else expense=cmd.valor;break;
+ case 'cliente':{const k=key(cmd.clienteId);check(!Object.hasOwn(s.clients,k),'Cliente já existe');s.clients[k]={id:k,nome:text(cmd.nome,150),telefone:String(cmd.telefone||'').slice(0,40)};break}
+ case 'contrato':{cash();check(!c,'Contrato já existe');const k=key(cmd.contratoId);check(Object.hasOwn(s.clients,key(cmd.clienteId)),'Cliente inexistente');check(date(cmd.primeiroVenc)>=d,'Vencimento anterior ao início');const q=quote(cmd);check(['restante','original','manual'].includes(cmd.base||'restante'),'Base inválida');check(['original','pagamento','manual'].includes(cmd.renovacao||'original'),'Renovação inválida');c={id:k,clienteId:cmd.clienteId,modalidade:cmd.modalidade,capitalOriginal:q.capital,taxa:cmd.taxa,parcelas:q.parcelas,inicio:d,primeiroVenc:cmd.primeiroVenc,vencimento:cmd.primeiroVenc,ancora:Number(cmd.primeiroVenc.slice(8)),base:cmd.base||'restante',jurosManual:amount(cmd.jurosManual??0),renovacao:cmd.renovacao||'original',items:q.items,received:counters(),discount:counters(),versao:1,renovacoes:0,cancelado:false};if(c.modalidade==='renovavel'&&c.base==='manual'){c.items=c.items.filter(x=>x.tipo!=='juros');if(c.jurosManual)c.items.push(item('juros',c.jurosManual,c.vencimento,'periodo'))}s.contracts[k]=c;delta=-q.capital;issued=q.capital;break}
+ case 'recebimento':need();cash();pay(distribute(c,cmd.valor,cmd.distribuicao,cmd.manual));break;
+ case 'renovar':{need();cash();check(c.modalidade==='renovavel'&&balances(c).capital>0,'Somente renovável ativo');const b=balances(c);check(b.juros===amount(cmd.valor),'Quite todos os juros em aberto para renovar');pay({capital:0,juros:b.juros,multa:0});const mode=cmd.regra==='padrao'?c.renovacao:(cmd.regra||c.renovacao);check(['original','pagamento','manual'].includes(mode),'Regra inválida');if(mode!==c.renovacao||mode==='manual')why();const v=mode==='original'?month(c.vencimento,1,c.ancora):mode==='pagamento'?month(d):date(cmd.vencimento);check(v>c.vencimento&& (mode!=='manual'||v>d),'Vencimento deve avançar');if(mode!=='original')c.ancora=Number(v.slice(8));c.vencimento=v;c.renovacoes++;const j=nextInterest(c);if(j)c.items.push(item('juros',j,v,'periodo'));break}
+ case 'prorrogar':{need();why();const old=date(cmd.de),v=date(cmd.vencimento);check(v>old&&v>=d,'Nova data inválida');const xs=c.items.filter(x=>x.venc===old);check(xs.length>0,'Vencimento não encontrado');xs.forEach(x=>x.venc=v);if(c.vencimento===old){c.vencimento=v;c.ancora=Number(v.slice(8))}break}
+ case 'ajuste':{need();why();check(sum(balances(c))>0,'Contrato sem saldo');const v=date(cmd.vencimento);for(const k of ['juros','multa']){const a=amount(cmd.adicionar?.[k]??0);if(a)c.items.push(item(k,a,v,'ajuste'))}check(!cmd.desconto?.capital,'Desconto de capital somente em quitação ou renegociação');waive(cmd.desconto||zero());break}
+ case 'quitar':{need();cash();const b=balances(c);check(sum(b)>0,'Contrato sem saldo');const a=zero();for(const k of keys)a[k]=amount(cmd.desconto?.[k]??0);if(sum(a))why();if(a.capital)check(cmd.confirmarPerda===true,'Confirme perda de capital');waive(a);pay(balances(c));break}
+ case 'renegociar':{need();why();check(sum(balances(c))>0,'Contrato sem saldo');const v=date(cmd.primeiroVenc);check(v>=d,'Data inválida');const mode=cmd.modalidade;check(Object.hasOwn(MODES,mode),'Modalidade inválida');const tax=rate(cmd.taxa);waive(cmd.desconto||zero());const b=balances(c),j=amount(cmd.jurosAdicionais??0);check(!((cmd.desconto?.capital||0)>0)||cmd.confirmarPerda===true,'Confirme perda de capital');c.items=mode==='renovavel'?[...(b.capital?[item('capital',b.capital,null,'renegociado')]:[]),...(b.juros+j?[item('juros',b.juros+j,v,'renegociado')]:[])]:schedule(b.capital,b.juros+j,mode==='unico'?1:cmd.parcelas,v);if(b.multa)c.items.push(item('multa',b.multa,v,'renegociado'));c.modalidade=mode;c.taxa=tax;c.parcelas=['unico','renovavel'].includes(mode)?1:cmd.parcelas;c.vencimento=v;c.ancora=Number(v.slice(8));c.versao++;if(mode==='renovavel'){check(['restante','original','manual'].includes(cmd.base||c.base),'Base inválida');c.base=cmd.base||c.base;c.jurosManual=amount(cmd.jurosManual??c.jurosManual)}break}
+ case 'conciliar':cash();why();oldReconciliation={id,conferido:signed(cmd.valor),registrado:s.cash,diferenca:cmd.valor-s.cash,data:d,motivo:reason};s.reconciliations.push(oldReconciliation);break;
+ case 'estorno':{why();const e=s.events.find(x=>x.id===cmd.original);check(e&&!['estorno','cliente','conciliar','saldo_inicial','migracao'].includes(e.tipo),'Operação não estornável');check(!s.events.some(x=>x.reversal===e.id),'Já estornado');check(d>=e.data,'Estorno anterior ao lançamento');const active=s.events.filter(x=>x.tipo!=='estorno'&&!s.events.some(y=>y.reversal===x.id));if(e.contratoId){check(!active.some(x=>x.contratoId===e.contratoId&&x.seq>e.seq),'Há operações dependentes: estorne as posteriores primeiro');c=s.contracts[e.contratoId];before=clone(c);if(e.before)s.contracts[e.contratoId]=c=clone(e.before);else{c.cancelado=true;c.items=[];c.received=zero();c.discount=zero()}}delta=-e.delta;for(const k of keys){received[k]=-e.received[k];discount[k]=-e.discount[k]}issued=-e.issued;expense=-e.expense;contribution=-e.contribution;withdrawal=-e.withdrawal;reversal=e.id;break}
+ default:fail('Operação desconhecida');
  }
- if(!Object.values(totals(next)).every(int))throw Error('Valores fora do limite financeiro.');return {next,paid,principal,interest:interest+extra};
+ if(delta||cmd.tipo==='saldo_inicial'){cash();const next=signed(s.cash+delta);if(['contrato','retirada','despesa'].includes(cmd.tipo))check(next>=0,'Caixa insuficiente');s.cash=next}
+ if(c){const b=balances(c);for(const k of keys)amount(b[k]);check(sum(b)<=MAX,'Saldo do contrato fora do limite');check(c.cancelado||c.capitalOriginal===b.capital+c.received.capital+c.discount.capital,'Capital não conciliado')}
+ s.rev++;s.events.push({id,seq:s.rev,tipo:cmd.tipo,contratoId:c?.id||null,clienteId:c?.clienteId||cmd.clienteId||null,actor:ctx.actor,data:d,registradoEm:ctx.timestamp||null,motivo:reason,delta,cashBefore,cashAfter:s.cash,before,after:c?clone(c):null,received,discount,issued,expense,contribution,withdrawal,reversal,conciliacao:oldReconciliation});return s;
 }
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
-const $=id=>document.getElementById(id), brl=n=>money(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}), pct=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const show=(id,yes=true)=>{$(id).style.display=yes?'flex':'none';};
-let accountMode=null, currentUser=null, DADOS=[], MOV=[], caixaDisponivel=null, unsub=[], generation=0, busy=false, ready=false, states={}, charts={}, dataIssues=[], histId=null;
-const colors={'Pago':'#10b981','Em Dia':'#3b82f6','Em Atraso':'#ef4444','Juros':'#f59e0b'};
-const statusClass={'Pago':'green','Em Dia':'blue','Em Atraso':'red','Juros':'amber'};
-const find=id=>DADOS.find(x=>x.docId===id);
-function report(e){console.error(e);alert(e?.message||'Não foi possível concluir a operação.');}
-function guard(){if(!currentUser||!ready||!auth.currentUser)throw Error('Aguarde a autenticação e a sincronização.');if(dataIssues.length)throw Error('Há registros inválidos nesta carteira. Confira os avisos antes de movimentar valores.');}
-async function action(fn,btn){if(busy)return;busy=true;if(btn)btn.disabled=true;try{guard();await fn();}catch(e){report(e);}finally{busy=false;if(btn)btn.disabled=false;}}
-function sync(){ready=!!currentUser&&['contratos','caixa','movimentos'].every(k=>states[k]&&!states[k].error&&states[k].seen&&!states[k].cache&&!states[k].pending);const error=Object.values(states).some(s=>s.error);if(error){$('data-warning').hidden=false;$('data-warning').textContent='Falha ao carregar a carteira. Confira as regras e a conexão; gravações bloqueadas.';}$('sync-dot').className='sync-dot '+(error?'offline':ready?'':'pending');$('sync-text').textContent=error?'Falha de sincronização':ready?'Sincronizado em tempo real':'Aguardando conexão com servidor…';}
-function stop(){unsub.forEach(fn=>fn());unsub=[];currentUser=null;ready=false;states={};DADOS=[];MOV=[];caixaDisponivel=null;dataIssues=[];histId=null;Object.values(charts).forEach(c=>c.destroy());charts={};$('app-content').hidden=true;$('auth-screen').hidden=false;['modal-contrato','modal-caixa','modal-pagamento','modal-historico','modal-calculadora','tela-clientes'].forEach(id=>show(id,false));['kpis','lista-dia','lista-atraso','lista-juros','lista-pagos','lista-clientes-container','hist-list'].forEach(id=>$(id).replaceChildren());$('form-contrato').reset();$('ct-cliente').replaceChildren(new Option('Novo cliente',''));['modal-caixa','modal-pagamento','modal-calculadora'].forEach(id=>$(id).querySelectorAll('input').forEach(el=>el.value=''));$('pg-resumo').textContent='';$('pg-info').textContent='';$('hist-notice').textContent='';$('hist-titulo').textContent='Histórico';$('header-total-debt').textContent='—';$('txt-caixa').textContent='—';$('txt-caixa').className='caixa-value nao-definido';['legenda-v1'].forEach(id=>$(id).replaceChildren());['badge-progresso','txt-recebido','txt-areceber','badge-juros','badge-atraso','badge-dia','badge-pagos'].forEach(id=>$(id).textContent='—');$('bar-fill').style.width='0%';$('data-warning').hidden=true;$('data-warning').textContent='';$('sync-dot').className='sync-dot pending';$('sync-text').textContent='Conectando…';$('auth-password').value='';simulation=null;}
-function listen(key,ref,handler){const gen=generation;unsub.push(onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(gen!==generation)return;try{handler(snap);states[key]={seen:true,cache:snap.metadata.fromCache,pending:snap.metadata.hasPendingWrites};}catch(e){console.error(e);states[key]={error:true};$('data-warning').hidden=false;$('data-warning').textContent='Erro ao interpretar dados. Operações bloqueadas até sincronizar corretamente.';}sync();},err=>{if(gen!==generation)return;console.error(err);states[key]={error:true};sync();$('data-warning').hidden=false;$('data-warning').textContent='Não foi possível carregar '+key+'. Confira a conexão e as regras do Firestore.';}));}
-// O caminho histórico testesPremium é preservado para manter os dados das contas já cadastradas. Cada UID tem acesso somente à própria carteira.
-function dataCollection(name,mode=accountMode,owner=currentUser){return mode==='individual'?collection(db,'testesPremium',owner,name):collection(db,name);}
-function dataDoc(name,id,mode=accountMode,owner=currentUser){return mode==='individual'?doc(db,'testesPremium',owner,name,id):doc(db,name,id);}
-function startData(){
- listen('contratos',query(dataCollection('contratos'),where('usuarioId','==',currentUser)),snap=>{DADOS=[];dataIssues=[];snap.forEach(d=>{try{DADOS.push(normalize(d.data(),d.id));}catch(e){dataIssues.push(d.id);console.error(e);}});render();});
- listen('caixa',dataDoc('caixa',currentUser),snap=>{caixaDisponivel=snap.exists()?readCash(snap):null;const el=$('txt-caixa');el.textContent=caixaDisponivel===null?'Não definido':brl(caixaDisponivel);el.className='caixa-value '+(caixaDisponivel===null?'nao-definido':caixaDisponivel<0?'red':'');});
- listen('movimentos',query(dataCollection('movimentos'),where('usuarioId','==',currentUser)),snap=>{MOV=snap.docs.map(d=>({...d.data(),id:d.id}));render();});
-}
-function readCash(snap){if(!snap.exists())return null;const d=snap.data(),n=d.saldoCentavos??cents(d.saldo);if(!Number.isSafeInteger(n))throw Error('Saldo do caixa inválido.');return n;}
-function deltaEdicaoCaixa(cash,oldCapital,newCapital,tracked){return cash===null?0:Math.min(oldCapital-newCapital,tracked??0);}
-function setCash(tx,ref,n){if(!Number.isSafeInteger(n))throw Error('Saldo fora do limite.');tx.set(ref,{saldo:money(n),saldoCentavos:n,atualizadoEm:serverTimestamp()},{merge:true});}
-function move(tx,ref,data,owner){tx.set(ref,{usuarioId:owner,criadoEm:serverTimestamp(),...data});}
-function assertRevision(c,expected){if((c.revisao||0)!==expected)throw Error('O contrato mudou em outra sessão. Feche a janela e tente novamente.');}
-function ownerContract(snap,id,owner){if(!snap.exists()||snap.data().usuarioId!==owner)throw Error('Contrato não encontrado.');return normalize(snap.data(),id);}
-async function transact(id,expected,handler){guard();const owner=currentUser,mode=accountMode,gen=generation,refFor=(name,id)=>dataDoc(name,id,mode,owner),cf=refFor('caixa',owner),ref=id?refFor('contratos',id):doc(dataCollection('contratos',mode,owner)),mr=doc(dataCollection('movimentos',mode,owner));
- return runTransaction(db,async tx=>{const cs=await tx.get(cf),old=id?ownerContract(await tx.get(ref),id,owner):null;if(old){assertRevision(old,expected);if(old.legadoRevisar)throw Error('Contrato legado com divergências: confira e concilie os dados originais antes de modificar valores.');}const cash=readCash(cs);if(gen!==generation||owner!==currentUser||mode!==accountMode)throw Error('A sessão mudou. Entre novamente.');return handler({tx,owner,cf,ref,mr,old,cash,refFor});});}
-function setContract(tx,ref,c){if(!Object.values(totals(c)).every(int))throw Error('Valores financeiros inválidos.');c.revisao=(c.revisao||0)+1;tx.set(ref,{...serialize(c),atualizadoEm:serverTimestamp()},{merge:true});}
-// Autenticação: o vínculo UID -> usuário legado é criado apenas pelo administrador.
-$('auth-form').addEventListener('submit',async e=>{e.preventDefault();const btn=e.submitter;btn.disabled=true;$('auth-message').textContent='Entrando…';try{await setPersistence(auth,browserSessionPersistence);await signInWithEmailAndPassword(auth,$('auth-email').value.trim(),$('auth-password').value);$('auth-password').value='';}catch(e){console.error(e.code);$('auth-message').textContent='Não foi possível entrar. Confira e-mail, senha e configuração do acesso.';}finally{btn.disabled=false;}});
-$('auth-reset').onclick=async()=>{const email=$('auth-email').value.trim();if(!email||!$('auth-email').checkValidity()){alert('Informe seu e-mail válido.');return;}try{await sendPasswordResetEmail(auth,email);$('auth-message').textContent='Se a conta existir, siga as instruções enviadas ao e-mail.';}catch(e){$('auth-message').textContent='Não foi possível solicitar a redefinição.';}};
-$('auth-signout').onclick=()=>signOut(auth).catch(report);
-window.sair=async()=>{try{await signOut(auth);sessionStorage.removeItem('nosredna_user');sessionStorage.removeItem('nosredna_auth');location.href='acesso.html';}catch(e){report(e);}};
-function enterMode(mode,owner,name){accountMode=mode;currentUser=owner;$('welcome-msg').textContent='Bem-vindo, '+name;$('auth-screen').hidden=true;$('app-content').hidden=false;startData();}
-onAuthStateChanged(auth,async user=>{const gen=++generation;stop();accountMode=null;$('auth-form').hidden=!!user;$('auth-signout').hidden=!user;if(!user){$('auth-message').textContent='Entre com seu e-mail e senha ou crie sua conta gratuita.';return;}$('auth-message').textContent='Carregando sua carteira…';try{const ref=doc(db,'usuariosAutorizados',user.uid),snap=await getDocFromServer(ref);if(gen!==generation)return;const v=snap.data();const real=snap.exists()&&v.premium===true&&typeof v.usuarioId==='string'&&v.usuarioId.trim()&&!v.usuarioId.includes('/');if(snap.exists()&&v.premium===true&&!real)throw Error('Vínculo Premium inválido. Contate o administrador.');enterMode(real?'real':'individual',real?v.usuarioId:user.uid,(real?v.nome:null)||user.displayName||user.email||'Usuário');unsub.push(onSnapshot(ref,{includeMetadataChanges:true},s=>{if(gen!==generation||s.metadata.fromCache)return;const a=s.data();const isReal=!!a&&a.premium===true;if(isReal!==real||(real&&a.usuarioId!==currentUser)){++generation;stop();$('auth-form').hidden=true;$('auth-signout').hidden=false;$('auth-message').textContent='Seu acesso mudou. Saia e entre novamente.';}},()=>{if(gen!==generation)return;++generation;stop();$('auth-form').hidden=true;$('auth-signout').hidden=false;$('auth-message').textContent='Não foi possível verificar a autorização.';}));}catch(e){if(gen!==generation)return;$('auth-message').textContent='Não foi possível verificar o acesso. Confira as regras e a conexão. '+(e.code||e.message||'');}});
-// Caixa
-let cashAtOpen=null;
-window.abrirModalCaixa=()=>{cashAtOpen=caixaDisponivel;show('modal-caixa');$('input-caixa').value=caixaDisponivel===null?'':money(caixaDisponivel);};window.fecharModalCaixa=()=>show('modal-caixa',false);
-window.salvarCaixa=e=>{e.preventDefault();action(async()=>{const v=$('input-caixa').value,n=cents(v);if(v.trim()===''||!Number.isSafeInteger(n)||Math.abs(n)>1e12)throw Error('Informe um saldo válido.');await transact(null,0,({tx,owner,cf,mr,cash})=>{if(cash!==cashAtOpen)throw Error('O caixa mudou desde que a janela foi aberta. Feche e tente novamente.');setCash(tx,cf,n);move(tx,mr,{tipo:'ajuste_caixa',contratoId:null,data:today(),valorCentavos:n-(cash??0),caixaDeltaCentavos:n-(cash??0),saldoAnteriorCentavos:cash,saldoNovoCentavos:n},owner);});fecharModalCaixa();},e.submitter);};
-// Contratos e identificação estável de clientes
-function clients(){const map=new Map();for(const raw of DADOS){const c=derive(raw);if(!map.has(c.clienteId))map.set(c.clienteId,{id:c.clienteId,nome:c.nome,whatsapp:c.whatsapp,contratos:[],saldo:0,atraso:0,lucro:0});const cl=map.get(c.clienteId);cl.contratos.push(c);cl.saldo+=c.saldo;cl.atraso+=c.atrasoCentavos;cl.lucro+=c.lucro;if(c.whatsapp&&!cl.whatsapp)cl.whatsapp=c.whatsapp;}return [...map.values()];}
-function fillClients(){const sel=$('ct-cliente');sel.replaceChildren(new Option('Novo cliente',''));clients().sort((a,b)=>a.nome.localeCompare(b.nome)).forEach(c=>sel.add(new Option(c.nome+(c.whatsapp?' · '+c.whatsapp:''),c.id)));}
-window.selecionarCliente=()=>{const c=clients().find(x=>x.id===$('ct-cliente').value);if(c){$('ct-nome').value=c.nome;$('ct-whatsapp').value=c.whatsapp;}else{$('ct-nome').value='';$('ct-whatsapp').value='';}};
-function lockTerms(lock){['ct-valor','ct-taxa','ct-prazo','ct-inicio','ct-venc'].forEach(id=>$(id).disabled=lock);}
-window.abrirModalContrato=()=>{$('form-contrato').reset();$('ct-doc-id').value='';$('ct-revisao').value='0';$('ct-cliente-group').hidden=false;fillClients();lockTerms(false);$('ct-inicio').value=today();$('ct-venc').value=addMonths(today(),1);$('titulo-modal').textContent='Lançar Novo Contrato';$('ct-notice').textContent='Novos contratos: juros simples mensais sobre o capital inicial × número de parcelas. O primeiro vencimento gera as demais datas mensais.';show('modal-contrato');};
-window.fecharModalContrato=()=>show('modal-contrato',false);
-const hasPayments=c=>totals(c).pago>0||!!c.ultimoPagamentoId;
-window.editarContrato=id=>{const c=find(id);if(!c)return;$('form-contrato').reset();$('ct-doc-id').value=id;$('ct-revisao').value=c.revisao||0;$('ct-cliente-group').hidden=true;$('ct-nome').value=c.nome;$('ct-whatsapp').value=c.whatsapp;$('ct-valor').value=c.valor;$('ct-taxa').value=c.taxa;$('ct-prazo').value=c.prazo;$('ct-inicio').value=iso(c.inicio);$('ct-venc').value=c.primeiroVenc;lockTerms(hasPayments(c));$('titulo-modal').textContent='Editar Contrato';$('ct-notice').textContent=hasPayments(c)?'Contrato com recebimentos: somente nome e telefone podem ser editados. Estorne os pagamentos recentes para corrigir condições financeiras.':c.modelo==='legado'?'Contrato legado: os valores originais são preservados se as condições não forem alteradas. Alterar condições mantém a cobrança única, sem inventar parcelas.':'Alterar condições recalcula o cronograma e ajusta o caixa quando definido.';show('modal-contrato');};
-function readTerms(){const p=cents($('ct-valor').value),taxa=Number($('ct-taxa').value),prazo=Number($('ct-prazo').value),inicio=iso($('ct-inicio').value),first=iso($('ct-venc').value);if(!int(p)||p<1||p>1e10||!Number.isFinite(taxa)||taxa<0||taxa>1000||!Number.isInteger(prazo)||prazo<1||prazo>120||!inicio||!first||first<inicio)throw Error('Confira capital, taxa, prazo e datas. O vencimento não pode anteceder o início.');return {p,taxa,prazo,inicio,first};}
-window.salvarContrato=e=>{e.preventDefault();action(async()=>{const id=$('ct-doc-id').value,rev=Number($('ct-revisao').value),nome=$('ct-nome').value.trim(),whatsapp=$('ct-whatsapp').value.trim();if(!nome||nome.length>150||whatsapp.length>40)throw Error('Confira nome e telefone.');const existing=id?find(id):null,terms=existing&&hasPayments(existing)?null:readTerms();const clientId=existing?existing.clienteId:($('ct-cliente').value||gerarUUID());if(existing&&!hasPayments(existing)&&existing.modelo==='legado'&&terms&&(terms.p!==totals(existing).p||terms.taxa!==existing.taxa||terms.prazo!==existing.prazo)&&!confirm('Recalcular os valores deste contrato legado usando a taxa aplicada uma única vez, como na versão anterior?'))return;
- await transact(id,rev,({tx,owner,cf,ref,mr,old,cash})=>{let c,delta=0,changed=false;if(old){c={...old,nome,whatsapp};if(!hasPayments(old)&&terms){const {p,taxa,prazo,inicio,first}=terms,t=totals(old);changed=p!==t.p||taxa!==old.taxa||prazo!==old.prazo||inicio!==iso(old.inicio)||first!==old.primeiroVenc;if(changed){const financial=p!==t.p||taxa!==old.taxa||prazo!==old.prazo;const j=financial?Math.round(p*taxa/100*(old.modelo==='legado'?1:prazo)):t.j;const q=old.modelo==='legado'?1:prazo;if(p+j<q)throw Error('Valor insuficiente para a quantidade de parcelas.');c={...c,valor:money(p),taxa,prazo,inicio:pt(inicio),primeiroVenc:first,parcelas:makeSchedule(p,j,q,first)};delta=deltaEdicaoCaixa(cash,t.p,p,c.caixaCapitalCentavos);if(delta!==0)c.caixaCapitalCentavos=(c.caixaCapitalCentavos??0)-delta;}}}else{const {p,taxa,prazo,inicio,first}=terms,j=Math.round(p*taxa/100*prazo);if(p+j<prazo)throw Error('Valor insuficiente para a quantidade de parcelas.');c={schemaVersion:2,usuarioId:owner,clienteId:clientId,nome,whatsapp,valor:money(p),taxa,prazo,inicio:pt(inicio),primeiroVenc:first,modelo:'parcelado',parcelas:makeSchedule(p,j,prazo,first),jurosExtrasCentavos:0,mesesJuros:0,modoJuros:false,historicoAnteriorCentavos:0,legadoRevisar:false,caixaCapitalCentavos:cash===null?null:p,ultimoPagamentoId:null,revisao:0};delta=cash===null?0:-p;}
- if(cash!==null&&delta<0&&cash+delta<0)throw Error('Caixa insuficiente para esta operação. Ajuste o saldo real antes de continuar.');setContract(tx,ref,c);if(cash!==null&&delta!==0)setCash(tx,cf,cash+delta);if(!old||changed)move(tx,mr,{tipo:old?'edicao_contrato':'novo_contrato',contratoId:ref.id,data:today(),valorCentavos:totals(c).p,caixaDeltaCentavos:delta},owner);});fecharModalContrato();},e.submitter);};
-window.excluirContrato=id=>{const c=find(id);if(!c)return;if(hasPayments(c)){alert('Para preservar o histórico, contratos com recebimentos não podem ser apagados. Estorne os recebimentos recentes primeiro; registros antigos devem ser conciliados.');return;}if(!confirm('Excluir este contrato sem recebimentos? '+(c.caixaCapitalCentavos===null?'A dedução antiga de caixa não é comprovável; nenhum valor será devolvido automaticamente.':'Somente o efeito comprovadamente lançado nesta versão será estornado; valores antigos não são presumidos.')))return;action(()=>transact(id,c.revisao||0,({tx,owner,cf,ref,mr,old,cash})=>{if(hasPayments(old))throw Error('O contrato possui recebimentos.');const delta=cash===null?0:old.caixaCapitalCentavos??0;tx.delete(ref);if(delta)setCash(tx,cf,cash+delta);move(tx,mr,{tipo:'exclusao_contrato',contratoId:ref.id,data:today(),valorCentavos:totals(old).p,caixaDeltaCentavos:delta},owner);}));};
-// Recebimentos, renovação e estorno auditável
-window.abrirPagamento=(id,kind='normal')=>{const raw=find(id);if(!raw)return;const c=derive(raw);if(!c.saldo){alert('Contrato já quitado. Consulte o histórico para estornar.');return;}$('pg-id').value=id;$('pg-revisao').value=c.revisao||0;$('pg-tipo').value=kind;$('pg-data').max=today();$('pg-data').value=today();$('pg-resumo').textContent=c.nome+' · Principal aberto '+brl(c.principalAberto)+' · Saldo '+brl(c.saldo);atualizarPagamento();show('modal-pagamento');};
-window.fecharPagamento=()=>show('modal-pagamento',false);
-window.atualizarPagamento=()=>{const raw=find($('pg-id').value);if(!raw)return;const c=derive(raw),kind=$('pg-tipo').value,el=$('pg-valor');const next=c.parcelas.find(x=>openAmount(x)>0);el.readOnly=kind!=='normal';el.value=money(kind==='juros'?Math.round(c.principalAberto*c.taxa/100):kind==='quitacao'?c.saldo:next?openAmount(next):0);$('pg-info').textContent=kind==='juros'?'Paga os juros mensais sobre o principal aberto; não amortiza capital. Os vencimentos em aberto avançam um mês. O excedente sobre juros contratados é registrado como juros adicionais.':kind==='quitacao'?'Liquida todo o saldo contratado ainda em aberto.':'Distribui o pagamento pelas parcelas mais antigas, primeiro juros e depois principal.';};
-window.registrarJuros=id=>abrirPagamento(id,'juros');
-window.alterarStatus=(id,status)=>{if(status==='Pago')abrirPagamento(id,'quitacao');else if(status==='Juros')abrirPagamento(id,'juros');else alert('Em dia e em atraso são calculados pelas datas e pelos pagamentos. Edite o vencimento quando permitido ou registre um recebimento.');};
-window.salvarPagamento=e=>{e.preventDefault();action(async()=>{const id=$('pg-id').value,rev=Number($('pg-revisao').value),kind=$('pg-tipo').value,amount=cents($('pg-valor').value),data=iso($('pg-data').value);if(!data||data>today()||!['normal','juros','quitacao'].includes(kind))throw Error('Confira tipo e data real do recebimento.');await transact(id,rev,({tx,owner,cf,ref,mr,old,cash})=>{if(iso(old.inicio)&&data<iso(old.inicio))throw Error('O recebimento não pode anteceder o contrato.');const r=applyPayment(old,kind,amount);const previous={parcelas:old.parcelas,jurosExtrasCentavos:old.jurosExtrasCentavos||0,mesesJuros:old.mesesJuros||0,modoJuros:!!old.modoJuros,ultimoPagamentoId:old.ultimoPagamentoId||null};const delta=cash===null?0:r.paid;r.next.ultimoPagamentoId=mr.id;setContract(tx,ref,r.next);if(delta)setCash(tx,cf,cash+delta);move(tx,mr,{tipo:kind==='juros'?'recebimento_juros':kind==='quitacao'?'quitacao':'recebimento',contratoId:id,data,valorCentavos:r.paid,principalCentavos:r.principal,jurosCentavos:r.interest,caixaDeltaCentavos:delta,anterior:previous},owner);});fecharPagamento();},e.submitter);};
-const payTypes=['recebimento','recebimento_juros','quitacao'];
-window.estornarPagamento=(id,mid)=>{const c=find(id);if(!c||c.ultimoPagamentoId!==mid)return;if(!confirm('Estornar o último recebimento? O histórico será preservado e o saldo e vencimentos anteriores serão restaurados.'))return;action(()=>transact(id,c.revisao||0,async({tx,owner,cf,ref,mr,old,cash,refFor})=>{if(old.ultimoPagamentoId!==mid)throw Error('Somente o último recebimento pode ser estornado.');const p=await tx.get(refFor('movimentos',mid));const m=p.data();if(!m||m.usuarioId!==owner||m.contratoId!==id||!payTypes.includes(m.tipo)||!m.anterior)throw Error('Movimento não encontrado.');const delta=-(m.caixaDeltaCentavos||0);if(delta&&cash===null)throw Error('Defina o caixa antes de estornar.');const next={...old,...m.anterior};setContract(tx,ref,next);if(delta)setCash(tx,cf,cash+delta);move(tx,mr,{tipo:'estorno',contratoId:id,data:today(),dataOriginal:m.data,movimentoOriginal:mid,valorCentavos:-m.valorCentavos,principalCentavos:-(m.principalCentavos||0),jurosCentavos:-(m.jurosCentavos||0),caixaDeltaCentavos:delta},owner);}));};
-const moveLabel={novo_contrato:'Novo contrato',edicao_contrato:'Edição de contrato',exclusao_contrato:'Exclusão de contrato',ajuste_caixa:'Ajuste de caixa',recebimento:'Pagamento',recebimento_juros:'Juros e renovação',quitacao:'Quitação',estorno:'Estorno'};
-function renderHistory(){if(histId===null)return;const c=histId==='caixa'?null:find(histId);$('hist-titulo').textContent=c?'Histórico · '+c.nome:'Histórico do caixa';$('hist-notice').textContent=c?(c.modelo==='legado'?'Recebimento anterior à atualização, sem data comprovada: '+brl(c.historicoAnteriorCentavos||0)+'. ':'')+(c.legadoRevisar?'Confira no cadastro original os valores e datas antes de utilizar o saldo. ':'')+'Principal em aberto: '+brl(totals(c).principalAberto)+' · Juros recebidos: '+brl(totals(c).lucro):'Movimentos registrados a partir da nova versão. Ajustes manuais representam o saldo informado.';const list=MOV.filter(m=>histId==='caixa'?m.caixaDeltaCentavos!==0||m.tipo==='ajuste_caixa':m.contratoId===histId).sort((a,b)=>String(b.data).localeCompare(String(a.data))||(b.criadoEm?.seconds||0)-(a.criadoEm?.seconds||0));$('hist-list').innerHTML=(c?'<div class="notice">Cronograma: '+c.parcelas.map(x=>`${esc(pt(x.venc))}: ${brl(openAmount(x))} em aberto`).join(' · ')+'</div>':'')+(list.length?list.map(m=>`<div class="history-entry"><strong>${esc(moveLabel[m.tipo]||m.tipo)} · ${esc(pt(m.data))}</strong><div>${brl(histId==='caixa'?m.caixaDeltaCentavos||0:m.valorCentavos||0)}${payTypes.includes(m.tipo)?' · Principal '+brl(m.principalCentavos||0)+' · Juros '+brl(m.jurosCentavos||0):''}</div>${c&&c.ultimoPagamentoId===m.id?`<button type="button" class="btn-icon" data-action="estorno" data-id="${esc(c.docId)}" data-mov="${esc(m.id)}">Estornar último pagamento</button>`:''}</div>`).join(''):'<p class="notice">Nenhum movimento registrado.</p>');}
-window.abrirHistorico=id=>{histId=id;renderHistory();show('modal-historico');};window.abrirHistoricoCaixa=()=>{fecharModalCaixa();abrirHistorico('caixa');};window.fecharHistorico=()=>{histId=null;show('modal-historico',false);};
-// Simulador: mesma fórmula dos novos contratos, acréscimos e descontos explícitos.
-let simulation=null;
-window.abrirCalculadora=()=>{show('modal-calculadora');calcularSimulacao();};window.fecharCalculadora=()=>show('modal-calculadora',false);
-window.calcularSimulacao=()=>{const nome=$('calc-nome').value.trim()||'---',p=cents($('calc-valor').value||0),taxa=Number($('calc-taxa').value||0),q=Number($('calc-parcelas').value||1),v=iso($('calc-venc').value),quit=iso($('calc-quit').value),m=cents($('calc-multa').value||0),desc=cents($('calc-desconto').value||0);const valid=int(p)&&p>0&&p<=1e10&&Number.isFinite(taxa)&&taxa>=0&&taxa<=1000&&Number.isInteger(q)&&q>=1&&q<=120&&int(m)&&int(desc)&&[...$('modal-calculadora').querySelectorAll('input')].every(el=>el.checkValidity());const j=valid?Math.round(p*taxa/100*q):0,base=valid?p+j:0,days=v&&quit?Math.max(0,dayDiff(quit,v)):0,fee=days*m,total=base+fee-desc;simulation=valid&&int(total)&&int(fee)&&int(base)&&base>=q&&total>=q?{nome,p,taxa,q,v,quit,days,fee,desc,total,j}:null;$('calc-out-cliente').textContent=nome;$('calc-out-valor').textContent=brl(valid?p:0);$('calc-out-juros').textContent=valid?taxa+'% a.m.':'—';$('calc-out-parcelas').textContent=valid?q+'x':'—';const first=simulation?splitCents(p,q,0)+splitCents(j,q,0):0,last=simulation?splitCents(p,q,q-1)+splitCents(j,q,q-1):0;const adjusted=fee||desc;const f=adjusted&&simulation?splitCents(total,q,0):first,l=adjusted&&simulation?splitCents(total,q,q-1):last;$('calc-out-parcela').textContent=simulation?(f===l?brl(f):brl(l)+' a '+brl(f)):'—';$('calc-out-total').textContent=simulation?brl(total):'—';$('calc-row-atraso').style.display=days>0&&simulation?'flex':'none';$('calc-row-desconto').style.display=desc>0&&simulation?'flex':'none';$('calc-out-atraso').textContent='+ '+brl(fee)+' ('+days+' dias)';$('calc-out-desconto').textContent='- '+brl(desc);$('calc-label-total').textContent=days?'Total negociado':'Total a Pagar';$('calc-data-hoje').textContent=pt(today());$('calc-notice').textContent=simulation?'Juros totais: '+brl(j)+'. '+(adjusted?'Ajustes redistribuídos na simulação. Não alteram contratos existentes.':'Diferenças de centavos são distribuídas nas primeiras parcelas.'):'Informe valores válidos; descontos não podem exceder o total.';};
-window.copiarSimulacao=async()=>{calcularSimulacao();if(!simulation){alert('Preencha uma simulação válida.');return;}const s=simulation;const texto=`*NOSREDNA - PROPOSTA FINANCEIRA*\n\nOlá, ${s.nome}!\nValor solicitado: ${brl(s.p)}\nTaxa mensal: ${s.taxa}% (juros simples sobre capital inicial)\nJuros totais: ${brl(s.j)}\nParcelas: ${s.q}x de ${$('calc-out-parcela').textContent}\n${s.v?'Primeiro vencimento: '+pt(s.v)+'\n':''}${s.fee?'Acréscimo: '+brl(s.fee)+'\n':''}${s.desc?'Desconto: '+brl(s.desc)+'\n':''}Total: *${brl(s.total)}*\nSimulação sujeita a aprovação.`;try{await navigator.clipboard.writeText(texto);alert('Proposta copiada!');}catch(e){window.prompt('Não foi possível copiar automaticamente. Copie o texto abaixo:',texto);}};
-// WhatsApp: valor efetivamente vencido, nunca cobrança automática.
-window.enviarCobrancaWhatsApp=id=>{if(!ready||!auth.currentUser||dataIssues.length){alert('Aguarde a sincronização e confira eventuais avisos da carteira.');return;}const r=find(id);if(!r)return;const c=derive(r);if(c.legadoRevisar){alert('Confira os dados deste contrato legado antes de cobrar.');return;}let n=c.whatsapp.replace(/\D/g,'');if(n.length===10||n.length===11)n='55'+n;if(!/^55\d{10,11}$/.test(n)){alert('Cadastre um telefone brasileiro válido com DDD.');return;}if(!c.atrasoCentavos){alert('Não há parcelas vencidas.');return;}const hora=new Date().getHours(),saudacao=hora<12?'Bom dia':hora<18?'Boa tarde':'Boa noite';const text=`${saudacao}, ${c.nome}! Tudo bem?\n\nEstou passando para conversar sobre o seu contrato. Vencimento em aberto: ${c.venc}. Valor vencido: ${brl(c.atrasoCentavos)}.\n\nPodemos conversar sobre a melhor forma de regularizar? Fico à disposição.`;if(!confirm('Abrir WhatsApp para revisar a mensagem de cobrança de '+c.nome+'? Nenhuma mensagem será enviada automaticamente.'))return;window.open('https://wa.me/'+n+'?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');};
-// Dashboard: status e atrasos calculados a partir das parcelas em aberto.
-function chart(key,id,config){if(charts[key]){charts[key].destroy();delete charts[key];}if(!window.Chart)return;try{charts[key]=new Chart($(id),config);}catch(e){console.error(e);}}
-const chartOptions={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{color:'#94a3b8'},grid:{color:'rgba(255,255,255,.05)'}},x:{ticks:{color:'#94a3b8'},grid:{display:false}}}};
-const button=(label,act,id,cls='btn-icon')=>`<button type="button" class="${cls}" data-action="${act}" data-id="${esc(id)}">${label}</button>`;
-function render(){if(!currentUser)return;const ds=DADOS.map(d=>derive(d)),t={p:sum(ds,d=>d.p),total:sum(ds,d=>d.total),paid:sum(ds,d=>d.pago),saldo:sum(ds,d=>d.saldo),profit:sum(ds,d=>d.lucro),interest:sum(ds,d=>d.jurosAberto),overdue:sum(ds,d=>d.atrasoCentavos)},progress=t.total?t.paid/t.total*100:0;
- const groups=Object.keys(colors).map(status=>({status,items:ds.filter(d=>d.status===status)}));const group=s=>groups.find(g=>g.status===s).items;const kpi=(label,value,sub,cls='')=>`<div class="kpi"><span class="kpi-label">${label}</span><strong class="kpi-value ${cls}">${value}</strong><span class="kpi-sub">${sub}</span></div>`;
- $('header-total-debt').textContent=brl(t.saldo);$('kpis').innerHTML=[kpi('Contratos',ds.length,`${group('Pago').length} pagos · ${group('Em Dia').length} em dia`),kpi('Emprestado',brl(t.p),'Capital original','blue'),kpi('Juros recebidos',brl(t.profit),brl(t.interest)+' a receber (juros brutos)','green'),kpi('Em atraso',brl(t.overdue),group('Em Atraso').length+' contratos · parcelas vencidas',t.overdue?'red':'muted-risk'),kpi('Juros',group('Juros').length+' ct','Saldo '+brl(sum(group('Juros'),d=>d.saldo)),'amber'),kpi('Recebido',brl(t.paid),pct(progress),'green')].join('');$('badge-progresso').textContent=pct(progress)+' recebido';$('bar-fill').style.width=Math.max(0,Math.min(100,progress))+'%';$('txt-recebido').textContent=brl(t.paid);$('txt-areceber').textContent=brl(t.saldo);
- const review=ds.filter(d=>d.legadoRevisar).length;$('data-warning').hidden=!review&&!dataIssues.length;$('data-warning').textContent=(review?`${review} contrato(s) legado(s) requerem conferência dos valores e vencimentos. Dados originais preservados. `:'')+(dataIssues.length?`${dataIssues.length} registro(s) inválido(s) omitido(s) dos indicadores: ${dataIssues.join(', ')}. Confira no Firebase.`:'');
- chart('status','grafico-v1',{type:'doughnut',data:{labels:groups.map(g=>g.status),datasets:[{data:groups.map(g=>g.items.length),backgroundColor:groups.map(g=>colors[g.status]),borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{display:false}}}});$('legenda-v1').innerHTML=groups.map(g=>`<li><span class="leg-name" style="color:${colors[g.status]}">${g.status}</span><span>${g.items.length} ct</span><span>${brl(sum(g.items,d=>d.p))}</span></li>`).join('');
- for(const [s,key] of [['Juros','juros'],['Em Atraso','atraso'],['Em Dia','dia'],['Pago','pagos']]){const rows=group(s).sort((a,b)=>s==='Em Atraso'?b.atrasoCentavos-a.atrasoCentavos:String(a.vencISO).localeCompare(String(b.vencISO)));$('badge-'+key).textContent=brl(sum(rows,d=>s==='Pago'?d.pago:s==='Em Atraso'?d.atrasoCentavos:d.saldo));$('lista-'+key).innerHTML=rows.length?rows.map(d=>`<li class="item"><div class="item-main"><p class="item-name" title="${esc(d.nome)}">${esc(d.nome)}</p><p class="item-meta">Venc: ${esc(d.venc)} · Principal: ${brl(d.principalAberto)}${d.mesesJuros?' · '+esc(d.mesesJuros)+'x juros':''}${d.legadoRevisar?' · ⚠ Conferir legado':''}</p>${s==='Em Atraso'?`<p class="item-meta">Vencido: ${brl(d.atrasoCentavos)} · ${d.diasAtraso} dias</p>`:''}</div><div class="item-right"><p class="item-value ${statusClass[s]}">${brl(s==='Pago'?d.pago:d.saldo)}</p><div class="item-actions">${s==='Em Atraso'?button('WhatsApp','wa',d.docId,'btn-wa-cobranca'):''}${s!=='Pago'?button('Receber','pay',d.docId)+button('+ Juros','interest',d.docId,'btn-juros')+button('Quitar','settle',d.docId):''}${button('Histórico','history',d.docId)}${button('✏️ Editar','edit',d.docId)}${button('🗑️ Excluir','delete',d.docId)}</div></div></li>`).join(''):'<li class="notice">Nenhum contrato nesta categoria.</li>';}
- const buckets=[0,0,0,0];for(const d of ds)for(const x of d.parcelas){const days=dayDiff(today(),x.venc);if(days>0&&openAmount(x)>0)buckets[days<=30?0:days<=60?1:days<=90?2:3]+=openAmount(x);}const age=$('container-grafico-aging');if(!buckets.some(Boolean)){if(charts.aging){charts.aging.destroy();delete charts.aging;}age.innerHTML='<div class="empty-chart-state"><span>🎉</span>Nenhuma parcela vencida.</div>';}else{if(!$('grafico-aging'))age.innerHTML='<canvas id="grafico-aging"></canvas>';chart('aging','grafico-aging',{type:'bar',data:{labels:['1-30 dias','31-60 dias','61-90 dias','+90 dias'],datasets:[{data:buckets.map(money),backgroundColor:['#fbbf24','#f97316','#ef4444','#b91c1c'],borderRadius:6}]},options:chartOptions});}
- chart('composition','grafico-composicao',{type:'doughnut',data:{labels:['Capital','Juros contratados + adicionais'],datasets:[{data:[money(t.p),money(t.total-t.p)],backgroundColor:['#3b82f6','#10b981'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,cutout:'70%',plugins:{legend:{position:'bottom',labels:{color:'#94a3b8'}}}}});
- const monthly={};for(const m of MOV){if(!payTypes.includes(m.tipo)&&m.tipo!=='estorno')continue;const date=iso(m.tipo==='estorno'?m.dataOriginal:m.data);if(!date)continue;const key=date.slice(0,7);monthly[key]=(monthly[key]||0)+(m.valorCentavos||0);}const months=Object.keys(monthly).sort();chart('evolution','grafico-evolucao',{type:'line',data:{labels:months.map(m=>m.slice(5)+'/'+m.slice(0,4)),datasets:[{label:'Recebimentos líquidos',data:months.map(m=>money(monthly[m])),borderColor:'#10b981',backgroundColor:'rgba(16,185,129,.1)',fill:true,tension:.3}]},options:chartOptions});
- if($('tela-clientes').style.display==='flex')renderizarTelaClientes();renderHistory();}
-window.abrirTelaClientes=()=>{show('tela-clientes');renderizarTelaClientes();};window.fecharTelaClientes=()=>show('tela-clientes',false);
-window.renderizarTelaClientes=()=>{let a=clients(),f=$('filtro-clientes').value;switch(f){case 'atraso':a=a.filter(c=>c.atraso>0).sort((a,b)=>b.atraso-a.atraso);break;case 'saldo':a.sort((a,b)=>b.saldo-a.saldo);break;case 'juros':a=a.filter(c=>c.contratos.some(d=>d.status==='Juros')).sort((a,b)=>b.contratos.filter(d=>d.status==='Juros').length-a.contratos.filter(d=>d.status==='Juros').length);break;case 'contratos':a.sort((a,b)=>b.contratos.length-a.contratos.length);break;case 'lucro':a.sort((a,b)=>b.lucro-a.lucro);break;default:a.sort((a,b)=>a.nome.localeCompare(b.nome));} $('lista-clientes-container').innerHTML=a.length?a.map(c=>`<div class="cliente-card"><div class="cliente-card-header"><div><h3 class="cliente-nome">${esc(c.nome)}</h3><p class="cliente-zap">${esc(c.whatsapp||'Não informado')}</p></div><span class="badge badge-blue">${c.contratos.length} contrato(s)</span></div><div class="cliente-resumo"><div class="resumo-box"><span>Débito total</span><strong style="color:var(--red)">${brl(c.saldo)}</strong></div><div class="resumo-box"><span>Juros recebidos</span><strong style="color:var(--green)">${brl(c.lucro)}</strong></div></div><div class="cliente-status-badges">${Object.keys(colors).map(s=>{const n=c.contratos.filter(d=>d.status===s).length;return n?`<span style="color:${colors[s]}">${n} ${s}</span>`:'';}).join('')}</div><div class="cliente-contratos-lista">${c.contratos.map(d=>`<div class="history-entry"><div class="cliente-contrato-item"><span>${esc(d.venc)} · ${brl(d.p)}</span><strong style="color:${colors[d.status]}">${d.status}</strong></div><div class="client-actions">${button('Histórico','history',d.docId)}${d.saldo?button('Receber','pay',d.docId):''}${button('Editar','edit',d.docId)}</div></div>`).join('')}</div></div>`).join(''):'<div class="notice">Nenhum cliente encontrado com este filtro.</div>';};
-// Eventos dinâmicos sem interpolação de JavaScript com conteúdo do banco.
-const handlers={wa:enviarCobrancaWhatsApp,pay:abrirPagamento,interest:registrarJuros,settle:id=>abrirPagamento(id,'quitacao'),history:abrirHistorico,edit:editarContrato,delete:excluirContrato,estorno:estornarPagamento};
-$('app-content').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b&&Object.hasOwn(handlers,b.dataset.action))handlers[b.dataset.action](b.dataset.id,b.dataset.mov);});
-// Recalcular vencimentos ao virar o dia, inclusive sem alterações no Firestore.
-let renderedDay=today();setInterval(()=>{const d=today();if(d!==renderedDay){renderedDay=d;render();}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentUser)render();});
+function metrics(s,asOf){date(asOf);const cs=Object.values(s.contracts).filter(c=>!c.cancelado),active=cs.filter(c=>sum(balances(c))>0),over=active.filter(c=>status(c,asOf)==='Em atraso'),b=zero(),r=zero(),w=zero();let overdue=0,monthly=0;for(const c of cs){const a=balances(c);for(const k of keys){b[k]+=a[k];r[k]+=c.received[k];w[k]+=c.discount[k]}overdue+=c.items.filter(x=>x.venc&&x.venc<asOf).reduce((a,x)=>a+x.valor,0);monthly+=nextInterest(c)}const e=s.events;const expenses=e.reduce((a,x)=>a+x.expense,0),contributions=e.reduce((a,x)=>a+x.contribution,0),withdrawals=e.reduce((a,x)=>a+x.withdrawal,0),capital=cs.reduce((a,c)=>a+c.capitalOriginal,0),activeClients=new Set(active.map(c=>c.clienteId)).size,lateClients=new Set(over.map(c=>c.clienteId)).size;return {cash:s.cash,capital,capitalOpen:b.capital,capitalRecovered:r.capital,interestReceived:r.juros,interestOpen:b.juros,finesReceived:r.multa,finesOpen:b.multa,loss:w.capital,interestWaived:w.juros,received:sum(r),debt:sum(b),overdue,monthly,expenses,contributions,withdrawals,result:r.juros+r.multa-w.capital-expenses,patrimony:s.cash===null?null:s.cash+b.capital,active:active.length,paid:cs.length-active.length,clients:Object.keys(s.clients).length,activeClients,lateClients,lateContracts:over.length,defaultClients:activeClients?lateClients/activeClients:null,defaultContracts:active.length?over.length/active.length:null,defaultMoney:sum(b)?overdue/sum(b):null}}
+function migrationDiagnosis(raw){const issues=[];if(!raw||typeof raw!=='object')return {issues:['Registro inválido'],requiresReview:true};if(raw.schemaVersion!==2)issues.push('Esquema legado ou desconhecido');if(raw.legadoRevisar)issues.push('Divergência legada sinalizada');if(!Array.isArray(raw.parcelas)||!raw.parcelas.length)issues.push('Cronograma ausente');else{let p=0,j=0;for(const x of raw.parcelas){if(!['principal','juros','principalPago','jurosPago'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||x.principalPago>x.principal||x.jurosPago>x.juros){issues.push('Parcela inconsistente');continue}p+=x.principal-x.principalPago;j+=x.juros-x.jurosPago}if(!Number.isFinite(raw.saldo)||Math.round(raw.saldo*100)!==p+j)issues.push('Saldo diverge do cronograma')}if(raw.modoJuros||raw.mesesJuros>0)issues.push('Renovação anterior: modalidade ambígua');issues.push('Confirmar modalidade e valores com responsável');return {issues,requiresReview:true,original:clone(raw)}}
 
-</script>
-</body>
-</html>
+/* UI_START */
+const $=x=>document.getElementById(x),now=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};let state=newWallet();const uid=()=>crypto.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');const submit=async(tipo,extra)=>{check(window.persistOperation,'Conexão não disponível');const cmd={id:uid(),rev:state.rev,tipo,data:now(),...extra};state=await window.persistOperation(cmd,state);};const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=x=>x===null?'Indefinido':brl(x);const opts=o=>Object.entries(o).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('');const ops={migracao:'Migração V4',saldo_inicial:'Definir saldo inicial',cliente:'Cadastrar cliente',contrato:'Novo contrato',recebimento:'Receber / amortizar',renovar:'Receber juros e renovar',prorrogar:'Prorrogar vencimento',ajuste:'Juros / multa / desconto',quitar:'Quitar contrato',renegociar:'Renegociar contrato',aporte:'Aporte',retirada:'Retirada',despesa:'Despesa',conciliar:'Conferir caixa',estorno:'Estornar operação'};$('op').innerHTML=opts(Object.fromEntries(Object.entries(ops).filter(([k])=>k!=='migracao')));const field=(name,label,type='text',value='',extra='')=>`<label>${esc(label)}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;const select=(name,label,o)=>`<label>${esc(label)}<select name="${name}" required>${opts(o)}</select></label>`;const cashfield=(name,label,value='0')=>field(name,label,'number',value,'min="0" step="0.01" required');const datefield=(name,label,value=now())=>field(name,label,'date',value,'required');const reason=()=>field('motivo','Motivo','text','','maxlength="300"');const contractselect=()=>select('contratoId','Contrato',Object.fromEntries(Object.values(state.contracts).filter(c=>!c.cancelado&&status(c,now())!=='Quitado').map(c=>[c.id,`${state.clients[c.clienteId]?.nome||c.clienteId} · ${MODES[c.modalidade]} · ${brl(sum(balances(c)))}`])));const mod=()=>select('modalidade','Modalidade',MODES)+field('taxa','Taxa (%)','number','15','min="0" max="1000" step="0.01" required')+field('parcelas','Parcelas (ignorado para único/renovável)','number','5','min="1" max="120" required')+datefield('primeiroVenc','Primeiro vencimento',month(now()))+select('base','Base de juros renováveis',{restante:'Capital restante',original:'Capital original',manual:'Valor manual'})+cashfield('jurosManual','Juros manuais mensais')+select('renovacao','Renovação padrão',{original:'Vencimento original',pagamento:'Data do pagamento',manual:'Manual'});const discounts=()=>cashfield('descJ','Desconto de juros')+cashfield('descM','Desconto de multa');const loss=()=>cashfield('descP','Desconto de capital')+select('confirmarPerda','Confirmar eventual perda de capital',{nao:'Não',sim:'Sim'});
+function fields(){let t=$('op').value,h=datefield('data','Data efetiva'),hint='';if(t==='migracao'){h='<p>Use a central de migração.</p>';}else if(t==='cliente')h+=field('nome','Nome do cliente','text','','required maxlength="150"')+field('telefone','WhatsApp (opcional)');else if(t==='contrato')h+=select('clienteId','Cliente',Object.fromEntries(Object.values(state.clients).map(c=>[c.id,c.nome])))+cashfield('capital','Capital','250')+mod();else if(t==='recebimento')h+=contractselect()+cashfield('valor','Recebido','75')+select('distribuicao','Distribuição',{juros:'Juros, multa, capital',capital:'Capital, juros, multa',proporcional:'Proporcional',manual:'Manual'})+cashfield('manP','Capital (manual)')+cashfield('manJ','Juros (manual)')+cashfield('manM','Multa (manual)');else if(t==='renovar')h+=contractselect()+cashfield('valor','Juros em aberto pagos','75')+select('regra','Regra',{padrao:'Usar regra do contrato',original:'Data original',pagamento:'Data do pagamento',manual:'Manual'})+datefield('vencimento','Nova data (se manual)',month(now()))+reason();else if(t==='prorrogar')h+=contractselect()+datefield('de','Vencimento a prorrogar',month(now()))+datefield('vencimento','Nova data',month(now(),2))+reason();else if(t==='ajuste')h+=contractselect()+cashfield('addJ','Juros adicionais')+cashfield('addM','Multa adicional')+discounts()+datefield('vencimento','Vencimento do encargo',month(now()))+reason();else if(t==='quitar')h+=contractselect()+discounts()+loss()+reason();else if(t==='renegociar')h+=contractselect()+mod()+cashfield('addJ','Novos juros negociados')+discounts()+loss()+reason();else if(t==='estorno')h+=select('original','Movimentação',Object.fromEntries(state.events.filter(e=>!['estorno','cliente','conciliar','saldo_inicial','migracao'].includes(e.tipo)&&!state.events.some(x=>x.reversal===e.id)).map(e=>[e.id,`${e.seq} · ${ops[e.tipo]} · ${money(e.delta)}`])))+reason();else h+=cashfield('valor',t==='conciliar'?'Saldo conferido':'Valor',t==='saldo_inicial'?'10000':'0')+reason();if(t==='renegociar')hint='Juros novos são informados manualmente; taxa define condições futuras, sem capitalização automática.';if(t==='quitar')hint='Use apenas saldo exigível. Informe abatimentos legais e negociados antes de confirmar.';if(t==='conciliar')hint='Conferência não altera o caixa. Registre a operação de origem depois de investigar.';$('fields').innerHTML=h;$('hint').textContent=hint}
+$('op').onchange=fields;$('form').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),t=$('op').value;const btn=e.submitter;if(btn.disabled)return;btn.disabled=true;try{let x={...f};for(const k of ['capital','valor','jurosManual'])if(k in x)x[k]=cents(x[k]);if('taxa'in x)x.taxa=cents(x.taxa);if('parcelas'in x)x.parcelas=Number(x.parcelas);if(t==='cliente')x.clienteId=uid();if(t==='contrato')x.contratoId=uid();if(t==='recebimento')x.manual={capital:cents(f.manP),juros:cents(f.manJ),multa:cents(f.manM)};if(['ajuste','quitar','renegociar'].includes(t))x.desconto={capital:cents(f.descP||'0'),juros:cents(f.descJ||'0'),multa:cents(f.descM||'0')};if(t==='ajuste')x.adicionar={juros:cents(f.addJ),multa:cents(f.addM)};if(t==='renegociar')x.jurosAdicionais=cents(f.addJ);x.confirmarPerda=f.confirmarPerda==='sim';if(!confirm('Confirma o registro financeiro de '+ops[t]+'?'))return;await submit(t,x);render();$('msg').textContent='Operação confirmada no Firebase.';fields()}catch(err){$('msg').textContent=err.message+' '+(err.code||'');}finally{btn.disabled=false;window.refreshWriteControls?.()}};
+function renderBase(){let m=metrics(state,now());const ks=[['Caixa',m.cash],['Patrimônio nominal',m.patrimony],['Capital emprestado',m.capital],['Capital em aberto',m.capitalOpen],['Capital recuperado',m.capitalRecovered],['Juros recebidos',m.interestReceived],['Juros em aberto',m.interestOpen],['Multas em aberto',m.finesOpen],['Multas recebidas',m.finesReceived],['Saldo a receber',m.debt],['Valores vencidos',m.overdue],['Próximo ciclo renovável',m.monthly],['Total recebido',m.received],['Resultado realizado',m.result],['Perdas de capital',m.loss],['Despesas',m.expenses],['Juros dispensados',m.interestWaived],['Aportes adicionais',m.contributions],['Retiradas',m.withdrawals]];$('kpis').innerHTML=ks.map(([l,v])=>`<div class="card kpi"><small>${l}</small><strong>${money(v)}</strong></div>`).join('')+[['Clientes ativos',m.activeClients],['Contratos ativos',m.active],['Contratos quitados',m.paid],['Clientes em atraso',m.lateClients],['Contratos em atraso',m.lateContracts]].map(([l,v])=>`<div class="card kpi"><small>${l}</small><strong>${v}</strong></div>`).join('');$('contracts').innerHTML=Object.values(state.contracts).map(c=>{let b=balances(c);return `<details class="card"><summary>${esc(state.clients[c.clienteId]?.nome)} · ${esc(MODES[c.modalidade])} · ${brl(sum(b))} · ${status(c,now())}</summary><p>Capital ${brl(b.capital)} · Juros ${brl(b.juros)} · Multa ${brl(b.multa)} · Próximo ciclo ${brl(nextInterest(c))}</p><p class="muted">Versão ${c.versao} · Renovações ${c.renovacoes} · ${esc(c.id)}</p><ul>${c.items.map(i=>`<li>${esc(i.tipo)} · ${brl(i.valor)} · ${esc(i.venc||'Sem vencimento definido')}</li>`).join('')}</ul></details>`}).join('')||'<p class="muted">Nenhum contrato.</p>';renderEvents()}
+function renderEvents(){let f=$('filter').value.toLowerCase();$('events').innerHTML=state.events.filter(e=>`${e.id} ${e.tipo} ${state.clients[e.clienteId]?.nome||''}`.toLowerCase().includes(f)).slice().reverse().map(e=>`<tr><td>${esc(e.data)}<br>${esc(ops[e.tipo])} #${e.seq}${state.events.some(x=>x.reversal===e.id)?'<br>Estornado':''}</td><td>${keys.map(k=>brl(e.received[k])).join(' / ')}</td><td>${brl(e.delta)}</td><td>${money(e.cashAfter)}</td><td><details><summary>Ver</summary><pre>${esc(JSON.stringify(e,null,2))}</pre></details></td></tr>`).join('')}$('filter').oninput=renderEvents;
+$('export').onclick=()=>{const csv='\uFEFFData;ID;Tipo;Capital;Juros;Multa;Delta caixa;Saldo caixa\r\n'+state.events.map(e=>[e.data,e.id,e.tipo,...keys.map(k=>(e.received[k]/100).toFixed(2).replace('.',',')),(e.delta/100).toFixed(2).replace('.',','),e.cashAfter===null?'':(e.cashAfter/100).toFixed(2).replace('.',',')].join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='nosredna-extrato-v5.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const ICONS={"dash": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/></svg>", "users": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2\"/></svg>", "file": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7m-7 4h7\"/></svg>", "wallet": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"15\" rx=\"3\"/><path d=\"M3 9h18m-6 5h6m-5 0h.1\"/></svg>", "chart": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18M7 16l5-5 4 3 5-7\"/></svg>", "shield": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l8 4v6c0 5-8 10-8 10S4 17 4 12V6z M8 12l3 3 5-6\"/></svg>", "database": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/></svg>", "plus": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>", "calendar": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v5m10-5v5M3 10h18\"/></svg>", "cash": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "alert": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l10 18H2z M12 9v5m0 3h.1\"/></svg>"};
+
+function render(){renderBase();const m=metrics(state,now());const ico=ICONS;const tiles=[['Patrimônio operacional',m.patrimony,'','wallet','Caixa + capital em aberto'],['Caixa disponível',m.cash,m.cash<0?'danger':'green','wallet','Recursos para novas operações'],['Capital em aberto',m.capitalOpen,'blue','cash','Principal ainda a recuperar'],['Resultado realizado',m.result,m.result<0?'danger':'green','chart','Receitas menos despesas e perdas'],['Juros recebidos',m.interestReceived,'goldtext','cash','Juros efetivamente pagos'],['Valores vencidos',m.overdue,m.overdue?'danger':'','alert','Obrigações vencidas']];$('hero-kpis').innerHTML=tiles.map(([l,v,c,i,s])=>`<div class="card mainkpi"><small>${l}</small><span class="mark">${ico[i]}</span><strong class="${c}">${money(v)}</strong><small>${s}</small></div>`).join('');$('ring-total').textContent=money(m.patrimony);const valid=m.cash!==null&&m.cash>=0&&m.patrimony>0;const pct=valid?m.cash/m.patrimony*100:0;$('ring').style.background=valid?`conic-gradient(#34d399 0% ${pct}%,#60a5fa ${pct}% 100%)`:'#26334a';$('legend').innerHTML=`<div class="legendline"><i class="dot" style="background:#34d399"></i>Caixa<span>${money(m.cash)}</span></div><div class="legendline"><i class="dot" style="background:#60a5fa"></i>Capital em aberto<span>${money(m.capitalOpen)}</span></div><small>${valid?'Distribuição nominal, sem estimativa de perdas.':'Distribuição indisponível para este saldo.'}</small>`;const cs=Object.values(state.contracts).filter(c=>!c.cancelado);const du=[];for(const c of cs){const grouped={};for(const x of c.items){if(x.venc&&x.venc>=now()&&x.valor>0)grouped[x.venc]=(grouped[x.venc]||0)+x.valor}for(const [d,v] of Object.entries(grouped))du.push({d,v,c})}du.sort((a,b)=>a.d.localeCompare(b.d));$('upcoming').innerHTML=du.slice(0,4).map(({d,v,c})=>`<div class="due"><div class="date"><b>${d.slice(8)}</b>${new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{month:'short'}).replace('.','')}</div><div class="who"><b>${esc(state.clients[c.clienteId]?.nome)}</b><small>${esc(MODES[c.modalidade])}</small></div><strong>${brl(v)}</strong></div>`).join('')||'<p class="empty">Nenhum vencimento futuro registrado.</p>';$('summary-contracts').innerHTML=cs.map(c=>{const b=balances(c),s=status(c,now());return `<tr><td>${esc(state.clients[c.clienteId]?.nome)}</td><td>${esc(MODES[c.modalidade])}</td><td>${brl(b.capital)}</td><td>${brl(sum(b))}</td><td><span class="pill ${s==='Em atraso'?'late':s==='Quitado'?'closed':''}">${s}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Nenhum contrato registrado.</td></tr>';$('client-list').innerHTML=Object.values(state.clients).map(c=>{const a=cs.filter(x=>x.clienteId===c.id),b=a.map(balances);return `<tr><td>${esc(c.nome)}</td><td>${a.filter(x=>sum(balances(x))>0).length}</td><td>${brl(b.reduce((s,x)=>s+x.capital,0))}</td><td>${brl(b.reduce((s,x)=>s+sum(x),0))}</td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Nenhum cliente registrado.</td></tr>';$('cash-summary').innerHTML=`<small>Caixa disponível</small><h1 class="${m.cash<0?'danger':'green'}">${money(m.cash)}</h1><p class="muted">Aportes adicionais: ${money(m.contributions)} · Retiradas: ${money(m.withdrawals)} · Despesas: ${money(m.expenses)}</p>`}
+const names={simulador:'Simulador',dashboard:'Visão geral',clientes:'Clientes',contratos:'Contratos',financeiro:'Financeiro',relatorios:'Indicadores',auditoria:'Auditoria',migracao:'Migração',operacao:'Registrar operação'};function view(k){document.querySelectorAll('.section').forEach(e=>e.classList.toggle('active',e.id==='view-'+k));document.querySelectorAll('.nav [data-view]').forEach(e=>e.setAttribute('aria-current',String(e.dataset.view===k)));$('crumb').textContent='Painel / '+names[k];window.scrollTo(0,0)}document.querySelectorAll('[data-view]').forEach(e=>e.addEventListener('click',()=>view(e.dataset.view)));document.querySelectorAll('[data-operation]').forEach(e=>e.addEventListener('click',()=>{$('op').value=e.dataset.operation;fields();view('operacao')}));render();fields();
+$('sim-mode').innerHTML=opts(MODES);$('sim-form').elements.primeiroVenc.value=month(now());
+$('sim-form').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));try{const q=quote({...f,capital:cents(f.capital),taxa:cents(f.taxa),parcelas:Number(f.parcelas)});const rows={};for(const x of q.items){const d=x.venc||'Capital sem vencimento definido';rows[d]=(rows[d]||0)+x.valor}const renewable=f.modalidade==='renovavel';$('sim-result').innerHTML=`<div class="grid"><div class="card kpi"><small>Capital</small><strong>${brl(q.capital)}</strong></div><div class="card kpi"><small>${renewable?'Juros do primeiro ciclo':'Juros contratados'}</small><strong>${brl(q.juros)}</strong></div><div class="card kpi"><small>${renewable?'Capital + primeiro ciclo':'Total contratado'}</small><strong>${brl(q.total)}</strong></div></div><p class="muted">${renewable?'Próximos ciclos não incluídos; valor futuro depende da base e das amortizações.':'Cronograma calculado em centavos.'}</p><div class="tablewrap"><table><thead><tr><th>Vencimento</th><th>Valor</th></tr></thead><tbody>${Object.entries(rows).map(([d,v])=>`<tr><td>${esc(d)}</td><td>${brl(v)}</td></tr>`).join('')}</tbody></table></div>`}catch(err){$('sim-result').textContent=err.message}};
+
+window.NOS={getState:()=>state,setState:s=>{state=s;render();fields();},newWallet,execute,metrics,balances,nextInterest,schedule,interest,month,date,cents,now,uid,check,zero,brl,esc,status,view,MODES};
+const prevRender=render;render=function(){prevRender();renderExtra()};
+function renderExtra(){const m=metrics(state,now()),cs=Object.values(state.contracts).filter(c=>!c.cancelado),active=cs.filter(c=>sum(balances(c))>0);const percent=x=>x===null?'—':(x*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%';const future=n=>cs.flatMap(c=>c.items).filter(x=>x.venc&&x.venc>=now()&&x.venc<=new Date(Date.parse(now())+n*86400000).toISOString().slice(0,10)).reduce((a,x)=>a+x.valor,0);const extras=[['Inadimplência por clientes',percent(m.defaultClients)],['Inadimplência por contratos',percent(m.defaultContracts)],['Inadimplência financeira',percent(m.defaultMoney)],['Total de clientes',m.clients],['Clientes sem contrato ativo',m.clients-m.activeClients],['Contratos renegociados',cs.filter(c=>c.versao>1).length],['Ticket médio',cs.length?brl(Math.round(m.capital/cs.length)):'—'],['Previsto hoje',brl(future(0))],['Previsto em 7 dias',brl(future(7))],['Previsto em 30 dias',brl(future(30))],['Projeção de caixa em 30 dias (sem novas saídas)',m.cash===null?'—':brl(m.cash+future(30))],['Margem sobre receita',m.interestReceived+m.finesReceived?percent(m.result/(m.interestReceived+m.finesReceived)):'—'],['Conciliações com diferença',state.reconciliations.filter(r=>r.diferenca!==0).length]]; $('kpis').insertAdjacentHTML('beforeend',extras.map(([k,v])=>`<div class="card kpi"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join(''));$('recon-list').innerHTML=state.reconciliations.map(r=>`<p>${esc(r.data)} · registrado ${brl(r.registrado)} · conferido ${brl(r.conferido)} · diferença ${brl(r.diferenca)} · ${esc(r.motivo)}</p>`).join('')||'<p class="muted">Nenhuma conferência.</p>';const mo=$('calendar-month');if(!mo.value)mo.value=now().slice(0,7);const rows={};for(const c of cs)for(const x of c.items)if(x.venc?.startsWith(mo.value)){rows[x.venc]=(rows[x.venc]||0)+x.valor} $('calendar-data').innerHTML=Object.entries(rows).sort().map(([d,v])=>`<p>${esc(d.split('-').reverse().join('/'))} · ${brl(v)}</p>`).join('')||'<p class="muted">Sem vencimentos neste mês.</p>';const bands=[0,0,0,0,0,0];for(const c of cs)for(const x of c.items)if(x.venc&&x.venc<now()){const d=days(now(),x.venc);bands[d<=7?0:d<=15?1:d<=30?2:d<=60?3:d<=90?4:5]+=x.valor}const exposure=Object.values(state.clients).map(cl=>[cl.nome,active.filter(c=>c.clienteId===cl.id).reduce((s,c)=>s+balances(c).capital,0)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);$('risk-data').innerHTML='<h3>Envelhecimento da dívida</h3>'+bands.map((v,i)=>`<p>${['1–7','8–15','16–30','31–60','61–90','90+'][i]} dias · ${brl(v)}</p>`).join('')+'<h3 class="space">Concentração de capital</h3>'+exposure.map(([name,v])=>`<p>${esc(name)} · ${brl(v)} · ${percent(m.capitalOpen?v/m.capitalOpen:null)}</p>`).join('');for(const d of $('contracts').querySelectorAll('details')){const i=[...$('contracts').querySelectorAll('details')].indexOf(d),c=Object.values(state.contracts)[i],cl=state.clients[c.clienteId],phone=String(cl?.telefone||'').replace(/\D/g,'');if(phone.length>=10&&phone.length<=15){const n=phone.length<=11?'55'+phone:phone;const a=document.createElement('a');a.href='https://wa.me/'+n+'?text='+encodeURIComponent('Olá, '+cl.nome+'. Gostaria de conversar sobre o seu contrato.');a.target='_blank';a.rel='noopener noreferrer';a.textContent='Conversar pelo WhatsApp';a.style.color='#34d399';d.append(a)}}};$('calendar-month').onchange=()=>render();
+</script><script type="module">const config={apiKey:'AIzaSyCYto4CuSvFWr2KqWUsnqMrPlYsCyJw90M',authDomain:'nosredna-app.firebaseapp.com',projectId:'nosredna-app',storageBucket:'nosredna-app.firebasestorage.app',messagingSenderId:'813898158264',appId:'1:813898158264:web:e2fa3684489bef8d67e44d'};
+const N=window.NOS,$=id=>document.getElementById(id),check=N.check;let A,F,db,auth,user,busy=false,ready=false,old=null,backupDone=false;
+const msg=t=>{$('connection-notice').textContent=t;}; const gate=t=>{$('gate-msg').textContent=t;}; const tag=t=>{$('connection-tag').textContent=t;};
+const allowed=location.protocol==='https:'&&['www.nosredna.com.br','nosredna.com.br'].includes(location.hostname);
+const stateRef=()=>F.doc(db,'carteiras',user.uid);const movesRef=()=>F.collection(db,'carteiras',user.uid,'movimentos');
+const snapshot=s=>{const {events,...rest}=s;return JSON.stringify(rest)};
+function parseState(d){const s=JSON.parse(d.payload);check(s.version===5&&s.rev===d.revisao&&s.cash===d.caixaCentavos&&s.contracts&&s.clients&&Array.isArray(s.reconciliations),'Carteira incompatível; não será sobrescrita.');return {...s,events:[]}}
+async function readNew(){for(let attempt=0;attempt<3;attempt++){const a=await F.getDocFromServer(stateRef());if(!a.exists())return N.newWallet();const s=parseState(a.data()),ev=await F.getDocsFromServer(F.query(movesRef(),F.orderBy('seq'))),b=await F.getDocFromServer(stateRef());if(!b.exists()||b.data().revisao!==s.rev)continue;s.events=ev.docs.map(x=>{const d=x.data(),e=JSON.parse(d.payload);check(e.seq===d.seq&&e.id===x.id&&e.delta===d.delta&&e.cashAfter===d.caixaDepois&&e.cashBefore===d.caixaAntes,'Histórico inconsistente');return {...e,registradoEm:d.criadoEm?.toDate?.().toISOString()||null}});check(s.events.length===s.rev&&s.events.every((e,i)=>e.seq===i+1),'Histórico incompleto: gravações bloqueadas.');return s}throw Error('Carteira alterada durante leitura. Atualize.');}
+async function readOld(){const a=await F.getDocFromServer(F.doc(db,'usuariosAutorizados',user.uid)),d=a.data(),legacy=a.exists()&&d.premium===true;const owner=legacy?d.usuarioId:user.uid;check(typeof owner==='string'&&owner&&!owner.includes('/'),'Vínculo antigo inválido');const col=name=>legacy?F.collection(db,name):F.collection(db,'testesPremium',owner,name);const get=name=>F.getDocsFromServer(legacy?F.query(col(name),F.where('usuarioId','==',owner)):col(name));const [c,m,k]=await Promise.all([get('contratos'),get('movimentos'),F.getDocFromServer(legacy?F.doc(db,'caixa',owner):F.doc(db,'testesPremium',owner,'caixa',owner))]);return {owner,legacy,contracts:c.docs.map(x=>({id:x.id,data:x.data()})),moves:m.docs.map(x=>({id:x.id,data:x.data()})),cash:k.exists()?k.data():null}}
+const hasOld=()=>old&&(old.contracts.length||old.moves.length||old.cash!==null);
+const oldSignature=o=>JSON.stringify(o,(k,v)=>v&&typeof v.toMillis==='function'?v.toMillis():v);
+function canWrite(){return ready&&!busy&&user&&(!hasOld()||N.getState().migration!==null)}
+window.refreshWriteControls=()=>updateControls();
+function updateControls(){const blocked=!canWrite();$('form').querySelector('button[type=submit]').disabled=blocked;tag(ready?'CONECTADO':'INDISPONÍVEL');}
+async function commit(next,previous){const ev=next.events.at(-1),payload=snapshot(next),ep=JSON.stringify(ev),bytes=x=>new TextEncoder().encode(x).length;check(bytes(payload)<650000&&bytes(ep)<650000,'Limite de segurança da carteira atingido. Exporte e solicite ampliação da estrutura.');const ref=stateRef(),er=F.doc(movesRef(),ev.id);await F.runTransaction(db,async tx=>{const before=await tx.get(ref),oldEvent=await tx.get(er);check(!oldEvent.exists(),'Operação duplicada');check((before.exists()?before.data().revisao:0)===previous.rev,'Carteira mudou em outro dispositivo. Atualize a página.');check(!before.exists()||before.data().caixaCentavos===previous.cash,'Caixa alterado; atualize.');tx.set(ref,{versao:5,uid:user.uid,revisao:next.rev,caixaCentavos:next.cash,ultimoEvento:ev.id,payload,atualizadoEm:F.serverTimestamp()});tx.set(er,{uid:user.uid,seq:ev.seq,tipo:ev.tipo,delta:ev.delta,caixaAntes:ev.cashBefore,caixaDepois:ev.cashAfter,payload:ep,criadoEm:F.serverTimestamp()});});return next;}
+window.persistOperation=async(cmd,s)=>{check(canWrite(),'Gravação indisponível. Conclua a revisão da carteira antiga ou atualize a conexão.');busy=true;try{const next=N.execute(s,cmd,{actor:user.uid,today:N.now(),timestamp:null});return await commit(next,s)}finally{busy=false;setTimeout(updateControls,0)}};
+function legacyMoney(d){return Number.isSafeInteger(d?.saldoCentavos)?d.saldoCentavos:Number.isFinite(d?.saldo)?Math.round(d.saldo*100):null}
+const dateISO=v=>{if(typeof v!=='string')return '';if(/^\d{2}\/\d{2}\/\d{4}$/.test(v))return v.split('/').reverse().join('-');return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:''};
+const decimal=n=>Number.isSafeInteger(n)?(n/100).toFixed(2):'';const sum=(a,k)=>a.reduce((s,x)=>s+(x[k]||0),0);const val=(d,k)=>Number.isFinite(d[k])?Math.round(d[k]*100):null;
+function reviewDefaults(d){const ps=Array.isArray(d.parcelas)?d.parcelas:[],ok=ps.length&&ps.every(x=>['principal','juros','principalPago','jurosPago'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)&&x.principalPago<=x.principal&&x.jurosPago<=x.juros&&dateISO(x.venc));return {p:ok?sum(ps,'principal'):val(d,'valor'),pp:ok?sum(ps,'principalPago'):null,jp:ok?sum(ps,'jurosPago')+(d.jurosExtrasCentavos||0):null,j:ok?sum(ps,'juros')-sum(ps,'jurosPago'):null,q:ok?Math.max(1,ps.filter(x=>x.principal>x.principalPago||x.juros>x.jurosPago).length):1,due:dateISO(d.venc)||dateISO(ps.find(x=>x.principal>x.principalPago||x.juros>x.jurosPago)?.venc)||'',start:dateISO(d.inicio)||dateISO(d.primeiroVenc)||'',ok:!!ok}}
+function moneyInput(name,label,value){return `<label>${label}<input name="${name}" type="number" min="0" step="0.01" required value="${N.esc(decimal(value))}"></label>`}
+function showOld(){const s=N.getState(),done=!!s.migration;$('legacy-summary').textContent=old?`${old.contracts.length} contratos · ${old.moves.length} movimentos · caixa V4: ${legacyMoney(old.cash)===null?'não definido':N.brl(legacyMoney(old.cash))}${done?' · Migração registrada.':''}`:'Arquivo V4 indisponível.';$('backup').disabled=!old;$('import-legacy').hidden=!hasOld()||done||s.rev!==0;$('review-rows').innerHTML='';if(!old)return;for(const [i,r] of old.contracts.entries()){const d=r.data,x=reviewDefaults(d),el=document.createElement('details');el.className='card review-card';el.innerHTML=`<summary>${N.esc(d.nome||r.id)} · saldo original ${val(d,'saldo')===null?'—':N.brl(val(d,'saldo'))}</summary><p class="muted">Recebido registrado: ${val(d,'pago')===null?'—':N.brl(val(d,'pago'))}. Confira a modalidade e os valores. ${x.ok?'Cronograma antigo disponível.':'Dados incompletos: informe os valores confirmados.'}</p>`;if(!done&&s.rev===0){const f=document.createElement('form');f.className='review-form';f.dataset.index=i;f.innerHTML=`<div class="grid"><label>Modalidade confirmada<select name="mode" required><option value="">Selecione</option>${Object.entries(N.MODES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>${moneyInput('p','Capital original',x.p)}${moneyInput('pp','Capital recuperado',x.pp)}${moneyInput('jp','Juros recebidos',x.jp)}${moneyInput('j','Juros em aberto',x.j)}<label>Taxa (%)<input name="taxa" type="number" min="0" max="1000" step="0.01" required value="${N.esc(d.taxa??'')}"></label><label>Início original<input name="inicio" type="date" required value="${x.start}"></label><label>Próximo vencimento<input name="due" type="date" required value="${x.due}"></label><label>Parcelas restantes (se parcelado)<input name="q" type="number" min="1" max="120" required value="${x.q}"></label><label>Cronograma<select name="schedule"><option value="original">Preservar datas e saldos V4 (se compatíveis)</option><option value="new">Reconstruir a partir dos valores confirmados</option></select></label><label>Base renovável<select name="base"><option value="restante">Capital restante</option><option value="original">Capital original</option><option value="manual">Manual</option></select></label>${moneyInput('manual','Juros mensais manuais',0)}</div><label><input type="checkbox" name="confirmed" required> Confirmo a modalidade, saldos e vencimentos acima; revisei os recebimentos originais.</label>`;f.onsubmit=e=>e.preventDefault();el.append(f)}const detail=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Ver registro original';const pre=document.createElement('pre');pre.textContent=JSON.stringify(d,null,2);detail.append(summary,pre);el.append(detail);$('review-rows').append(el)}const details=document.createElement('details');details.innerHTML='<summary>Movimentações anteriores (arquivo)</summary>';const pre=document.createElement('pre');pre.textContent=JSON.stringify(old.moves,null,2);details.append(pre);$('legacy-extra').replaceChildren(details)}
+$('backup').onclick=()=>{if(!old)return;const url=URL.createObjectURL(new Blob([JSON.stringify({version:4,exportedAt:new Date().toISOString(),...old},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='nosredna-backup-v4-'+N.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);backupDone=true;$('migration-msg').textContent='Download solicitado. Guarde o arquivo fora do GitHub e confirme que foi salvo.';};
+$('import-legacy').onclick=async()=>{if(busy||!ready)return;busy=true;$('import-legacy').disabled=true;try{check(backupDone,'Baixe e guarde a cópia de segurança antes da migração.');const prior=N.getState();check(prior.rev===0&&hasOld(),'Migração já iniciada');const s=N.newWallet(),cash=legacyMoney(old.cash);check(cash!==null,'Caixa V4 não definido: concilie antes da migração.');s.cash=cash;for(const f of document.querySelectorAll('.review-form')){const el=f.closest('details');el.open=true;check(f.reportValidity(),'Preencha e confirme todos os contratos.');const x=Object.fromEntries(new FormData(f)),r=old.contracts[Number(f.dataset.index)],d=r.data;const p=N.cents(x.p),pp=N.cents(x.pp),jp=N.cents(x.jp),j=N.cents(x.j),tax=N.cents(x.taxa),due=N.date(x.due),inicio=N.date(x.inicio),q=Number(x.q),manual=N.cents(x.manual);check(p>=pp&&p>0&&tax<=100000&&due>=inicio&&inicio<=N.now(),'Revise capital, taxa e datas.');const paid=val(d,'pago');check(paid===null||paid===pp+jp,'Recebimentos não conferem com total histórico; revise antes de migrar.');const po=p-pp,clientId='legacy_'+(Object.values(s.clients).find(c=>c.legacyKey===(d.clienteId||r.id))?.id||N.uid());let cl=Object.values(s.clients).find(c=>c.legacyKey===(d.clienteId||r.id));if(!cl){cl={id:clientId,nome:String(d.nome||'').trim(),telefone:String(d.whatsapp||''),legacyKey:d.clienteId||r.id};check(cl.nome,'Cliente sem nome');s.clients[cl.id]=cl}let items=[];const mode=x.mode;if(mode==='renovavel'){if(po)items.push({tipo:'capital',valor:po,venc:null,origem:'migracao'});if(j)items.push({tipo:'juros',valor:j,venc:due,origem:'periodo'})}else if(po+j){if(x.schedule==='original'){check(reviewDefaults(d).ok,'Cronograma V4 inválido; selecione reconstrução.');for(const v of d.parcelas){if(v.principal>v.principalPago)items.push({tipo:'capital',valor:v.principal-v.principalPago,venc:dateISO(v.venc),origem:'migracao'});if(v.juros>v.jurosPago)items.push({tipo:'juros',valor:v.juros-v.jurosPago,venc:dateISO(v.venc),origem:'migracao'})}check(items.filter(v=>v.tipo==='capital').reduce((a,v)=>a+v.valor,0)===po&&items.filter(v=>v.tipo==='juros').reduce((a,v)=>a+v.valor,0)===j,'Saldos diferentes do cronograma. Selecione reconstrução.');check(mode!=='unico'||new Set(items.map(v=>v.venc)).size===1,'Pagamento único requer um vencimento; selecione reconstrução.')}else items=N.schedule(po,j,mode==='unico'?1:q,due)}const id=N.uid();s.contracts[id]={id,legacyId:r.id,clienteId:cl.id,modalidade:mode,capitalOriginal:p,taxa:tax,parcelas:['unico','renovavel'].includes(mode)?1:q,inicio,primeiroVenc:due,vencimento:due,ancora:Number(due.slice(8)),base:x.base,jurosManual:manual,renovacao:'original',items,received:{capital:pp,juros:jp,multa:0},discount:N.zero(),versao:1,renovacoes:Number.isSafeInteger(d.mesesJuros)?d.mesesJuros:0,cancelado:false};}check(Object.keys(s.contracts).length===old.contracts.length,'Revisão incompleta');const latest=await readOld();check(oldSignature(latest)===oldSignature(old),'Dados V4 mudaram. Atualize, revise e baixe novo backup.');check(confirm('Confirma a migração de todos os contratos, preservando o caixa de '+N.brl(cash)+'? Não use a V4 após a migração.'),'Migração cancelada');s.rev=1;s.migration={data:N.now(),contratos:old.contracts.length,movimentos:old.moves.length,caixaOriginal:cash,origem:old.legacy?'legado':'individual'};const ev={id:N.uid(),seq:1,tipo:'migracao',contratoId:null,clienteId:null,actor:user.uid,data:N.now(),registradoEm:null,motivo:'Importação revisada; caixa e recebimentos históricos não movimentados',delta:0,cashBefore:null,cashAfter:cash,before:null,after:null,received:N.zero(),discount:N.zero(),issued:0,expense:0,contribution:0,withdrawal:0,reversal:null,conciliacao:null};s.events=[ev];await commit(s,prior);N.setState(s);showOld();msg('Migração confirmada. Carteira V5 ativa. Registros anteriores preservados.');$('migration-msg').textContent='Migração concluída.';N.view('dashboard')}catch(e){$('migration-msg').textContent=e.message+' '+(e.code||'')}finally{busy=false;$('import-legacy').disabled=false;updateControls()}};
+async function load(){if(busy)return;busy=true;ready=false;backupDone=false;updateControls();msg('Consultando carteira no servidor…');try{const [s,o]=await Promise.all([readNew(),readOld()]);old=o;N.setState(s);showOld();ready=true;if(hasOld()&&!s.migration){msg('Carteira V4 encontrada. Revise os contratos na central de migração antes de registrar operações.');N.view('migracao')}else msg(s.cash===null?'Defina o saldo inicial na Central financeira para começar.':'Carteira carregada do Firebase. Alterações confirmadas são salvas online.');}catch(e){msg('Não foi possível carregar a carteira: '+e.message+' '+(e.code||'')+'. Nenhuma gravação liberada.');}finally{busy=false;updateControls()}}
+$('review-refresh').onclick=load;$('logout').onclick=async()=>{if(busy)return;try{await A.signOut(auth);location.replace('acesso.html')}catch(e){msg('Não foi possível encerrar a sessão: '+e.message)}};
+if(!allowed){gate('Acesse o painel pelo domínio oficial HTTPS.')}else{try{const appM=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');const app=appM.initializeApp(config);auth=A.getAuth(app);db=F.getFirestore(app);A.onAuthStateChanged(auth,async u=>{if(!u){ready=false;user=null;$('gate').hidden=false;document.querySelector('.shell').hidden=true;location.replace('acesso.html');return}user=u;$('account-name').textContent=u.displayName||u.email||'Minha conta';$('gate').hidden=true;document.querySelector('.shell').hidden=false;await load()})}catch(e){gate('Falha ao conectar: '+e.message)}}
+</script></body></html>
