@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="Controle contratos, parcelas, recebimentos e atrasos com a Nosredna. Teste o Premium em ambiente separado.">
+<script>
+// Nunca solicitar credenciais ou dados financeiros por HTTP no domínio oficial.
+if (location.protocol === 'http:' && /^(www\.)?nosredna\.com\.br$/i.test(location.hostname)) {
+  location.replace('https://www.nosredna.com.br' + location.pathname + location.search + location.hash);
+}
+</script>
+<meta name="description" content="Controle contratos, parcelas, recebimentos e atrasos com a Nosredna. Cadastro gratuito e acesso completo ao painel Premium.">
 <title>Nosredna | Controle do início ao fim. Só seu.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,21 +99,8 @@
   .pillar h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
   .pillar p { font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
 
-  /* MODAL DE CADASTRO */
-  .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
-  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px; width: 100%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.8); position: relative; }
-  .modal-close { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; }
-  .modal-close:hover { color: var(--ink); }
-  .modal-box h2 { font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
-  .form-group { margin-bottom: 16px; }
-  .form-group label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-  .form-group input { width: 100%; padding: 14px; background: #0f172a; border: 1px solid var(--border); border-radius: 10px; color: var(--ink); font-size: 1rem; transition: border-color 0.2s; }
-  .form-group input:focus { outline: none; border-color: var(--blue); }
-  .btn-submit { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--blue), var(--indigo)); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer; margin-top: 12px; transition: transform 0.2s; }
-  .btn-submit:hover { transform: translateY(-2px); }
-  #msg-erro { color: #ef4444; font-size: 0.85rem; text-align: center; margin-top: 12px; display: none; }
-
   /* FOOTER */
+  @media(max-width:420px){.container{padding:0 16px}nav{gap:8px}.brand{gap:8px}.brand-name{font-size:1.15rem}.brand-mark{width:36px;height:36px}.nav-login{padding:8px 10px}.hero{padding-top:35px}.btn-group>a{width:100%}}
   footer { border-top: 1px solid var(--border-soft); padding: 40px 0; text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: auto; }
 </style>
 </head>
@@ -127,21 +120,21 @@
     <div class="container">
       <div class="hero-badge">Gestão de carteiras · Plataforma Nosredna</div>
       <h1>Cuidamos do operacional.<br><span>Você cuida das decisões.</span></h1>
-      <p>Organize contratos, acompanhe parcelas, recebimentos e atrasos. Experimente o painel Premium com dados fictícios, sem comprometer sua carteira real.</p>
+      <p>Organize contratos, acompanhe parcelas, recebimentos e atrasos. Crie sua conta gratuitamente e tenha acesso a todos os recursos do painel Premium.</p>
 
       <div class="btn-group">
-        <a class="btn-primary" href="acesso.html?modo=cadastro">Experimentar Premium</a>
+        <a class="btn-primary" href="acesso.html?modo=cadastro">Criar conta grátis</a>
         <a rel="noopener noreferrer" href="https://wa.me/5511975347251" class="btn-wa-outline" target="_blank">
           <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
           Falar no WhatsApp
         </a>
       </div>
 
-      <div class="btn-group" style="margin-top:-12px"><a class="nav-login" href="painelpremium.html?demo=1">Ver demonstração sem cadastro</a><a class="nav-login" href="acesso.html?modo=gratuito">Acessar versão gratuita</a></div>
+      
       <div class="trust">
         <span>Cadastro rápido</span>
         <span>Todo o Brasil</span>
-        <span>Ambientes separados</span>
+        <span>Acesso gratuito ao Premium</span>
       </div>
 
       <div class="mockup-wrapper">
@@ -181,7 +174,7 @@
   <section class="section" style="background: rgba(255,255,255,0.01);">
     <div class="container">
       <h2 class="section-title">Controle sua carteira em um só lugar</h2>
-      <p class="section-subtitle">Conheça os recursos disponíveis no painel Premium de teste.</p>
+      <p class="section-subtitle">Todos os recursos do Premium estão disponíveis gratuitamente nesta fase.</p>
       <div class="pillar-grid">
         <div class="pillar">
           <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 0 1 0 10h-2"></path><line x1="8" y1="12" x2="16" y2="12"></line></svg></div>
@@ -196,17 +189,13 @@
         <div class="pillar">
           <div class="p-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
           <h3>Histórico e acesso</h3>
-          <p>No Premium, consulte recebimentos, estornos e movimentações de caixa. A demonstração não grava dados reais.</p>
+          <p>Consulte recebimentos, estornos e movimentações de caixa em sua carteira individual.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:20px"><div class="container"><h2 class="section-title">Escolha como começar</h2><p class="section-subtitle">Teste os recursos antes de utilizar uma carteira real.</p><div class="pillar-grid">
-  <div class="pillar"><h3>Demonstração</h3><p>Sem conta. Exemplos fictícios, descartados ao atualizar a página.</p><a class="nav-login" style="display:inline-block;margin-top:20px" href="painelpremium.html?demo=1">Abrir demonstração</a></div>
-  <div class="pillar" style="border-color:rgba(234,179,8,.45)"><h3 style="color:#eab308">Premium de teste</h3><p>Cadastro rápido com e-mail e senha. Experimente a carteira isolada na nuvem, sem assinatura.</p><a class="btn-primary" style="margin-top:20px;padding:12px 18px;font-size:.9rem" href="acesso.html?modo=cadastro">Criar conta de teste</a></div>
-  <div class="pillar"><h3>Plano gratuito</h3><p>Continue usando o painel gratuito com armazenamento no navegador. As funções existentes foram mantidas.</p><a class="nav-login" style="display:inline-block;margin-top:20px" href="acesso.html?modo=gratuito">Acessar gratuito</a></div>
-  </div></div></section>
+  <section class="section" style="padding-top:20px"><div class="container" style="text-align:center"><h2 class="section-title">Comece gratuitamente</h2><p class="section-subtitle">Crie sua conta com nome, e-mail e senha. Sem cartão, assinatura ou aprovação manual nesta fase.</p><a class="btn-primary" href="acesso.html?modo=cadastro">Criar minha conta</a><p style="margin-top:18px;color:var(--muted);font-size:.85rem">Já possui uma conta? <a class="nav-login" href="acesso.html">Entrar no painel</a></p></div></section>
   <footer>
     <div class="container">
       <p>© 2026 Nosredna. Gestão inteligente de empréstimos.</p>
