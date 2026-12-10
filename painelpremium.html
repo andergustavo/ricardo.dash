@@ -350,21 +350,63 @@ function quickEditFields(c,t){
 }
 // Mesma prioridade em ambas as telas, sem modificar os contratos armazenados.
 function orderedContracts(cs,asOf){const priority={'Em atraso':0,'Vence hoje':1,'Em dia':2,'Quitado':3,'Cancelado':4};return cs.map(c=>({c,b:balances(c),st:status(c,asOf)})).sort((a,b)=>(priority[a.st]??5)-(priority[b.st]??5)||sum(b.b)-sum(a.b));}
-function overdueAmount(c,asOf){return c.items.filter(x=>x.valor>0&&x.venc&&x.venc<asOf).reduce((a,x)=>a+x.valor,0)}
 const waIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.1Z"/><path d="M8.4 7.5c-.5.2-.9.8-.9 1.6 0 2 2.9 5.1 5.2 5.8 1 .3 2.2-.1 2.5-.8l.2-.9-2.3-1.1-.7.9c-1.3-.5-2.3-1.5-2.9-2.7l.7-.8-.9-2.2z"/></svg>';
-function contractWhatsApp(c,st,asOf){
- const cl=state.clients[c.clienteId],raw=String(cl?.telefone||'').trim(),n=phoneKey(raw);
- if(!raw||!/^[+\d\s().-]+$/.test(raw)||!(/^[1-9]\d{9,14}$/.test(n)))return `<button type="button" class="action wa-action" disabled title="WhatsApp não cadastrado ou inválido" aria-label="WhatsApp indisponível">${waIcon}</button>`;
- const name=cl.nome?.trim()||'tudo bem';
- const amount=st==='Em atraso'?overdueAmount(c,asOf):dueToday(c,asOf);
- const reference=`referente ao contrato iniciado em ${auditDate(c.inicio)}`;
- const message=st==='Em atraso'?`Olá, ${name}! Tudo bem? Passando apenas para lembrar que consta um pagamento em aberto de ${brl(amount)}, ${reference}, com vencimento anterior a hoje. Se já realizou o pagamento, por favor, desconsidere esta mensagem. Caso precise conversar, estou à disposição. Obrigado(a)!`:`Olá, ${name}! Tudo bem? Passando para lembrar, gentilmente, que o pagamento de ${brl(amount)}, ${reference}, vence hoje (${auditDate(asOf)}). Se já realizou o pagamento, por favor, desconsidere esta mensagem. Qualquer dúvida, estou à disposição. Obrigado(a)!`;
- return `<a class="action wa-action" href="${esc('https://wa.me/'+n+'?text='+encodeURIComponent(message))}" target="_blank" rel="noopener noreferrer" aria-label="Abrir lembrete no WhatsApp de ${esc(name)}" title="Abrir lembrete no WhatsApp">${waIcon}</a>`;
+// Lembretes consolidados: somente leitura, por identificador de cliente.
+const greetingClock=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',hourCycle:'h23'});
+function businessGreeting(at){const hour=Number(greetingClock.formatToParts(at).find(p=>p.type==='hour').value);return hour<12?'Bom dia':hour<18?'Boa tarde':'Boa noite';}
+function reminderPhone(client){const raw=String(client?.telefone||'').trim(),n=phoneKey(raw);return raw&&/^[+\d\s().-]+$/.test(raw)&&/^[1-9]\d{9,14}$/.test(n)?n:null;}
+function customerReminder(wallet,clientId,at=new Date()){
+ const client=Object.hasOwn(wallet.clients,clientId)?wallet.clients[clientId]:null,phone=reminderPhone(client);
+ if(!phone)return null;
+ const p=Object.fromEntries(businessDateFormat.formatToParts(at).map(x=>[x.type,x.value])),asOf=`${p.year}-${p.month}-${p.day}`;
+ const contracts=[];
+ for(const c of Object.values(wallet.contracts)){
+   if(c.cancelado||c.clienteId!==clientId)continue;
+   const byDate=new Map();
+   for(const x of c.items){if(x.valor>0&&x.venc&&x.venc<=asOf)byDate.set(x.venc,(byDate.get(x.venc)||0)+x.valor);}
+   if(!byDate.size)continue;
+   const dates=[...byDate].sort(([a],[b])=>a.localeCompare(b));
+   contracts.push({id:c.id,inicio:c.inicio,dates,total:dates.reduce((n,[,v])=>n+v,0)});
+ }
+ if(!contracts.length)return null;
+ // Numeração estável dentro da mensagem; um contrato pode ter parcelas em ambas as seções.
+ contracts.sort((a,b)=>Number(a.dates[0][0]===asOf)-Number(b.dates[0][0]===asOf)||b.total-a.total||a.inicio.localeCompare(b.inicio)||a.id.localeCompare(b.id));
+ const late=[],today=[];
+ contracts.forEach((c,i)=>{for(const [venc,valor] of c.dates){(venc<asOf?late:today).push({number:i+1,inicio:c.inicio,venc,valor});}});
+ const total=rows=>rows.reduce((n,r)=>n+r.valor,0),lateTotal=total(late),todayTotal=total(today),mixed=late.length>0&&today.length>0,count=late.length+today.length;
+ const first=String(client.nome||'').trim().split(/\s+/)[0];
+ const greeting=businessGreeting(at)+(first?', '+first:'')+'! Tudo bem? 😊';
+ const intro=mixed?'Passando para compartilhar um breve resumo dos seus pagamentos pendentes.':late.length?(count===1?'Estamos entrando em contato para lembrar que seu pagamento está em aberto.':'Estamos entrando em contato para lembrar que existem pagamentos em aberto.'):(count===1?'Passando para lembrar que seu pagamento vence hoje.':'Passando para lembrar que você possui pagamentos com vencimento hoje.');
+ const blocks=(rows,isLate)=>{
+   const groups=new Map();for(const r of rows){if(!groups.has(r.number))groups.set(r.number,[]);groups.get(r.number).push(r);}
+   return [...groups].map(([n,rs])=>[`*Contrato ${String(n).padStart(2,'0')}*`,`📆 Empréstimo recebido em: ${auditDate(rs[0].inicio)}`,...rs.flatMap(r=>[`📅 Vencimento: ${auditDate(r.venc)}`,`💰 ${isLate?'Valor em aberto':'Valor'}: ${brl(r.valor)}`])].join('\n')).join('\n\n');
+ };
+ const parts=[greeting,intro];
+ if(mixed){parts.push('🔴 *PAGAMENTOS EM ATRASO*',blocks(late,true),'🟡 *PAGAMENTOS QUE VENCEM HOJE*',blocks(today,false),`📋 *Resumo financeiro:*\n\nTotal em atraso: ${brl(lateTotal)}\nTotal vencendo hoje: ${brl(todayTotal)}`);}
+ else if(late.length)parts.push('📋 *Resumo dos pagamentos pendentes:*',blocks(late,true));
+ else parts.push('📋 *Resumo dos vencimentos:*',blocks(today,false));
+ parts.push(`💰 *${late.length?'Total em aberto':'Total a pagar hoje'}: ${brl(lateTotal+todayTotal)}*`);
+ if(late.length)parts.push('Sabemos que imprevistos acontecem e, caso esteja enfrentando alguma dificuldade, estamos à disposição para conversar e buscar juntos uma solução.');
+ parts.push(count===1?'Caso já tenha realizado o pagamento, por gentileza, desconsidere esta mensagem.':'Caso já tenha realizado algum desses pagamentos, por gentileza, desconsidere a respectiva pendência.');
+ parts.push(late.length?'Agradecemos pela atenção e pela confiança!':'Agradecemos pela confiança e permanecemos à disposição!');
+ return {phone,message:parts.join('\n\n')};
+}
+function contractWhatsApp(c){
+ const cl=state.clients[c.clienteId];
+ if(!reminderPhone(cl))return `<button type="button" class="action wa-action" disabled title="WhatsApp não cadastrado ou inválido" aria-label="WhatsApp indisponível">${waIcon}</button>`;
+ return `<button type="button" class="action wa-action" data-wa="${esc(c.clienteId)}" aria-label="Abrir lembrete consolidado no WhatsApp de ${esc(cl.nome||'cliente')}" title="Abrir lembrete consolidado no WhatsApp">${waIcon}</button>`;
+}
+function openCustomerReminder(clientId){
+ if(navigationLocked())return;
+ const reminder=customerReminder(state,clientId,new Date());
+ if(!reminder){$('msg').textContent='Não há pagamentos vencidos ou com vencimento hoje para este cliente, ou o WhatsApp está indisponível.';return;}
+ // Ação direta do usuário; o envio continua manual no WhatsApp.
+ window.open('https://wa.me/'+reminder.phone+'?text='+encodeURIComponent(reminder.message),'_blank','noopener,noreferrer');
 }
 function contractActions(c,st,asOf){
  const name=esc(state.clients[c.clienteId]?.nome||'cliente'),id=esc(c.id);
  if(st==='Em dia')return `<div class="contract-actions"><button type="button" class="action edit-action" data-edit="${id}" aria-label="Editar contrato de ${name}">Editar</button></div>`;
- if(['Vence hoje','Em atraso'].includes(st))return `<div class="contract-actions"><button type="button" class="action receive-action" data-receive="${id}" aria-label="Registrar recebimento de ${name}">Receber</button>${contractWhatsApp(c,st,asOf)}</div>`;
+ if(['Vence hoje','Em atraso'].includes(st))return `<div class="contract-actions"><button type="button" class="action receive-action" data-receive="${id}" aria-label="Registrar recebimento de ${name}">Receber</button>${contractWhatsApp(c)}</div>`;
  return '<small>—</small>';
 }
 function contractCards(){
@@ -518,7 +560,7 @@ function openQuickReceipt(id,source='dashboard'){if(navigationLocked()||$('form'
 function openQuickEdit(id,source='dashboard'){if(navigationLocked()||$('form').querySelector('button[type=submit]').disabled)return;view('operacao',{mode:'edit',contract:id,origin:source,op:'prorrogar'});}
 document.querySelectorAll('[data-view]').forEach(e=>e.addEventListener('click',()=>view(e.dataset.view)));
 document.querySelectorAll('[data-operation]').forEach(e=>e.addEventListener('click',()=>view('operacao',{op:e.dataset.operation})));
-for(const [target,source] of [['summary-contracts','dashboard'],['contracts','contratos']]){$(target).addEventListener('click',e=>{const b=e.target.closest('button[data-receive],button[data-edit]');if(!b||b.disabled)return;if(b.dataset.receive)openQuickReceipt(b.dataset.receive,source);else if(b.dataset.edit)openQuickEdit(b.dataset.edit,source);});}
+for(const [target,source] of [['summary-contracts','dashboard'],['contracts','contratos']]){$(target).addEventListener('click',e=>{const b=e.target.closest('button[data-receive],button[data-edit],button[data-wa]');if(!b||b.disabled)return;if(b.dataset.receive)openQuickReceipt(b.dataset.receive,source);else if(b.dataset.edit)openQuickEdit(b.dataset.edit,source);else if(b.dataset.wa)openCustomerReminder(b.dataset.wa);});}
 $('operation-back').onclick=goBack;$('sim-back').onclick=goBack;$('account-back').onclick=goBack;
 window.addEventListener('beforeunload',e=>{if(navLocked){e.preventDefault();e.returnValue='';}});
 window.addEventListener('pagehide',e=>{if(e.persisted)document.querySelector('.shell').hidden=true;});window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
@@ -542,7 +584,7 @@ async function readNew(){for(let attempt=0;attempt<3;attempt++){const a=await F.
 async function hasPriorRecords(){const a=await F.getDocFromServer(F.doc(db,'usuariosAutorizados',user.uid)),d=a.data(),legacy=a.exists()&&d.premium===true;const owner=legacy?d.usuarioId:user.uid;check(typeof owner==='string'&&owner&&!owner.includes('/'),'Vínculo administrativo inválido');const col=name=>legacy?F.collection(db,name):F.collection(db,'testesPremium',owner,name);const get=name=>F.getDocsFromServer(legacy?F.query(col(name),F.where('usuarioId','==',owner),F.limit(1)):F.query(col(name),F.limit(1)));const [c,m,k]=await Promise.all([get('contratos'),get('movimentos'),F.getDocFromServer(legacy?F.doc(db,'caixa',owner):F.doc(db,'testesPremium',owner,'caixa',owner))]);return !c.empty||!m.empty||k.exists()}
 function canWrite(){return ready&&!busy&&!closingAccount&&user&&(!priorRecords||N.getState().migration!=null)}
 window.refreshWriteControls=()=>updateControls();
-function updateControls(){const blocked=!canWrite()||N.navigationLocked();$('form').querySelector('button[type=submit]').disabled=blocked;document.querySelectorAll('#summary-contracts [data-receive],#summary-contracts [data-edit],#contracts [data-receive],#contracts [data-edit]').forEach(b=>b.disabled=blocked);tag(closingAccount?'EXCLUSÃO PENDENTE':ready?'CONECTADO':'INDISPONÍVEL');$('close-submit').disabled=busy||N.navigationLocked()||!user||!closeAvailable;}
+function updateControls(){const blocked=!canWrite()||N.navigationLocked();$('form').querySelector('button[type=submit]').disabled=blocked;document.querySelectorAll('#summary-contracts [data-receive],#summary-contracts [data-edit],#contracts [data-receive],#contracts [data-edit],#summary-contracts [data-wa],#contracts [data-wa]').forEach(b=>b.disabled=blocked);tag(closingAccount?'EXCLUSÃO PENDENTE':ready?'CONECTADO':'INDISPONÍVEL');$('close-submit').disabled=busy||N.navigationLocked()||!user||!closeAvailable;}
 async function commit(next,previous){const ev=next.events.at(-1),payload=snapshot(next),ep=JSON.stringify(ev),bytes=x=>new TextEncoder().encode(x).length;check(bytes(payload)<650000&&bytes(ep)<650000,'Limite de segurança da carteira atingido. Exporte e solicite ampliação da estrutura.');const ref=stateRef(),er=F.doc(movesRef(),ev.id);await F.runTransaction(db,async tx=>{const before=await tx.get(ref),oldEvent=await tx.get(er);check(!oldEvent.exists(),'Operação duplicada');check((before.exists()?before.data().revisao:0)===previous.rev,'Carteira mudou em outro dispositivo. Atualize a página.');check(!before.exists()||before.data().caixaCentavos===previous.cash,'Caixa alterado; atualize.');tx.set(ref,{versao:5,uid:user.uid,revisao:next.rev,caixaCentavos:next.cash,ultimoEvento:ev.id,payload,atualizadoEm:F.serverTimestamp()});tx.set(er,{uid:user.uid,seq:ev.seq,tipo:ev.tipo,delta:ev.delta,caixaAntes:ev.cashBefore,caixaDepois:ev.cashAfter,payload:ep,criadoEm:F.serverTimestamp()});});let stampTimer;try{const saved=await Promise.race([F.getDocFromServer(er),new Promise(resolve=>{stampTimer=setTimeout(()=>resolve(null),3000)})]);ev.registradoEm=saved?.data()?.criadoEm?.toDate?.().toISOString()||null;}catch{/* Registro já confirmado; data disponível ao recarregar. */}finally{clearTimeout(stampTimer)}return next;}
 window.persistOperation=async(cmd,s)=>{check(canWrite(),'Gravação indisponível. Verifique a conexão ou solicite atendimento sobre os registros anteriores.');busy=true;updateControls();try{const next=N.execute(s,cmd,{actor:user.uid,today:N.now(),timestamp:null});try{return await commit(next,s)}catch(err){ready=false;msg('Não foi possível confirmar a gravação. Recarregue a página para conferir o histórico antes de tentar novamente.');throw err;}}finally{busy=false;setTimeout(updateControls,0)}};
 const closeRef=uid=>F.doc(db,'exclusoesV5',uid);
